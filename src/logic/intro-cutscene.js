@@ -13,7 +13,7 @@ export const DEFAULT_INTRO_CFG = Object.freeze({
       sceneKey: 'hotel_exterior',
       speaker: '',
       mood: 'calm',
-      text: 'ประกาศเซ้งโรงแรมกลางเมือง 0 บาท ฟรีทุกอย่าง… ยกเว้นดอกจันทร์ตัวจิ๋วท้ายกระดาษ',
+      text: 'ประกาศเซ้งโรงแรมกลางเมือง 0 บาท ฟรีทุกอย่าง… ยกเว้นดอกจันตัวจิ๋วท้ายกระดาษ',
       nextLabel: 'ต่อไป',
       juice: { anim: 'popup_open', fx: 'dust_mote', sfx: 'cutscene_thunder_soft' },
     },

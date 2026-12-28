@@ -21,6 +21,32 @@
   <link rel="stylesheet" href="src/game/narrative-extras.css">
   <link rel="stylesheet" href="src/game/late-challenges.css">
   <link rel="stylesheet" href="src/cloud/cloud.css">
+  <!-- Load all game data at once, not one file after another. tests/preload.test.js keeps this list equal to main.js. -->
+  <link rel="preload" as="fetch" crossorigin href="data/balance.json">
+  <link rel="preload" as="fetch" crossorigin href="data/manager_room.json">
+  <link rel="preload" as="fetch" crossorigin href="data/manager_skills.json">
+  <link rel="preload" as="fetch" crossorigin href="data/manager_skills_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/room_furniture.json">
+  <link rel="preload" as="fetch" crossorigin href="data/ghost_gear.json">
+  <link rel="preload" as="fetch" crossorigin href="data/guest_quirks.json">
+  <link rel="preload" as="fetch" crossorigin href="data/ghost_gear_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/room_furniture_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/manager_room_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/events.json">
+  <link rel="preload" as="fetch" crossorigin href="data/phase1_deals_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/ghost_banter_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/guest_arcs_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/ending_epilogue_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/late_challenges_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/chaos_events_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/guide_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/intro_cutscene_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/dialogue_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/counter_guests_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/ghost_chat_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/codex_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/manager_th.json">
+  <link rel="preload" as="fetch" crossorigin href="data/ngplus_th.json">
 </head>
 <body>
   <main id="game">
