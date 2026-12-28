@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="src/game/intro-cutscene.css">
   <link rel="stylesheet" href="src/game/narrative-extras.css">
   <link rel="stylesheet" href="src/game/late-challenges.css">
+  <link rel="stylesheet" href="src/cloud/cloud.css">
 </head>
 <body>
   <main id="game">
@@ -337,6 +338,7 @@
         <div id="creatorPanel" class="creator-panel"></div>
 
         <button id="creatorSaveBtn" class="creator-confirm-btn" type="button">เซ็นสัญญา &amp; เปิดโรงแรม</button>
+        <button id="creatorCloudBtn" class="creator-cloud-btn" type="button" hidden>มีเซฟอยู่แล้ว โหลดจากคลาวด์</button>
       </section>
     </div>
 
@@ -478,17 +480,70 @@
             </div>
           </section>
 
+          <section id="setCloudGroup" class="set-group">
+            <h3 class="set-group-title">เซฟออนไลน์</h3>
+            <div class="set-row">
+              <div class="set-row-info">
+                <b>เซฟบนคลาวด์</b>
+                <small id="setCloudStatus"></small>
+              </div>
+              <button id="setCloudBtn" class="set-action-btn" type="button">เปิด</button>
+            </div>
+          </section>
+
+          <section class="set-group">
+            <h3 class="set-group-title">สนับสนุนผู้พัฒนา</h3>
+            <div class="set-row">
+              <div class="set-row-info">
+                <b>เลี้ยงกาแฟผู้พัฒนา</b>
+                <small>เกมนี้เล่นฟรีทุกส่วน ถ้าชอบ เลี้ยงสักแก้วได้ตามสะดวก</small>
+              </div>
+              <button id="setSupportBtn" class="set-action-btn" type="button">ดู QR</button>
+            </div>
+          </section>
+
           <section class="set-group is-danger">
             <h3 class="set-group-title">จัดการข้อมูลเซฟ</h3>
             <p id="setSaveSummary" class="set-save-summary"></p>
             <button id="setResetAskBtn" class="set-danger-btn" type="button">รีเซ็ตเซฟเริ่มใหม่ทั้งหมด</button>
             <div id="setResetConfirmBox" class="set-reset-confirm" hidden>
               <p class="set-reset-warn">คำเตือน: การรีเซ็ตจะลบความคืบหน้า เงิน ผี เฟอร์นิเจอร์ และรอบ NG+ ทั้งหมด เริ่มต้นจากคืนที่ 1 ใหม่ (การตั้งค่าเสียงจะยังอยู่)</p>
+              <p id="setResetCloudNote" class="set-reset-warn" hidden>เซฟบนคลาวด์ยังอยู่ โหลดกลับได้</p>
               <div class="set-reset-actions">
                 <button id="setResetCancelBtn" class="set-action-btn" type="button">ยกเลิก</button>
                 <button id="setResetConfirmBtn" class="set-danger-solid-btn" type="button">ยืนยันลบเซฟ</button>
               </div>
             </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4H. Cloud Save -->
+    <div id="cloudModal" class="counter-modal is-book-fullscreen is-top-page" role="dialog" aria-label="เซฟออนไลน์" hidden>
+      <section class="counter-card">
+        <header class="counter-top" data-mode="guest">
+          <span class="counter-queue"><img src="assets/ui/book.svg" alt=""><span>เซฟออนไลน์</span></span>
+          <div class="counter-top-actions"><button id="closeCloud" class="counter-quick-btn" type="button">ปิด</button></div>
+        </header>
+        <div class="settings-paper"><section id="cloudBody" class="set-group"></section></div>
+      </section>
+    </div>
+
+    <!-- 4I. Coffee for the developer: voluntary, nothing in the game depends on it -->
+    <div id="supportModal" class="counter-modal is-book-fullscreen is-top-page" role="dialog" aria-label="เลี้ยงกาแฟผู้พัฒนา" hidden>
+      <section class="counter-card">
+        <header class="counter-top" data-mode="guest">
+          <span class="counter-queue"><img src="assets/ui/coin.svg" alt=""><span>เลี้ยงกาแฟผู้พัฒนา</span></span>
+          <div class="counter-top-actions"><button id="closeSupport" class="counter-quick-btn" type="button">ปิด</button></div>
+        </header>
+        <div class="settings-paper">
+          <section class="set-group support-page">
+            <p>เกมนี้เล่นฟรีทุกส่วน ถ้าชอบ เลี้ยงกาแฟ Bothklon สักแก้วได้ตามสะดวก</p>
+            <img id="supportQr" class="support-qr" width="2360" height="2328" alt="QR พร้อมเพย์ เลี้ยงกาแฟผู้พัฒนา Bothklon">
+            <p>เล่นบนมือถือ: บันทึกรูป QR หรือกดค้างที่รูป แล้วเปิดแอปธนาคารสแกนจากอัลบั้ม</p>
+            <a id="supportSave" class="set-action-btn support-save" href="assets/donate-qr.jpg" download="bothklon-promptpay-qr.jpg">บันทึกรูป QR</a>
+            <p class="support-note">นี่คือการโอนเงินจริงและสมัครใจ ไม่มีผลกับเงินหรือของในเกม เช็กชื่อผู้รับในแอปธนาคารก่อนโอนทุกครั้ง</p>
           </section>
         </div>
       </section>

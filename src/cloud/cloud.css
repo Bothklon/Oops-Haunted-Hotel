@@ -1,0 +1,78 @@
+/* Cloud save and coffee pages. Colours and buttons come from the Settings book. */
+.is-top-page { z-index: 24; }
+
+.cloud-panel,
+.cloud-form { display: flex; flex-direction: column; gap: 10px; }
+.cloud-panel button { width: 100%; }
+.cloud-panel button:disabled { opacity: 0.55; cursor: default; }
+.cloud-text { font-size: 15px; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+.cloud-text.muted { font-size: 14px; color: #5b4d6d; }
+.cloud-label { font-size: 14px; font-weight: 600; line-height: 1.5; margin-bottom: -6px; }
+.cloud-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1.5px solid #8d7b95;
+  border-radius: 12px;
+  background: #fffaf1;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* smaller text makes iOS zoom the page */
+  user-select: text;
+  -webkit-user-select: text;
+}
+.cloud-input:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
+.cloud-error {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f6dede;
+  color: #7c1e2d;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.set-soft-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--cream-deep);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: inset 1px 1px 0 var(--rim), 0 2px 5px rgba(22, 27, 51, 0.18);
+}
+.cloud-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fffaf1;
+  box-shadow: inset 0 0 0 1px rgba(42, 33, 66, 0.22), 0 2px 5px rgba(22, 27, 51, 0.12);
+}
+.cloud-side.is-recommended { box-shadow: inset 0 0 0 2px var(--teal), 0 2px 5px rgba(22, 27, 51, 0.12); }
+.cloud-side-name { font: 700 17px/1.6 var(--title); overflow-wrap: anywhere; }
+
+.creator-cloud-btn {
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.support-page { align-items: center; text-align: center; font-size: 15px; line-height: 1.6; }
+.support-qr {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--ink), var(--drop);
+  -webkit-touch-callout: default;
+}
+.support-save { display: flex; align-items: center; justify-content: center; width: 100%; text-decoration: none; }
+.support-note { font-size: 14px; color: #5b4d6d; }

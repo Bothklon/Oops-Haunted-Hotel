@@ -77,6 +77,9 @@ import {
 } from '../art/epilogue-book.js';
 import { createStage } from '../../engine/app.js';
 import { createStorage } from '../../engine/storage.js';
+import { createCloudSync } from '../cloud/cloud-save.js';
+import { createCloudPanel, cloudStatusText } from '../cloud/cloud-ui.js';
+import { createSaveCodec, isRealSave } from '../cloud/save-code.js';
 import { createPageFlip, flipDirection, flipTierFor } from '../../engine/pageflip.js';
 
 const $ = (id) => document.getElementById(id);
@@ -173,8 +176,7 @@ const pick = (key) => {
   return list[Math.floor(Math.random() * list.length)];
 };
 
-const storage = createStorage({
-  backend: window.localStorage,
+const storageOptions = {
   gameId: 'oops-haunted-hotel',
   version: SAVE_VERSION,
   migrations: {
@@ -185,9 +187,18 @@ const storage = createStorage({
     5: (d) => migrateV5ToV6(cfg, d),
   },
   sanitize: (d) => sanitizeState(cfg, d),
-});
+};
+const storage = createStorage({ backend: window.localStorage, ...storageOptions });
 const saved = storage.load();
 let state = saved ?? newGame(cfg);
+
+// Cloud save is optional: the save on this device always comes first and the game works without a net.
+const cloud = createCloudSync({
+  getLocal: () => ({ state, hasSave: isRealSave(state) }),
+  codec: createSaveCodec(storageOptions),
+  trustLocal: Boolean(saved),
+  onChange: () => renderCloud(),
+});
 
 // Every save goes through here, so a finished mission unlocks its gear whatever action completed it.
 let gearSeen = state;
@@ -197,6 +208,7 @@ function persist() {
   gearNews.push(...newlyUnlockedGear(gearSeen, state));
   gearSeen = state;
   storage.save(state);
+  cloud.touch();
 }
 
 // Preload Thai fonts before baking canvas textures
@@ -378,7 +390,7 @@ let chaosModalOpen = false;
 const modalQueue = [];
 
 function isPaused() {
-  return paused || activeOverlay !== null || !$('modal').hidden || !$('introModal').hidden || guideState.active;
+  return paused || activeOverlay !== null || !$('cloudModal').hidden || !$('supportModal').hidden || !$('modal').hidden || !$('introModal').hidden || guideState.active;
 }
 
 function rebuild() {
@@ -777,6 +789,48 @@ function renderSettings() {
   const ngLabel = cycle > 0 ? ` · รอบ NG+${cycle}` : '';
   $('setSaveSummary').textContent = `เซฟปัจจุบัน: คืนที่ ${state.night + 1} · ส่งส่วยแล้ว ${state.seals}/${cfg.seals.length} งวด${ngLabel}`;
   $('setResetConfirmBox').hidden = true;
+  $('setResetCloudNote').hidden = !cloud.get().savedAt;
+  renderCloud();
+}
+
+// ---- 4H. Cloud Save & Coffee pages (sit above Settings, the contract sheet and the building) ----
+let cloudPanel = null;
+let askedCloud = ''; // version of the cloud save the player was already asked about
+
+function renderCloud() {
+  const info = cloud.get();
+  $('setCloudGroup').hidden = info.phase === 'off';
+  $('creatorCloudBtn').hidden = info.phase === 'off' || !creatorIsOnboarding;
+  $('setCloudStatus').textContent = cloudStatusText(info);
+  cloudPanel?.update();
+}
+
+// The save goes in first, then the page starts again from it, exactly like opening the game.
+function takeCloudSave(next) {
+  if (!storage.save(next)) return false;
+  markIntroSeen(window.localStorage);
+  setTimeout(() => location.reload(), 0);
+  return true;
+}
+
+function openCloudPage() {
+  if (!cloudPanel) {
+    cloudPanel = createCloudPanel({ cloud, getState: () => state, hasSave: () => isRealSave(state), onTake: takeCloudSave });
+    $('cloudBody').append(cloudPanel.el);
+  }
+  askedCloud = cloud.get().cloud?.updatedAt ?? askedCloud;
+  cloudPanel.update();
+  $('cloudModal').hidden = false;
+  playCue('paper_flip', '');
+}
+
+/** Asks once when two saves differ, and only when nothing else covers the building or the contract sheet. */
+function askAboutCloud() {
+  const info = cloud.get();
+  if (info.phase !== 'conflict' || info.busy || askedCloud === info.cloud.updatedAt) return;
+  const free = activeOverlay === null || (activeOverlay === 'creator' && creatorIsOnboarding);
+  if (!free || guideState.active || !$('modal').hidden || !$('introModal').hidden || !$('cloudModal').hidden || !$('supportModal').hidden) return;
+  openCloudPage();
 }
 
 let guideSyncTimer = null;
@@ -963,6 +1017,7 @@ function renderCreator() {
   $('creatorSaveBtn').textContent = creatorIsOnboarding ? (ui.onboardingSubmit ?? 'เซ็นสัญญา & เปิดโรงแรม') : (ui.editSubmit ?? 'บันทึกชุดผู้จัดการ');
   $('creatorRandBtn').textContent = ui.randomButton ?? 'สุ่มลุค';
   $('closeCreator').hidden = creatorIsOnboarding;
+  $('creatorCloudBtn').hidden = !creatorIsOnboarding || cloud.get().phase === 'off';
   $('creatorQuote').textContent = `“${creatorQuoteText}”`;
 
   for (const btn of document.querySelectorAll('[data-av-gender]')) {
@@ -2095,6 +2150,21 @@ const onResPillTap = () => {
 if ($('moneyPill')) $('moneyPill').onclick = onResPillTap;
 if ($('fearPill')) $('fearPill').onclick = onResPillTap;
 $('closeSettings').onclick = () => closeOverlays(true);
+$('setCloudBtn').onclick = () => { sfx.unlock(); openCloudPage(); };
+$('creatorCloudBtn').onclick = () => { sfx.unlock(); openCloudPage(); };
+$('closeCloud').onclick = () => { playCue('book_close', 'paper_flip'); $('cloudModal').hidden = true; };
+$('setSupportBtn').onclick = () => {
+  sfx.unlock();
+  playCue('paper_flip', '');
+  $('supportQr').src = $('supportSave').href; // loaded only when the page opens
+  $('supportModal').hidden = false;
+};
+$('closeSupport').onclick = () => { playCue('book_close', 'paper_flip'); $('supportModal').hidden = true; };
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') cloud.onHide();
+  else cloud.onShow();
+});
+window.addEventListener('pagehide', () => cloud.onHide());
 $('setMuteToggle').onclick = () => {
   sfx.unlock();
   sfx.setMuted(!sfx.isMuted());
@@ -2529,6 +2599,8 @@ $('setResetConfirmBtn').onclick = () => {
   performFullSaveReset({ storage, backend: window.localStorage });
   clearIntroSeen(window.localStorage);
   state = newGame(cfg);
+  askedCloud = cloud.get().savedAt; // the player just chose a new game, do not ask right away
+  cloud.forget();
   gearSeen = state;
   gearNews.length = 0;
   modalQueue.length = 0;
@@ -3464,8 +3536,11 @@ if (!saved || !state.playerAvatar?.created) {
   renderGuide();
 }
 
+cloud.start();
+
 app.ticker.add((t) => {
   const dt = Math.min(0.05, t.deltaMS / 1000);
+  askAboutCloud();
   scene.update(dt);
   if (devilAge > 0 && (devilAge -= dt) <= 0) $('devilToast').hidden = true;
   announceGearNews();
@@ -3539,6 +3614,7 @@ app.ticker.add((t) => {
     const dayChaos = pickDayChaosEvent(chaosEventsCfg, state, { hasDealPending: Boolean(dealOffer) });
     const banterHit = !dealOffer && !dayChaos ? pickGhostBanter(ghostBanterCfg, state) : null;
     persist();
+    cloud.onNewNight();
     scene.payday(`+${fmt(moneyGain)} ฿`);
     sfx.play('night_payday');
     playCue('book_turn_slow', 'book_turn');
