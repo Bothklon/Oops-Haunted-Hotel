@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "cooldownNights": 2,
+  "title": "ผีหลังเคาน์เตอร์เม้าท์กัน",
+  "closeLabel": "รับทราบ",
+  "banters": [
+    {
+      "id": "banter_maid_cat_1",
+      "ghosts": ["ghost_maid", "ghost_cat"],
+      "context": "same_floor",
+      "lines": [
+        {
+          "speakerId": "ghost_maid",
+          "speaker": "มิสซิสดัสตี้",
+          "text": "มิดไนต์! ป้าเพิ่งกวาดพรมชั้นนี้เสร็จ ขนดำร่วงเป็นหย่อมอีกแล้วนะ",
+          "juice": { "anim": "shake", "fx": "dust_mote", "sfx": "paper_rustle" }
+        },
+        {
+          "speakerId": "ghost_cat",
+          "speaker": "มิดไนต์",
+          "text": "เมี้ยว... นั่นพร็อพเพิ่มความหลอน ป้าไม่เข้าใจศิลปะหรอก",
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "ui_tap" }
+        }
+      ]
+    },
+    {
+      "id": "banter_mid_boss_1",
+      "ghosts": ["ghost_mid", "ghost_boss"],
+      "context": "same_floor",
+      "lines": [
+        {
+          "speakerId": "ghost_mid",
+          "speaker": "มาดามเวลเว็ต",
+          "text": "โถงทางเดินชั้นนี้เขตของเจ๊นะท่านลอร์ด อย่ามาบินตัดหน้าตอนเจ๊เปิดตัว",
+          "juice": { "anim": "sway", "fx": "alert_pop", "sfx": "paper_flip" }
+        },
+        {
+          "speakerId": "ghost_boss",
+          "speaker": "ลอร์ดเกรฟ",
+          "text": "หึ... ราชินีโถงทางเดินงั้นรึ ถ้าแขกไม่กรี๊ด เดี๋ยวข้าช่วยตบมุกให้เอง",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "stamp_thud" }
+        }
+      ]
+    },
+    {
+      "id": "banter_devil_basic_1",
+      "ghosts": ["ghost_devil", "ghost_basic"],
+      "context": "lobby_rest",
+      "requiresHiredDevil": true,
+      "lines": [
+        {
+          "speakerId": "ghost_devil",
+          "speaker": "เคานต์เดบิต",
+          "text": "บิลลี่ ใบเบิกโอทีเจ้านี่เขียนผิดช่องนะ หลอกแขกแค่สามห้องแต่ลงเวลาไปแปดชั่วโมง",
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "speakerId": "ghost_basic",
+          "speaker": "บิลลี่",
+          "text": "อีกห้าชั่วโมงผมฝึกซ้อมทำเสียงโหยหวนในห้องน้ำนะครับท่านเคานต์!",
+          "juice": { "anim": "squash", "fx": "steam", "sfx": "ui_tap" }
+        }
+      ]
+    },
+    {
+      "id": "banter_musicbox_bellboy_1",
+      "ghosts": ["ghost_musicbox", "ghost_bellboy"],
+      "context": "same_floor",
+      "lines": [
+        {
+          "speakerId": "ghost_musicbox",
+          "speaker": "เมโลดี้",
+          "text": "มิสเตอร์เบลล์ เดี๋ยวหนูไขลานเพลงช้า ๆ แล้วพี่กดกระดิ่งรับจังหวะนะ",
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "speakerId": "ghost_bellboy",
+          "speaker": "มิสเตอร์เบลล์",
+          "text": "ยินดีครับ! แต่ถ้ารัวเกินไปหัวผมอาจจะกลิ้งนำเพลงไปก่อนนะ",
+          "juice": { "anim": "bounce", "fx": "dust_mote", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "banter_doll_mirror_1",
+      "ghosts": ["ghost_doll", "ghost_mirror"],
+      "context": "same_floor",
+      "lines": [
+        {
+          "speakerId": "ghost_doll",
+          "speaker": "ดอลลี่",
+          "text": "มิร่า... มาแข่งกันไหม ใครกะพริบตาก่อนแพ้",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        },
+        {
+          "speakerId": "ghost_mirror",
+          "speaker": "มิร่า",
+          "text": "เธอเป็นตุ๊กตา ฉันเป็นเงาในกระจก... แข่งถึงเช้าก็ไม่มีใครแพ้หรอกจ้ะ",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "banter_basic_cat_1",
+      "ghosts": ["ghost_basic", "ghost_cat"],
+      "context": "lobby_rest",
+      "lines": [
+        {
+          "speakerId": "ghost_basic",
+          "speaker": "บิลลี่",
+          "text": "มิดไนต์ คืนนี้ผมกะจะโผล่จากใต้เตียง เธอช่วยข่วนประตูหลอกล่อก่อนได้ไหม",
+          "juice": { "anim": "bounce", "fx": "dust_mote", "sfx": "paper_rustle" }
+        },
+        {
+          "speakerId": "ghost_cat",
+          "speaker": "มิดไนต์",
+          "text": "ได้ แต่ทิปที่แขกทำตกคืนนี้ขอแบ่งครึ่งนะเจ้าผ้าคลุม",
+          "juice": { "anim": "sway", "fx": "cash_burst", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "banter_mid_maid_1",
+      "ghosts": ["ghost_mid", "ghost_maid"],
+      "context": "lobby_rest",
+      "lines": [
+        {
+          "speakerId": "ghost_mid",
+          "speaker": "มาดามเวลเว็ต",
+          "text": "แขกห้องมุมเมื่อคืนใจแข็งชะมัด เจ๊ลอยผ่านหน้าไปยังนึกว่าพัดลมเปิดแรง",
+          "juice": { "anim": "squash", "fx": "steam", "sfx": "paper_rustle" }
+        },
+        {
+          "speakerId": "ghost_maid",
+          "speaker": "มิสซิสดัสตี้",
+          "text": "คืนนี้ส่งมาให้ป้า เดี๋ยวป้าเอาไม้กวาดเคาะปลายเตียงตอนตีสอง รับรองตาสว่าง",
+          "juice": { "anim": "shake", "fx": "dust_mote", "sfx": "stamp_thud" }
+        }
+      ]
+    },
+    {
+      "id": "banter_bellboy_boss_1",
+      "ghosts": ["ghost_bellboy", "ghost_boss"],
+      "context": "same_floor",
+      "lines": [
+        {
+          "speakerId": "ghost_bellboy",
+          "speaker": "มิสเตอร์เบลล์",
+          "text": "อุ๊ย! ขอโทษครับท่านลอร์ด หัวผมกลิ้งไปชนผ้าคลุมท่านอีกแล้ว",
+          "juice": { "anim": "shake", "fx": "dust_mote", "sfx": "bell_ding" }
+        },
+        {
+          "speakerId": "ghost_boss",
+          "speaker": "ลอร์ดเกรฟ",
+          "text": "เก็บขึ้นไปวางบนบ่าให้ดี ๆ เถอะ... แต่เมื่อกี้แขกห้องข้าง ๆ เห็นแล้วเป็นลมไปคนหนึ่ง ถือว่าผ่าน",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "stamp_thud" }
+        }
+      ]
+    },
+    {
+      "id": "banter_musicbox_doll_1",
+      "ghosts": ["ghost_musicbox", "ghost_doll"],
+      "context": "same_floor",
+      "lines": [
+        {
+          "speakerId": "ghost_musicbox",
+          "speaker": "เมโลดี้",
+          "text": "ดอลลี่ พอเสียงเพลงหยุด เธอค่อย ๆ หันคอมานะ แขกจะได้สะดุ้งพร้อมกัน",
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "speakerId": "ghost_doll",
+          "speaker": "ดอลลี่",
+          "text": "ตกลง... หันช้า ๆ แบบดังกร๊อบด้วยใช่ไหม ชอบเลย",
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "ui_tap" }
+        }
+      ]
+    },
+    {
+      "id": "banter_mirror_mid_1",
+      "ghosts": ["ghost_mirror", "ghost_mid"],
+      "context": "same_floor",
+      "lines": [
+        {
+          "speakerId": "ghost_mirror",
+          "speaker": "มิร่า",
+          "text": "มาดามคะ แวะส่องกระจกจัดปกเสื้อรอบที่สามแล้วนะ เดี๋ยวหลอกแขกไม่ทัน",
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        },
+        {
+          "speakerId": "ghost_mid",
+          "speaker": "มาดามเวลเว็ต",
+          "text": "เป็นผีก็ต้องเป๊ะสิยะ หน้าไม่เป๊ะแล้วแขกจะถ่ายติดวิญญาณสวยได้ไง",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "ui_tap" }
+        }
+      ]
+    },
+    {
+      "id": "banter_devil_boss_1",
+      "ghosts": ["ghost_devil", "ghost_boss"],
+      "context": "lobby_rest",
+      "requiresHiredDevil": true,
+      "lines": [
+        {
+          "speakerId": "ghost_devil",
+          "speaker": "เคานต์เดบิต",
+          "text": "ลอร์ดเกรฟ ไหน ๆ ข้าก็ลงมาทำงานตึกนี้แล้ว ค่าเช่าชั้นใต้ดินร้อยปีก่อนจะผ่อนยังไงดี",
+          "juice": { "anim": "sway", "fx": "alert_pop", "sfx": "paper_flip" }
+        },
+        {
+          "speakerId": "ghost_boss",
+          "speaker": "ลอร์ดเกรฟ",
+          "text": "หุบสมุดบัญชีไปเลยเคานต์ เดี๋ยวข้าช่วยทำคอมโบคืนนี้หักลบให้",
+          "juice": { "anim": "shake", "fx": "steam", "sfx": "stamp_thud" }
+        }
+      ]
+    },
+    {
+      "id": "banter_basic_maid_1",
+      "ghosts": ["ghost_basic", "ghost_maid"],
+      "context": "lobby_rest",
+      "lines": [
+        {
+          "speakerId": "ghost_maid",
+          "speaker": "มิสซิสดัสตี้",
+          "text": "บิลลี่ ถอดผ้าคลุมมาให้ป้าซักเดี๋ยวนี้ ชายผ้าดำปื๊ดหมดแล้ว",
+          "juice": { "anim": "shake", "fx": "dust_mote", "sfx": "paper_rustle" }
+        },
+        {
+          "speakerId": "ghost_basic",
+          "speaker": "บิลลี่",
+          "text": "เดี๋ยวครับป้า! ถ้าซักขาวจั๊วะเดี๋ยวแขกนึกว่าผ้าปูที่นอนเดินได้",
+          "juice": { "anim": "bounce", "fx": "steam", "sfx": "ui_tap" }
+        }
+      ]
+    }
+  ]
+}

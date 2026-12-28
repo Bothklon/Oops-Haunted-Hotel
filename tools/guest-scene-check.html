@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>ตรวจท่าแขกในฉากจริง</title><link rel="stylesheet" href="../assets/fonts/fonts.css"><style>body{margin:0;background:#17152b}canvas{display:inline-block}</style></head><body>
+<script type="module">
+// Guest poses in the real scene, stepped by hand. sim(seconds) advances one clock for scene and night; hit(room, uid) scares.
+import { Application, Container } from '../vendor/pixi.min.mjs';
+import { createScene, W, H } from '../src/game/scene.js';
+import * as roomFurnArt from '../src/art/room-furniture.js';
+await document.fonts.ready;
+const cfg = await (await fetch('../data/balance.json')).json();
+const beds = ['rbed_futon', 'rbed_wood', 'rbed_iron', 'rbed_canopy', 'rbed_princess', 'rbed_coffin'];
+const ids = ['guest_normal', 'guest_timid', 'guest_youtuber', 'guest_vip', 'guest_tycoon', 'guest_reviewer', 'guest_occult', 'guest_exorcist', 'guest_heir'];
+const app = new Application(); await app.init({ width: W, height: H, background: '#28244a', resolution: 2, autoDensity: true }); document.body.append(app.canvas); app.ticker.stop();
+globalThis.scene = createScene(app.stage.addChild(new Container()), { peekOptions: cfg.ghostPeek, guestOptions: cfg.guestRoutine });
+globalThis.build = (rooms = 16) => scene.build({ roomCount: rooms, open: new Set(['floor2', 'floor3', 'floor4', 'basement']), luxury: 1,
+  roomGuests: Array.from({ length: rooms }, (_, i) => ({ guestTier: ids[i % 9], variant: i % 4 })),
+  roomDecor: Array.from({ length: rooms }, (_, i) => ({ ...roomFurnArt.DEFAULT_ROOM_DECOR, bed: beds[i % 6] })), roomFurnArt,
+  ghostRoster: [['ghost_boss', 0], ['ghost_cat', -1], ['ghost_doll', -1], ['ghost_basic', 1]].map(([type, floor], i) => ({ uid: `g${i}`, type, floor, level: 1 })) });
+let clock = 0;
+globalThis.sim = (s) => { for (let i = 0; i < s * 60; i++) { clock += 1 / 60; scene.setTime((clock / 60) % 1); scene.update(1 / 60); } app.render(); return [clock.toFixed(1), scene.stats().guests.join(' '), scene.stats().peeking.join(' ')]; };
+globalThis.hit = (r, uid = 'g1') => scene.scare(r, uid, '+20', true);
+globalThis.bench = (n) => { const a = performance.now(); for (let i = 0; i < n; i++) scene.update(1 / 60); return (performance.now() - a) / n; };
+build(); sim(0.1); document.body.dataset.ready = '1';
+</script></body></html>

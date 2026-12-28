@@ -1,0 +1,79 @@
+{
+  "version": 2,
+  "maxLevel": 3,
+  "maxEquipped": 1,
+  "caps": {
+    "moneyPct": 0.12,
+    "viralTipPct": 0.10,
+    "phobiaBonusPct": 0.20,
+    "nervePiercePct": 0.14,
+    "staminaCostDelta": -5,
+    "staminaRegen": 10,
+    "specialGuestWeightPct": 0.45,
+    "reviewMoneyBonusPct": 0.12,
+    "buildDiscountPct": 0.20,
+    "ghostCapBonus": 1
+  },
+  "skills": [
+    {
+      "id": "golden_bell",
+      "slot": "desk",
+      "branch": "money",
+      "auraColor": "0xffd666",
+      "fxColor": "0xffe478",
+      "levels": [
+        { "moneyPct": 0.04, "viralTipPct": 0.03 },
+        { "moneyPct": 0.07, "viralTipPct": 0.05 },
+        { "moneyPct": 0.10, "viralTipPct": 0.08 }
+      ]
+    },
+    {
+      "id": "spook_aura",
+      "slot": "lamp",
+      "branch": "fear",
+      "auraColor": "0xb982ff",
+      "fxColor": "0xcba0ff",
+      "levels": [
+        { "phobiaBonusPct": 0.07, "nervePiercePct": 0.04 },
+        { "phobiaBonusPct": 0.12, "nervePiercePct": 0.08 },
+        { "phobiaBonusPct": 0.18, "nervePiercePct": 0.12 }
+      ]
+    },
+    {
+      "id": "ghost_tea",
+      "slot": "corner",
+      "branch": "ghost",
+      "auraColor": "0x7ef0c4",
+      "fxColor": "0x98f7d2",
+      "levels": [
+        { "staminaCostDelta": -2, "staminaRegen": 3 },
+        { "staminaCostDelta": -4, "staminaRegen": 6 },
+        { "staminaCostDelta": -5, "staminaRegen": 9 }
+      ]
+    },
+    {
+      "id": "master_builder",
+      "slot": "wall",
+      "branch": "build",
+      "auraColor": "0xffa652",
+      "fxColor": "0xffbe78",
+      "levels": [
+        { "buildDiscountPct": 0.06, "ghostCapBonus": 0 },
+        { "buildDiscountPct": 0.12, "ghostCapBonus": 0 },
+        { "buildDiscountPct": 0.18, "ghostCapBonus": 1 }
+      ]
+    },
+    {
+      "id": "eagle_eye",
+      "slot": "shelf",
+      "branch": "counter",
+      "auraColor": "0x74d8ff",
+      "fxColor": "0x9be6ff",
+      "levels": [
+        { "specialGuestWeightPct": 0.15, "reviewMoneyBonusPct": 0.03 },
+        { "specialGuestWeightPct": 0.28, "reviewMoneyBonusPct": 0.06 },
+        { "specialGuestWeightPct": 0.42, "reviewMoneyBonusPct": 0.10 }
+      ]
+    }
+  ]
+}

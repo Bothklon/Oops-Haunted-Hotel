@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "note": "ภารกิจย่อยช่วงงวด 3-5 (ใบสั่งพิเศษจากเจ้าหนี้) + คำเตือนยอดเงิน/ความกลัวเอียงข้าง สำหรับข้อ 3",
+  "config": {
+    "bountyMinSeal": 2,
+    "bountyCooldownNights": 5,
+    "imbalanceMinSeal": 1,
+    "imbalanceGapPct": 0.25,
+    "imbalanceClearGapPct": 0.15,
+    "imbalanceStreakNights": 3,
+    "imbalanceCooldownNights": 5
+  },
+  "ui": {
+    "bountyBadge": "ใบสั่งพิเศษ",
+    "bountyCompletedBadge": "ปิดใบสั่งสำเร็จ!",
+    "bountyCollapseLabel": "พับเก็บ",
+    "bountyExpandLabel": "ดูใบสั่ง",
+    "warningDismissLabel": "รับทราบ"
+  },
+  "bounties": [
+    {
+      "id": "bounty_p3_vip_phobia",
+      "minSeal": 2,
+      "title": "ใบสั่งหลอนแขกตัวตึง",
+      "shortGoal": "หลอกแขกตัวตึงตรงจุดอ่อน {cur}/{target}",
+      "text": "คืนนี้แขกสายแข็งเข้าพักเพียบ ลองหลอกหมอผี วีไอพี ทายาท หรือเสี่ยให้ตรงจุดอ่อนครบ 2 ห้องสิ",
+      "completeText": "สะใจ! แขกใจแข็งร้องลั่นแบบนี้ ข้าแถมโบนัสปิดบัญชีให้เลย",
+      "rewardHint": "+โบนัสฝั่งตามหลัง 1.5 คืน",
+      "condition": {
+        "type": "phobia_match_tiers",
+        "tiers": ["guest_exorcist", "guest_vip", "guest_heir", "guest_tycoon"],
+        "count": 2
+      },
+      "reward": {
+        "trailingNightMult": 1.5,
+        "restoreAllStamina": 0
+      },
+      "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "stamp_thud" }
+    },
+    {
+      "id": "bounty_p3_combo_trio",
+      "minSeal": 2,
+      "title": "วงผีประสานหลอน",
+      "shortGoal": "ติดคอมโบผี 3 สายในคืนเดียว ({cur}/{target})",
+      "text": "จัดผีอย่างน้อย 3 สายลงประสานหลอนในคืนเดียวให้ดูหน่อย ถ้าจังหวะสวยข้าชงกาแฟนรกแจกทั้งตึก",
+      "completeText": "เข้าขากันดีนี่ เอาแรงคืนไปทั้งตึก คืนหน้าลุยต่อได้เลย",
+      "rewardHint": "+โบนัสฝั่งตามหลัง 1.2 คืน · ฟื้นแรงผี +30%",
+      "condition": {
+        "type": "combo_ghost_types",
+        "minTypes": 3
+      },
+      "reward": {
+        "trailingNightMult": 1.2,
+        "restoreAllStamina": 30
+      },
+      "juice": { "anim": "shake", "fx": "sparkle", "sfx": "bell_ding" }
+    },
+    {
+      "id": "bounty_p4_full_house",
+      "minSeal": 3,
+      "title": "หลอนเหมาทั้งตึก",
+      "shortGoal": "หลอกเข้าเป้าครบทุกห้อง ({cur}/{target})",
+      "text": "ตึกใหญ่ขึ้นแล้วนะเจ้า คืนนี้หลอกแขกให้สะดุ้งครบทุกห้องแบบไม่พลาดแม้แต่ห้องเดียวสิ",
+      "completeText": "กรี๊ดพร้อมกันทั้งตึก! สมกับเป็นผู้จัดการงวดสี่ รับรางวัลไปเลย",
+      "rewardHint": "+โบนัสฝั่งตามหลัง 1.8 คืน",
+      "condition": {
+        "type": "all_rooms_scared",
+        "minRooms": 10
+      },
+      "reward": {
+        "trailingNightMult": 1.8,
+        "restoreAllStamina": 0
+      },
+      "juice": { "anim": "shake", "fx": "cash_burst", "sfx": "stamp_thud" }
+    },
+    {
+      "id": "bounty_p4_skill_proc",
+      "minSeal": 3,
+      "title": "โชว์ท่าไม้ตายลูกน้อง",
+      "shortGoal": "ผีปล่อยท่าประจำตัว {cur}/{target} ครั้ง",
+      "text": "จ้างผีเก่ง ๆ มาตั้งเยอะ คืนนี้ให้พวกมันโชว์ท่าไม้ตายประจำตัวครบ 4 ครั้งให้ข้าดูเป็นขวัญตาหน่อย",
+      "completeText": "อลังการมาก ข้าชอบตอนลูกน้องเจ้าขยันแบบนี้ เอาโบนัสไปแบ่งกัน",
+      "rewardHint": "+โบนัสฝั่งตามหลัง 1.4 คืน · ฟื้นแรงผี +30%",
+      "condition": {
+        "type": "skill_procs_in_night",
+        "count": 4
+      },
+      "reward": {
+        "trailingNightMult": 1.4,
+        "restoreAllStamina": 30
+      },
+      "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+    },
+    {
+      "id": "bounty_p5_heir_tycoon",
+      "minSeal": 4,
+      "title": "รับน้องกระเป๋าหนัก",
+      "shortGoal": "หลอกทายาท/เสี่ยตรงจุดอ่อน {cur}/{target}",
+      "text": "งวดสุดท้ายแล้ว ทายาทกับเสี่ยกระเป๋าหนักใจแข็งเป็นหิน ลองจัดชุดหลอนตรงจุดอ่อนให้สะดุ้งครบ 2 ห้องสิ",
+      "completeText": "สะดุ้งจนแบงก์ร่วงเต็มพื้น! แบบนี้ปิดหนี้ 5 ล้านได้แน่นอน",
+      "rewardHint": "+โบนัสฝั่งตามหลัง 2.0 คืน",
+      "condition": {
+        "type": "phobia_match_tiers",
+        "tiers": ["guest_heir", "guest_tycoon"],
+        "count": 2
+      },
+      "reward": {
+        "trailingNightMult": 2.0,
+        "restoreAllStamina": 0
+      },
+      "juice": { "anim": "shake", "fx": "cash_burst", "sfx": "stamp_thud" }
+    },
+    {
+      "id": "bounty_p5_phobia_sweep",
+      "minSeal": 4,
+      "title": "จี้จุดอ่อนรวดเดียว",
+      "shortGoal": "หลอกตรงจุดอ่อน {cur}/{target} ห้องในคืนเดียว",
+      "text": "โค้งสุดท้ายอย่าหลอกมั่ว จับคู่ผีกับห้องให้ตรงจุดอ่อนแขกอย่างน้อย 4 ห้องในคืนเดียว ข้าจัดรางวัลใหญ่ให้",
+      "completeText": "แม่นทุกดอก! ทั้งเงินทั้งความกลัวพุ่งแบบนี้ ข้าชักอยากเปิดสาขาสองแล้ว",
+      "rewardHint": "+โบนัสฝั่งตามหลัง 1.6 คืน · ฟื้นแรงผี +30%",
+      "condition": {
+        "type": "phobia_matches_in_night",
+        "count": 4
+      },
+      "reward": {
+        "trailingNightMult": 1.6,
+        "restoreAllStamina": 30
+      },
+      "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "stamp_thud" }
+    }
+  ],
+  "imbalanceWarnings": {
+    "money_ahead": {
+      "trailingCurrency": "fear",
+      "hudPill": "ความกลัวตามหลัง · เสี่ยงจบสายเจ้าสัว",
+      "tip": "สลับสกิลผู้จัดการสายหลอน หรือจัดผีให้ตรงจุดอ่อนแขกบนชั้นนั้น",
+      "devilLines": [
+        "เงินล้นตู้แต่ความกลัวตามหลังห่างนะเจ้า ปล่อยไว้ระวังหลุดไปจบสายเจ้าสัวล่ะ",
+        "โรงแรมเจ้าเริ่มหรูเกินผีสิงแล้ว รีบจับคู่ผีตรงจุดอ่อนแขกเร่งยอดหลอนหน่อย",
+        "ยอดเงินนำโด่งเชียว ถ้าอยากปิดสัญญาแบบหุ้นส่วน รีบสลับสกิลสายหลอนด่วน"
+      ],
+      "juice": { "anim": "sway", "fx": "alert_pop", "sfx": "paper_rustle" }
+    },
+    "fear_ahead": {
+      "trailingCurrency": "money",
+      "hudPill": "เงินตามหลัง · เสี่ยงจบสายผู้จัดการนรก",
+      "tip": "อัปเตียงและเฟอร์นิเจอร์เพิ่มค่าห้อง หรือเลือกตัวเลือกเก็บเงินหน้าเคาน์เตอร์",
+      "devilLines": [
+        "หลอนจนแขกขวัญผวา แต่เงินในบัญชีตามหลังห่างนะ ระวังได้ตำแหน่งผู้จัดการนรกฟรี ๆ",
+        "ยอดความกลัวนำลิ่วเลยเจ้า อย่าลืมอัปเตียงกับเก็บค่าห้องเพิ่มด้วยล่ะ",
+        "ผีขยันดีแต่เงินเริ่มขาดมือ ถ้าไม่อยากทำงานให้ข้าฟรีตลอดชีวิต รีบปั่นยอดเงินหน่อย"
+      ],
+      "juice": { "anim": "sway", "fx": "alert_pop", "sfx": "paper_rustle" }
+    }
+  }
+}

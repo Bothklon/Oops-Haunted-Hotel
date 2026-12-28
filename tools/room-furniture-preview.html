@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Room &amp; Furniture Upgrade Preview — Oops! Haunted Hotel</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <link rel="stylesheet" href="../src/game/ui_phase1.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 10px;
+      background: #161b33;
+      color: var(--ink);
+      overflow-y: auto;
+    }
+    .wrap {
+      max-width: 370px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sheet {
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--cream) var(--paper);
+      box-shadow: inset 1.5px 1.5px 0 var(--rim), 0 8px 20px rgba(10, 12, 28, 0.5);
+    }
+    .sheet h2 {
+      margin: 0 0 8px;
+      font: 700 17px/1.4 var(--title);
+      color: var(--ink);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 11px;
+      background: rgba(255, 248, 238, 0.78);
+      box-shadow: inset 1px 1px 0 var(--rim), 1px 2px 5px rgba(22, 27, 51, 0.16);
+      text-align: center;
+    }
+    .tile img {
+      width: 132px;
+      height: 132px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(22, 27, 51, 0.3);
+      image-rendering: auto;
+    }
+    .tile strong {
+      font-size: 14px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .tile small {
+      font-size: 13px;
+      line-height: 1.3;
+      color: var(--ink-soft);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .tabs button {
+      min-height: 44px;
+      border-radius: 10px;
+      background: #2a2142;
+      color: #f4e8d0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .tabs button[aria-pressed="true"] {
+      background: #8c2f45;
+      box-shadow: inset 1px 1px 0 #d5788a;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button id="btn-levels" type="button" aria-pressed="true">ระดับห้อง Lv.0–Lv.6</button>
+      <button id="btn-themes" type="button" aria-pressed="false">ธีมผีสิง 4 แบบ</button>
+    </div>
+
+    <section id="sec-levels" class="sheet">
+      <h2>พัฒนาการเฟอร์นิเจอร์และห้อง (Lv.0 → Lv.6)</h2>
+      <div id="grid-levels" class="grid"></div>
+    </section>
+
+    <section id="sec-themes" class="sheet" hidden>
+      <h2>ธีมห้องผีสิง 4 สาย (บนห้อง Lv.5)</h2>
+      <div id="grid-themes" class="grid"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { roomUrl, emptyRoom, paperUrl } from '../src/art/pieces.js';
+    import { themePreviewUrl } from '../src/art/themes.js';
+
+    document.documentElement.style.setProperty('--paper', `url(${paperUrl('#f4e8d0')})`);
+
+    const LEVELS = [
+      [0, 0, 'Lv.0 ห้องโทรม', 'เตียงปะชุน · หลอดเปลือย · ลังไม้'],
+      [1, 1, 'Lv.1 ติดแอร์', 'แอร์ติดผนัง · โต๊ะข้างเตียง+โคม'],
+      [2, 2, 'Lv.2 วินเทจอบอุ่น', 'เตียงหัวโค้ง · ตู้ลิ้นชัก · พรมทอ'],
+      [3, 0, 'Lv.3 บูติกหลอน', 'ม่านกำมะหยี่ · ผนังบัวไม้ · กรอบรูป'],
+      [4, 1, 'Lv.4 แกรนด์สวีท', 'แชนเดอเลียร์ · พรมหรู · สตูลปลายเตียง'],
+      [5, 3, 'Lv.5 วิกตอเรียน', 'ผ้านวมขลิบทอง · กระถางต้นไม้ · ตาวาว'],
+      [6, 0, 'Lv.6 สูทจักรพรรดิ', 'เตียงสี่เสาม่านรูด · โคม 5 ช่อ · ชุดน้ำชา'],
+    ];
+    const lvGrid = document.getElementById('grid-levels');
+    for (const [lv, variant, title, desc] of LEVELS) {
+      const d = document.createElement('div');
+      d.className = 'tile';
+      d.innerHTML = `<img src="${roomUrl(variant, lv)}" alt="${title}"><strong>${title}</strong><small>${desc}</small>`;
+      lvGrid.appendChild(d);
+    }
+    const emptyTile = document.createElement('div');
+    emptyTile.className = 'tile';
+    emptyTile.innerHTML = `<img src="${emptyRoom(0).canvas.toDataURL()}" alt="ห้องว่าง"><strong>ห้องร้างยังไม่เปิด</strong><small>ผ้าคลุมกันฝุ่น · กระเป๋าเก่า</small>`;
+    lvGrid.appendChild(emptyTile);
+
+    const THEMES = [
+      ['candle', 0, 'ห้องเทียนสลัว', 'เชิงเทียนเหล็กดัด · ม่านขลิบทอง'],
+      ['musicbox', 1, 'ห้องกล่องดนตรี', 'เครื่องเล่นแผ่นเสียงแตรทองเหลือง'],
+      ['dollhouse', 3, 'ห้องตุ๊กตาโบราณ', 'ชั้นตุ๊กตา 3 ตัว · กระต่ายเย็บมือ'],
+      ['mirror_hall', 2, 'ห้องกระจกเงา', 'กระจกตั้งพื้นวิกตอเรียน · เงาผีแอบยิ้ม'],
+    ];
+    const thGrid = document.getElementById('grid-themes');
+    for (const [id, variant, title, desc] of THEMES) {
+      const d = document.createElement('div');
+      d.className = 'tile';
+      d.innerHTML = `<img src="${themePreviewUrl(id, 5, variant)}" alt="${title}"><strong>${title}</strong><small>${desc}</small>`;
+      thGrid.appendChild(d);
+    }
+
+    function showTab(tab) {
+      const isLv = tab === 'levels';
+      document.getElementById('sec-levels').hidden = !isLv;
+      document.getElementById('sec-themes').hidden = isLv;
+      document.getElementById('btn-levels').setAttribute('aria-pressed', String(isLv));
+      document.getElementById('btn-themes').setAttribute('aria-pressed', String(!isLv));
+    }
+    document.getElementById('btn-levels').addEventListener('click', () => showTab('levels'));
+    document.getElementById('btn-themes').addEventListener('click', () => showTab('themes'));
+    const init = new URLSearchParams(location.search).get('tab');
+    showTab(init === 'themes' ? 'themes' : 'levels');
+  </script>
+</body>
+</html>

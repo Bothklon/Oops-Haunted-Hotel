@@ -1,0 +1,270 @@
+/* Narrative Extras UI — Watercolor Shadow-Box Paper-Cut Style (390px mobile)
+ * Includes:
+ * 1. Dual-Portrait Ghost Banter Card (.banter-card)
+ * 2. Returning Regular Chapter Stamp Pill (.arc-step-pill)
+ * 3. High-Stakes Period 4-5 Devil Deal Card Accent (.deal-high-stakes)
+ * Zero heavy CSS filters, Thai font >= 14px, touch targets >= 44px, reduce-motion safe.
+ */
+
+/* Ensure book modal (banter / deal / summary) always layers above fullscreen counter modal (z-index: 6) */
+#modal {
+  z-index: 16;
+}
+
+/* ===== 1. DUAL-PORTRAIT GHOST BANTER CARD ===== */
+.banter-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  background: var(--cream, #f4ead6) var(--paper, none);
+  color: var(--ink, #2a2142);
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--rim, #fff8ee),
+    0 0 0 2px rgba(42, 33, 66, 0.16),
+    0 8px 20px rgba(22, 27, 51, 0.36);
+  contain: layout paint style;
+}
+
+.banter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.banter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #3a2d5c;
+  color: #ffe5a3;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: inset 1px 1px 0 rgba(255, 248, 238, 0.25);
+}
+
+#modal .banter-close,
+.banter-close {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(42, 33, 66, 0.1);
+  color: var(--ink, #2a2142);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.banter-portraits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+  padding: 6px 4px 2px;
+}
+
+.banter-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px 6px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2d2549 0%, #4b386b 100%);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 248, 238, 0.22),
+    0 3px 8px rgba(22, 27, 51, 0.28);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+.banter-portrait img {
+  width: 76px;
+  height: 84px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Right ghost flips horizontally to face the left ghost */
+.banter-portrait.is-right img,
+.banter-portrait:last-child img {
+  transform: scaleX(-1);
+}
+
+.banter-portrait-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff8ee;
+  text-align: center;
+}
+
+.banter-portrait.is-speaking {
+  opacity: 1;
+  transform: scale(1.04) translateY(-2px);
+  box-shadow:
+    inset 1.5px 1.5px 0 #fff8ee,
+    0 0 0 2.5px #e6b24c,
+    0 6px 14px rgba(22, 27, 51, 0.36);
+}
+
+.banter-portrait.is-listening {
+  opacity: 0.7;
+  transform: scale(0.94);
+}
+
+.banter-bubble {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 248, 238, 0.86);
+  box-shadow:
+    inset 1px 1px 0 #fff8ee,
+    0 2px 6px rgba(22, 27, 51, 0.14);
+}
+
+.banter-speaker {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--wine, #8c2f45);
+}
+
+.banter-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink, #2a2142);
+}
+
+.banter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.banter-progress {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #5b4d6d;
+  white-space: nowrap;
+}
+
+#modal .banter-next-btn,
+.banter-next-btn {
+  width: auto;
+  flex: 0 0 auto;
+  min-width: 118px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--wine, #8c2f45);
+  color: var(--rim, #fff8ee);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  box-shadow: inset 1.5px 1.5px 0 #d5788a, 0 3px 8px rgba(22, 27, 51, 0.28);
+}
+
+/* ===== 2. RETURNING REGULAR CHAPTER STAMP PILL ===== */
+.arc-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f8eed9;
+  color: #6b4319;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 1px 1px 0 #fff8ee,
+    inset 0 0 0 1.5px rgba(186, 134, 52, 0.65),
+    0 2px 5px rgba(22, 27, 51, 0.14);
+}
+
+.arc-step-pill.is-finale {
+  background: #8c2f45;
+  color: #fff4d2;
+  box-shadow:
+    inset 1px 1px 0 #e08fa0,
+    inset 0 0 0 1.5px #e6b24c,
+    0 2px 6px rgba(48, 16, 30, 0.28);
+}
+
+/* ===== 3. HIGH-STAKES PERIOD 4-5 DEVIL DEAL ACCENT ===== */
+.deal-high-stakes {
+  position: relative;
+  border-radius: 14px;
+  box-shadow:
+    inset 1.5px 1.5px 0 #ffe6a8,
+    0 0 0 2px #c83e5b,
+    0 0 0 4px rgba(230, 178, 76, 0.45),
+    0 8px 18px rgba(44, 14, 28, 0.34);
+  contain: layout paint style;
+}
+
+.deal-high-stakes-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #a4243e;
+  color: #ffe9a8;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: inset 1px 1px 0 #e3798c;
+}
+
+/* ===== 4. EPILOGUE TEASE & FOOTER ACTIONS (inside #introModal) ===== */
+.intro-tease {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(107, 78, 61, 0.32);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #7c243a;
+}
+
+.intro-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ===== 5. REDUCE-MOTION OVERRIDES ===== */
+:root[data-reduce-motion="1"] .banter-portrait {
+  transition: none !important;
+  will-change: auto;
+}
+
+:root[data-reduce-motion="1"] .banter-portrait.is-speaking,
+:root[data-reduce-motion="1"] .banter-portrait.is-listening {
+  transform: none !important;
+}

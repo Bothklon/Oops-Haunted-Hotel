@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "slots": ["head", "charm"],
+  "items": [
+    { "id": "head_nightcap",    "slot": "head",  "line": "stamina", "currency": "money", "cost": 800,    "effect": { "staminaCostDelta": -2 }  , "unlockBy": { "ghostLevel": 3 } },
+    { "id": "head_butler",      "slot": "head",  "line": "tip",     "currency": "money", "cost": 600,    "effect": { "tipBonusPct": 0.06 },     "unlockBy": { "rooms": 3 } },
+    { "id": "head_candlecrown", "slot": "head",  "line": "theme",   "currency": "money", "cost": 1200,   "effect": { "themeBonusPct": 0.05 },   "unlockBy": { "theme": "candle" } },
+    { "id": "head_guard",       "slot": "head",  "line": "floor",   "currency": "fear",  "cost": 2400,   "effect": { "floorFearPct": 0.08 },    "unlockBy": { "seal": 1 } },
+    { "id": "head_detective",   "slot": "head",  "line": "phobia",  "currency": "fear",  "cost": 3000,   "effect": { "phobiaBonusPct": 0.06 },  "unlockBy": { "seal": 1 } },
+    { "id": "head_maestro",     "slot": "head",  "line": "combo",   "currency": "fear",  "cost": 16000,  "effect": { "comboBonusPct": 0.05 },   "unlockBy": { "collectionGhosts": 4 } },
+    { "id": "head_horns",       "slot": "head",  "line": "nerve",   "currency": "fear",  "cost": 20000,  "effect": { "nervePiercePct": 0.07 },  "unlockBy": { "seal": 2 } },
+    { "id": "head_veil",        "slot": "head",  "line": "cap",     "currency": "fear",  "cost": 90000,  "effect": { "fearCapPct": 0.05 },      "unlockBy": { "seal": 3 } },
+    { "id": "charm_coffee",     "slot": "charm", "line": "stamina", "currency": "money", "cost": 0,      "effect": { "staminaCostDelta": -3 },   "unlockBy": { "night": 3 } },
+    { "id": "charm_bell",       "slot": "charm", "line": "tip",     "currency": "money", "cost": 3800,   "effect": { "tipBonusPct": 0.12 },     "unlockBy": { "rooms": 5 } },
+    { "id": "charm_candelabra", "slot": "charm", "line": "theme",   "currency": "money", "cost": 60000,  "effect": { "themeBonusPct": 0.10 },   "unlockBy": { "seal": 2, "theme": "dollhouse" } },
+    { "id": "charm_keys",       "slot": "charm", "line": "floor",   "currency": "fear",  "cost": 9500,   "effect": { "floorFearPct": 0.14 },    "unlockBy": { "rooms": 8 } },
+    { "id": "charm_magnifier",  "slot": "charm", "line": "phobia",  "currency": "fear",  "cost": 9000,   "effect": { "phobiaBonusPct": 0.12 },  "unlockBy": { "collectionGuests": 4 } },
+    { "id": "charm_chains",     "slot": "charm", "line": "nerve",   "currency": "fear",  "cost": 55000,  "effect": { "nervePiercePct": 0.15 },  "unlockBy": { "seal": 2, "collectionGhosts": 5 } },
+    { "id": "charm_baton",      "slot": "charm", "line": "combo",   "currency": "fear",  "cost": 180000, "effect": { "comboBonusPct": 0.10 },   "unlockBy": { "seal": 3, "collectionGhosts": 5 } },
+    { "id": "charm_lantern",    "slot": "charm", "line": "cap",     "currency": "fear",  "cost": 300000, "effect": { "fearCapPct": 0.10 },      "unlockBy": { "seal": 4 } }
+  ]
+}

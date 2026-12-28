@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase A — New Characters &amp; Codex Silhouette Preview (390px)</title>
+  <link rel="stylesheet" href="../src/game/codex_v2.css" />
+  <style>
+    :root {
+      --ink: #1f1b38;
+      --cream: #f4ead8;
+      --rim: #fff8ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #17152b;
+      color: #fff8ee;
+      font-family: "IBM Plex Sans Thai Looped", "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .phone {
+      width: 390px;
+      background: #231e3d;
+      border-radius: 26px;
+      padding: 14px 12px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #4c4170;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-label {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f6cf70;
+      text-align: center;
+    }
+    .roster-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .roster-row {
+      display: grid;
+      grid-template-columns: 78px 66px 78px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 14px;
+      background: #f4ead8;
+      color: #1f1b38;
+      box-shadow: inset 1.5px 1.5px 0 #fff8ee;
+    }
+    .cell-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .cell-box small {
+      font-size: 11px;
+      font-weight: 600;
+      color: #5a4c6e;
+    }
+    .thumb-bust {
+      width: 68px;
+      height: 75px;
+      border-radius: 10px;
+      background: #362f58;
+      object-fit: contain;
+    }
+    .thumb-bust.is-sil {
+      background: linear-gradient(180deg, #d7cab5 0%, #b8a898 100%);
+    }
+    .thumb-mini {
+      width: 58px;
+      height: 62px;
+      border-radius: 10px;
+      background: #4e426e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-col b { font-size: 14px; line-height: 1.35; }
+    .meta-col span { font-size: 12px; color: #5b4d70; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <!-- Phone 1: New Phase A Characters (Counter Bust vs In-Building Sprite vs Silhouette ???) -->
+  <section class="phone">
+    <p class="panel-label">เฟส A: ตัวละครใหม่ 4 แขก + 3 ผี (หน้าเคาน์เตอร์ · ในตึก · เงา ???)</p>
+    <div id="roster" class="roster-grid"></div>
+  </section>
+
+  <!-- Phone 2: 390px Guestbook & Ghost Codex UI + Unlock Banner -->
+  <section class="phone">
+    <p class="panel-label">หน้าสมุดทะเบียนแขก &amp; ทำเนียบผี (390px Paper-Cut)</p>
+    <div id="toastSlot"></div>
+    <div class="codex-sheet">
+      <div class="codex-head">
+        <h2 class="codex-title">สมุดทะเบียนโรงแรม</h2>
+        <span class="codex-count-pill">ค้นพบ 7/15</span>
+      </div>
+      <div class="codex-tabs">
+        <button id="tabGuests" class="codex-tab is-active" type="button">แขก (4/9)</button>
+        <button id="tabGhosts" class="codex-tab" type="button">ผี (3/6)</button>
+      </div>
+      <div id="codexGrid" class="codex-grid"></div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { guestBody, guestHead, ghost, paperUrl } from '../src/art/pieces.js';
+    import {
+      guestPortraitUrl, ghostPortraitUrl,
+      guestSilhouetteUrl, ghostSilhouetteUrl
+    } from '../src/art/counter-portraits.js';
+
+    document.documentElement.style.setProperty('--paper', `url(${paperUrl('#f4ead8')})`);
+
+    const NEW_CAST = [
+      { kind: 'guest', id: 'guest_reviewer', name: 'นักรีวิวปากแจ๋ว', tag: 'กลัวเสียง', v: 0 },
+      { kind: 'guest', id: 'guest_occult', name: 'คู่รักสายมู', tag: 'กลัวความมืด', v: 0 },
+      { kind: 'guest', id: 'guest_exorcist', name: 'หมอผีตกอับ', tag: 'กลัวตุ๊กตา', v: 0 },
+      { kind: 'guest', id: 'guest_heir', name: 'ทายาทเจ้าของตึกเก่า', tag: 'กลัวกระจก', v: 0 },
+      { kind: 'ghost', id: 'ghost_musicbox', name: 'น้องกล่องดนตรี', tag: 'สายเสียง', v: 0 },
+      { kind: 'ghost', id: 'ghost_doll', name: 'ตุ๊กตาหน้าตาย', tag: 'สายตุ๊กตา', v: 1 },
+      { kind: 'ghost', id: 'ghost_mirror', name: 'เงาในกระจก', tag: 'สายกระจก', v: 0 },
+    ];
+
+    function makeMiniCanvas(item) {
+      const c = document.createElement('canvas');
+      c.width = 58; c.height = 62;
+      const g = c.getContext('2d');
+      if (item.kind === 'guest') {
+        const b = guestBody(item.id, item.v).canvas;
+        const h = guestHead(item.id, false, item.v).canvas;
+        g.drawImage(b, 9, 23, 40, 40);
+        g.drawImage(h, 9, 3, 40, 40);
+      } else {
+        const gh = ghost(item.id, item.v).canvas;
+        const scale = Math.min(54 / gh.width, 56 / gh.height);
+        const w = gh.width * scale, h = gh.height * scale;
+        g.drawImage(gh, (58 - w) / 2, (62 - h) / 2, w, h);
+      }
+      return c;
+    }
+
+    const roster = document.getElementById('roster');
+    for (const item of NEW_CAST) {
+      const row = document.createElement('div');
+      row.className = 'roster-row';
+      const bustUrl = item.kind === 'guest'
+        ? guestPortraitUrl(item.id, item.v, 'calm')
+        : ghostPortraitUrl(item.id, item.v, 'sassy');
+      const silUrl = item.kind === 'guest'
+        ? guestSilhouetteUrl(item.id, item.v)
+        : ghostSilhouetteUrl(item.id, item.v);
+
+      row.innerHTML = `
+        <div class="cell-box"><img class="thumb-bust" src="${bustUrl}" alt="" /><small>เคาน์เตอร์</small></div>
+        <div class="cell-box"><div class="thumb-mini"></div><small>ในตึก</small></div>
+        <div class="cell-box"><img class="thumb-bust is-sil" src="${silUrl}" alt="" /><small>เงา ???</small></div>
+        <div class="meta-col"><b>${item.name}</b><span>${item.tag}</span></div>
+      `;
+      row.querySelector('.thumb-mini').appendChild(makeMiniCanvas(item));
+      roster.appendChild(row);
+    }
+
+    // Unlock Toast Demo
+    document.getElementById('toastSlot').innerHTML = `
+      <div class="codex-unlock-toast">
+        <img src="${ghostPortraitUrl('ghost_musicbox', 0, 'happy')}" alt="" />
+        <div class="codex-unlock-toast-body">
+          <span class="codex-unlock-toast-kicker">ปลดล็อกผีตัวใหม่!</span>
+          <span class="codex-unlock-toast-name">น้องกล่องดนตรี (สายเสียง)</span>
+        </div>
+      </div>
+    `;
+
+    const CODEX_GUESTS = [
+      { id: 'guest_normal', name: 'แขกขาจร', tag: 'กลัวความมืด', unlocked: true },
+      { id: 'guest_reviewer', name: 'นักรีวิวปากแจ๋ว', tag: 'กลัวเสียง', unlocked: true },
+      { id: 'guest_occult', name: 'คู่รักสายมู', tag: 'กลัวความมืด', unlocked: true },
+      { id: 'guest_exorcist', name: 'หมอผีตกอับ', hint: 'งวด 2 + อัปตู้และพรม Lv.3', unlocked: false },
+      { id: 'guest_heir', name: 'ทายาทเจ้าของตึกเก่า', hint: 'งวด 3 + ห้องกระจกเงา 1 ห้อง', unlocked: false },
+      { id: 'guest_tycoon', name: 'เสี่ยกระเป๋าหนัก', hint: 'ส่งส่วยงวดที่ 4', unlocked: false },
+    ];
+    const CODEX_GHOSTS = [
+      { id: 'ghost_basic', name: 'น้องผ้าคลุม', tag: 'ผีฝึกหัด', unlocked: true },
+      { id: 'ghost_musicbox', name: 'น้องกล่องดนตรี', tag: 'สายเสียง', unlocked: true },
+      { id: 'ghost_doll', name: 'ตุ๊กตาหน้าตาย', hint: 'งวด 2 + อัปโคมไฟ Lv.2', unlocked: false },
+      { id: 'ghost_mirror', name: 'เงาในกระจก', hint: 'งวด 3 + ห้องกระจกเงา 1 ห้อง', unlocked: false },
+      { id: 'ghost_boss', name: 'ท่านใต้ถุน', hint: 'ส่งส่วยงวดที่ 4', unlocked: false },
+    ];
+
+    const grid = document.getElementById('codexGrid');
+    const tabGuests = document.getElementById('tabGuests');
+    const tabGhosts = document.getElementById('tabGhosts');
+
+    function renderCodex(kind) {
+      const list = kind === 'guest' ? CODEX_GUESTS : CODEX_GHOSTS;
+      tabGuests.classList.toggle('is-active', kind === 'guest');
+      tabGhosts.classList.toggle('is-active', kind === 'ghost');
+      grid.innerHTML = '';
+      for (const item of list) {
+        const card = document.createElement('article');
+        card.className = `codex-card ${item.unlocked ? 'is-unlocked' : 'is-locked'}`;
+        const src = item.unlocked
+          ? (kind === 'guest' ? guestPortraitUrl(item.id, 0, 'calm') : ghostPortraitUrl(item.id, 0, 'sassy'))
+          : (kind === 'guest' ? guestSilhouetteUrl(item.id, 0) : ghostSilhouetteUrl(item.id, 0));
+        card.innerHTML = `
+          ${item.unlocked ? '<span class="codex-stamp">พบแล้ว</span>' : ''}
+          <div class="codex-portrait-frame">
+            <img src="${src}" alt="" />
+            ${item.unlocked ? '' : '<span class="codex-mystery-badge">???</span>'}
+          </div>
+          <h3 class="codex-name">${item.unlocked ? item.name : 'ยังไม่ค้นพบ'}</h3>
+          ${item.unlocked ? `<span class="codex-tag">${item.tag}</span>` : `<p class="codex-hint">${item.hint}</p>`}
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    tabGuests.onclick = () => renderCodex('guest');
+    tabGhosts.onclick = () => renderCodex('ghost');
+    renderCodex('guest');
+  </script>
+</body>
+</html>

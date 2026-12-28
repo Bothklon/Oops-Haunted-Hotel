@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>ตรวจผีโผล่ในฉากจริง</title><link rel="stylesheet" href="../assets/fonts/fonts.css"><style>body{margin:0;background:#17152b}canvas{display:inline-block}</style></head><body>
+<script type="module">
+// Art check in the real scene at 390 px: lobby tiers 0-2 side by side. ?floor=roof|G|0..4&day=0..1&t=seconds&n=max ghosts
+import { Application, Container } from '../vendor/pixi.min.mjs';
+import { createScene, W, H } from '../src/game/scene.js';
+await document.fonts.ready;
+const q = new URLSearchParams(location.search), floor = q.get('floor') ?? 'roof';
+const roster = [['ghost_boss', {}], ['ghost_cat', { head: 'head_nightcap' }], ['ghost_doll', {}], ['ghost_basic', {}, 0], ['ghost_mirror', {}, 1], ['ghost_mid', {}, null, true]].map(([type, gear, fl, resting], i) => ({ uid: `g${i}`, type, gear, floor: fl ?? undefined, resting }));
+globalThis.scenes = [];
+for (const tier of [0, 1, 2]) {
+  const app = new Application(); await app.init({ width: W, height: H, background: '#28244a' }); document.body.append(app.canvas); app.ticker.stop();
+  const world = app.stage.addChild(new Container()), scene = createScene(world, { peekOptions: { maxGhosts: Number(q.get('n')) || 6, maxRoof: 4, rest: 0.5, show: 60 } });
+  scene.build({ roomCount: 8, open: new Set(['floor2']), luxury: 1, lobbyTier: tier, ghostRoster: roster });
+  scene.setTime(Number(q.get('day')) || 0); scene.focusFloor(floor === 'roof' ? 3 : floor === 'G' ? 'G' : Number(floor));
+  for (let i = 0; i < (Number(q.get('t')) || 12) * 30; i++) scene.update(1 / 30);
+  app.render(); scenes.push(scene);
+}
+document.body.dataset.ready = JSON.stringify(scenes.map((s) => s.stats().peeking));
+</script></body></html>

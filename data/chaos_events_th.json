@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "evt_day_overtime_strike",
+      "timeOfDay": "day",
+      "minSeal": 0,
+      "speaker": "มาดามเวลเว็ต",
+      "title": "ผีประท้วงขอโอที",
+      "text": "หลอกแขกติดกันมาหลายคืน ไม่มีสวัสดิการเลยเหรอ คืนนี้พวกฉันจะอู้งานนะ",
+      "choices": [
+        {
+          "label": "เลี้ยงกาแฟทั้งทีม",
+          "costHint": "-400 เงิน",
+          "effectHint": "ผีฟื้นแรง +50 · กลัว +20% (1 คืน)",
+          "cost": { "money": 400 },
+          "effect": { "restoreAllStamina": 50, "fearMult": 1.2, "nights": 1 },
+          "reply": "ค่อยคุยกันรู้เรื่องหน่อย คืนนี้จัดเต็มให้เลย",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ขอติดไว้ก่อน",
+          "costHint": "ฟรี",
+          "effectHint": "ผีเหนื่อยไวขึ้น 1 คืน",
+          "cost": {},
+          "effect": { "staminaCostMult": 1.25, "nights": 1 },
+          "reply": "จ้ะ จำไว้เลยนะ คืนนี้ฉันหลอกแบบออมแรง",
+          "juice": { "anim": "squash", "fx": "steam", "sfx": "paper_flip" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_day_midnight_keys",
+      "timeOfDay": "day",
+      "minSeal": 0,
+      "speaker": "มิดไนท์",
+      "title": "แมวดำคาบกุญแจหาย",
+      "text": "มิดไนท์คาบพวงกุญแจห้องพักวิ่งขึ้นฝ้าไปแล้ว แขกยืนงงเต็มหน้าล็อบบี้",
+      "choices": [
+        {
+          "label": "แจกคูปองปลอบแขก",
+          "costHint": "-250 เงิน",
+          "effectHint": "ค่าห้องคืนนี้ +25%",
+          "cost": { "money": 250 },
+          "effect": { "moneyMult": 1.25, "nights": 1 },
+          "reply": "แขกยิ้มกริ่มแถมอัปเกรดห้องเพิ่มด้วย",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เนียนบอกเกมล่าสมบัติ",
+          "costHint": "ฟรี",
+          "effectHint": "กลัว +12% (1 คืน)",
+          "cost": {},
+          "effect": { "fearMult": 1.12, "nights": 1 },
+          "reply": "แขกเดินหากุญแจตามซอกมืดกันอย่างอินเลย",
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_day_streamer_rant",
+      "timeOfDay": "day",
+      "minSeal": 1,
+      "speaker": "นักไลฟ์ล่าผี",
+      "title": "นักไลฟ์โวยผีหลอกไม่พอ",
+      "text": "คลิปเมื่อคืนยอดวิวน้อยมาก ถ้าคืนนี้ไม่หลอนกว่าเดิมผมรีวิว 1 ดาวนะ!",
+      "choices": [
+        {
+          "label": "ท้าให้อยู่ต่อคืนนี้",
+          "costHint": "ฟรี",
+          "effectHint": "ทิปไวรัล +40% · กลัว +15% (1 คืน)",
+          "cost": {},
+          "effect": { "viralTipMult": 1.4, "fearMult": 1.15, "nights": 1 },
+          "reply": "ได้! เดี๋ยวคืนนี้ตั้งกล้องสี่มุมรอดูเลย",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "คืนเงินปิดปาก",
+          "costHint": "-500 เงิน",
+          "effectHint": "โบนัสดาวโรงแรม +8% คืนถัดไป",
+          "cost": { "money": 500 },
+          "effect": { "reviewBonusPct": 0.08 },
+          "reply": "โอเคครับ เห็นแก่บริการดี เดี๋ยวชมให้ในคลิป",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_night_bell_head",
+      "timeOfDay": "night",
+      "minSeal": 0,
+      "speaker": "มิสเตอร์เบลล์",
+      "title": "หัวกลิ้งเข้าห้องแขก",
+      "text": "มิสเตอร์เบลล์สะดุดพรมทำหัวกลิ้งเข้าไปทักแขกถึงปลายเตียง แขกนึกว่าเป็นโชว์ต้อนรับ!",
+      "choices": [
+        {
+          "label": "เนียนบอกโชว์ 5 ดาว",
+          "costHint": "ฟรี",
+          "effectHint": "ทิปไวรัล +30% · กลัว +15% (1 คืน)",
+          "cost": {},
+          "effect": { "viralTipMult": 1.3, "fearMult": 1.15, "nights": 1 },
+          "reply": "แขกปรบมือทั้งที่ขาสั่น แถมควักทิปให้ด้วย!",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "รีบเก็บหัวกลับเงียบๆ",
+          "costHint": "ฟรี",
+          "effectHint": "ผีฟื้นแรง +20",
+          "cost": {},
+          "effect": { "restoreAllStamina": 20 },
+          "reply": "โล่งอกไปที แขกนึกว่าแค่ฝันไปเอง",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_night_exorcist_smoke",
+      "timeOfDay": "night",
+      "minSeal": 0,
+      "speaker": "หมอผีตกอับ",
+      "title": "จุดธูปผิดสูตรควันตลบ",
+      "text": "แขกห้องข้างบนจุดธูปไล่ผีผิดสูตร ควันหอมคลุ้งจนผีทั้งตึกคึกคักแทนที่จะกลัว!",
+      "choices": [
+        {
+          "label": "ปล่อยควันลอยตามเลย",
+          "costHint": "ค่าห้อง -10% (1 คืน)",
+          "effectHint": "สายมืด x1.4 · กลัว +15% (1 คืน)",
+          "cost": { "moneyMult": 0.9, "nights": 1 },
+          "effect": { "traitBoost": "dark", "mult": 1.4, "fearMult": 1.15, "nights": 1 },
+          "reply": "ควันทึบจนมองไม่เห็นทาง ผีโผล่ทีเดียวกรี๊ดลั่นชั้น!",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เปิดหน้าต่างไล่ควัน",
+          "costHint": "ฟรี",
+          "effectHint": "ปลอดภัย · ค่าห้องปกติ",
+          "cost": {},
+          "effect": {},
+          "reply": "อากาศโล่งขึ้นเยอะ แขกหลับต่อแบบไม่ติดใจ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "steam", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_night_ghost_duel",
+      "timeOfDay": "night",
+      "minSeal": 0,
+      "speaker": "บิลลี่",
+      "title": "ผีแย่งห้องหลอกกัน",
+      "text": "บิลลี่กับดอลลี่เถียงกันหน้าประตูว่าใครจะเข้าหลอกห้องนี้ก่อนจนแขกเริ่มสงสัย!",
+      "choices": [
+        {
+          "label": "ยุให้แข่งกันเลย",
+          "costHint": "ผีเหนื่อยไว x1.35 (1 คืน)",
+          "effectHint": "ความกลัว +35% (1 คืน)",
+          "cost": { "staminaCostMult": 1.35, "nights": 1 },
+          "effect": { "fearMult": 1.35, "nights": 1 },
+          "reply": "สองผีรุมหลอกคอมโบคู่ แขกตาค้างยันเช้า!",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จับแยกคนละชั้น",
+          "costHint": "ฟรี",
+          "effectHint": "ผีประหยัดแรง 1 คืน",
+          "cost": {},
+          "effect": { "staminaCostMult": 0.8, "nights": 1 },
+          "reply": "เรียบร้อย ทำงานเป็นระบบขึ้นเยอะเลย",
+          "juice": { "anim": "bounce", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_day_dusty_clean",
+      "timeOfDay": "day",
+      "minSeal": 0,
+      "speaker": "มิสซิสดัสตี้",
+      "title": "ป้าเผลอกวาดของขลังทิ้ง",
+      "text": "มิสซิสดัสตี้กวาดล็อบบี้สะอาดจนเผลอโกยผ้าคลุมสำรองกับเครื่องรางลงถังขยะไปหมดแล้ว",
+      "choices": [
+        {
+          "label": "ซื้อของใหม่ปลอบใจ",
+          "costHint": "-350 เงิน",
+          "effectHint": "ผีฟื้นแรง +25 · กลัว +18% (1 คืน)",
+          "cost": { "money": 350 },
+          "effect": { "restoreAllStamina": 25, "fearMult": 1.18, "nights": 1 },
+          "reply": "ป้าขอโทษนะ ทีหลังป้าจะแยกถังขยะผีไว้ให้",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ปล่อยสะอาดแบบนี้แหละ",
+          "costHint": "ฟรี",
+          "effectHint": "ค่าห้องคืนนี้ +15%",
+          "cost": {},
+          "effect": { "moneyMult": 1.15, "nights": 1 },
+          "reply": "แขกชมว่าตึกสะอาดผิดปกติ ยอมจ่ายค่าห้องเพิ่มเฉย",
+          "juice": { "anim": "sway", "fx": "cash_burst", "sfx": "paper_flip" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_day_melody_earworm",
+      "timeOfDay": "day",
+      "minSeal": 1,
+      "speaker": "เมโลดี้",
+      "title": "กล่องดนตรีเปิดวนไม่หยุด",
+      "text": "เมโลดี้ไขลานเพลินจนเพลงหลอนดังก้องทั้งตึกตั้งแต่บ่าย แขกหน้าเคาน์เตอร์เริ่มมองหน้ากันเลิ่กลั่ก",
+      "choices": [
+        {
+          "label": "เปิดลำโพงเพิ่มเลย",
+          "costHint": "-180 กลัว",
+          "effectHint": "สายเสียง x1.4 (1 คืน)",
+          "cost": { "fear": 180 },
+          "effect": { "traitBoost": "sound", "mult": 1.4, "nights": 1 },
+          "reply": "เมโลดี้ยิ้มกว้าง คืนนี้สายเสียงหลอนสะใจแน่นอน",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขอพักหูถึงหัวค่ำ",
+          "costHint": "ฟรี",
+          "effectHint": "ผีฟื้นแรง +30",
+          "cost": {},
+          "effect": { "restoreAllStamina": 30 },
+          "reply": "เมโลดี้ปิดกล่องอย่างเรียบร้อย ผีทั้งตึกได้งีบต่อ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_day_critic_inspect",
+      "timeOfDay": "day",
+      "minSeal": 1,
+      "speaker": "นักรีวิวปากแจ๋ว",
+      "title": "นักรีวิวแอบตรวจฝุ่นล็อบบี้",
+      "text": "นักรีวิวปากแจ๋วเอานิ้วปาดเคาน์เตอร์แล้วถ่ายรูปลงเพจ ขู่ว่าถ้าไม่สมจริงจะหักคะแนนยับ",
+      "choices": [
+        {
+          "label": "จัดทัวร์ชมห้องหลอน",
+          "costHint": "ฟรี",
+          "effectHint": "โบนัสดาว +8% · กลัว +12% (1 คืน)",
+          "cost": {},
+          "effect": { "reviewBonusPct": 0.08, "fearMult": 1.12, "nights": 1 },
+          "reply": "นักรีวิวขนลุกตั้งแต่ยังไม่มืด รีบพิมพ์ชมลงเพจทันที",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เสิร์ฟชาดำสูตรโรงแรม",
+          "costHint": "-300 เงิน",
+          "effectHint": "รับเงินสดทันที +750",
+          "cost": { "money": 300 },
+          "effect": { "instantMoney": 750 },
+          "reply": "เจ้าตัวถูกใจรสชาติจนเหมากระป๋องกลับบ้านไปด้วย",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_night_mira_selfie",
+      "timeOfDay": "night",
+      "minSeal": 1,
+      "speaker": "มิร่า",
+      "title": "มิร่าแอบเข้าเฟรมเซลฟี่",
+      "text": "คู่รักสายมูกำลังถ่ายเซลฟี่หน้ากระจก แต่มิร่าโผล่ชูสองนิ้วยิ้มหวานอยู่ด้านหลังเป๊ะ!",
+      "choices": [
+        {
+          "label": "ปล่อยให้โพสต์ลงโซเชียล",
+          "costHint": "ฟรี",
+          "effectHint": "ทิปไวรัล +35% · สายกระจก x1.35",
+          "cost": {},
+          "effect": { "viralTipMult": 1.35, "traitBoost": "mirror", "mult": 1.35, "nights": 1 },
+          "reply": "โพสต์ติดเทรนด์ทันที แขกแห่ทิปขอเจอมิร่าอีกรอบ!",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เรียกมิร่ากลับกระจก",
+          "costHint": "ฟรี",
+          "effectHint": "รับความกลัวทันที +350",
+          "cost": {},
+          "effect": { "instantFear": 350 },
+          "reply": "มิร่าวาร์ปหายวับต่อหน้าต่อตา แขกกรี๊ดลั่นห้อง!",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_night_grave_wifi",
+      "timeOfDay": "night",
+      "minSeal": 2,
+      "speaker": "ลอร์ดเกรฟ",
+      "title": "ท่านลอร์ดตัดสายไวไฟตึก",
+      "text": "ลอร์ดเกรฟรำคาญแสงจอมือถือแขก เลยเผลอสะบัดผ้าคลุมฟาดเราเตอร์ล็อบบี้ดับสนิท!",
+      "choices": [
+        {
+          "label": "ปล่อยมืดไร้เน็ตไปเลย",
+          "costHint": "ค่าห้อง -8% (1 คืน)",
+          "effectHint": "กลัว +30% · หลอกเพิ่ม +1 ห้อง",
+          "cost": { "moneyMult": 0.92, "nights": 1 },
+          "effect": { "fearMult": 1.3, "bonusTargets": 1, "nights": 1 },
+          "reply": "แขกไม่มีมือถือให้จ้อง หันมาเจอผีเต็มตาทุกห้อง!",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "รีบซ่อมเราเตอร์ด่วน",
+          "costHint": "-600 เงิน",
+          "effectHint": "ค่าห้องคืนนี้ +25%",
+          "cost": { "money": 600 },
+          "effect": { "moneyMult": 1.25, "nights": 1 },
+          "reply": "เน็ตกลับมาไวทันใจ แขกประทับใจจนยอมจ่ายเพิ่ม",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "steam", "sfx": "paper_flip" }
+    },
+    {
+      "id": "evt_night_dolly_hide",
+      "timeOfDay": "night",
+      "minSeal": 1,
+      "speaker": "ดอลลี่",
+      "title": "ดอลลี่ย้ายที่นั่งเองทั้งชั้น",
+      "text": "ดอลลี่แอบย้ายตุ๊กตาทุกห้องมานั่งเรียงหน้าประตูหันจ้องแขกพร้อมกันโดยไม่กะพริบตา!",
+      "choices": [
+        {
+          "label": "ให้ดอลลี่คุมจังหวะต่อ",
+          "costHint": "ผีเหนื่อยไว x1.2 (1 คืน)",
+          "effectHint": "สายตุ๊กตา x1.45 · กลัว +15%",
+          "cost": { "staminaCostMult": 1.2, "nights": 1 },
+          "effect": { "traitBoost": "doll", "mult": 1.45, "fearMult": 1.15, "nights": 1 },
+          "reply": "แขกเปิดประตูมาเจอแถวตุ๊กตาพร้อมกัน กรี๊ดสนั่นทั้งโถง!",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เก็บตุ๊กตาเข้าที่เดิม",
+          "costHint": "ฟรี",
+          "effectHint": "ผีประหยัดแรง 1 คืน",
+          "cost": {},
+          "effect": { "staminaCostMult": 0.85, "nights": 1 },
+          "reply": "ดอลลี่พยักหน้าเงียบๆ ผีทั้งตึกทำงานสบายขึ้นเยอะ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    }
+  ]
+}

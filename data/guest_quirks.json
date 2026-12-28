@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "quirkChance": 0.75,
+  "regularChance": 0.35,
+  "requestBonus": {
+    "ratePct": 0.25,
+    "fearPct": 0.15
+  },
+  "quirks": [
+    {
+      "id": "big_tipper",
+      "label": "สายเปย์",
+      "shortHint": "หลอกตรงจุดได้ทิปเพิ่ม +35%",
+      "tipBonusPct": 0.35
+    },
+    {
+      "id": "deep_sleeper",
+      "label": "หลับลึก",
+      "shortHint": "หลอกยากขึ้น แต่ค่าห้อง +25%",
+      "nerveMult": 1.25,
+      "rateMult": 1.25
+    },
+    {
+      "id": "jumpy",
+      "label": "ขี้ตกใจ",
+      "shortHint": "กลัวแรง +28% แต่พักสั้นลง 1 คืน",
+      "fearMult": 1.28,
+      "nerveMult": 0.85,
+      "stayDelta": -1
+    },
+    {
+      "id": "real_reviewer",
+      "label": "นักรีวิวตัวจริง",
+      "shortHint": "จบคืนการันตีรีวิว + โบนัสดาวโรงแรม",
+      "guaranteeReview": true,
+      "bonusStar": 1
+    },
+    {
+      "id": "night_owl",
+      "label": "นกฮูกตื่นดึก",
+      "shortHint": "แพ้ทางมืด/เสียง +20% · พักเพิ่ม 1 คืน",
+      "traitBonus": ["dark", "sound"],
+      "traitMult": 1.2,
+      "stayDelta": 1
+    }
+  ],
+  "requests": [
+    {
+      "id": "req_theme",
+      "kind": "theme",
+      "label": "ขอห้องธีม{theme}",
+      "hint": "แต่งห้องนี้เป็นธีม{theme} รับโบนัสเงิน +25% กลัว +15%"
+    },
+    {
+      "id": "req_upper",
+      "kind": "upper_floor",
+      "label": "ขออยู่ชั้นบน (ชั้น 2+)",
+      "hint": "พักชั้น 2 ขึ้นไป รับโบนัสเงิน +25% กลัว +15%"
+    },
+    {
+      "id": "req_phobia",
+      "kind": "phobia_scare",
+      "label": "ขอหลอกตรงจุดอ่อนสักที",
+      "hint": "ส่งผีตรงทางมาหลอก รับโบนัสเงิน +25% กลัว +15%"
+    },
+    {
+      "id": "req_decor",
+      "kind": "decorated_room",
+      "label": "ขอห้องแต่งเฟอร์นิเจอร์สวยๆ",
+      "hint": "วางเฟอร์นิเจอร์ใหม่ในห้องอย่างน้อย 2 ชิ้น รับโบนัสเงิน +25% กลัว +15%"
+    }
+  ]
+}

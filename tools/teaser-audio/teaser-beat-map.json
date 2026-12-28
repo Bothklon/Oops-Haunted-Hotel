@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "project": "Oops! Haunted Hotel",
+  "durationSec": 40,
+  "sampleRate": 48000,
+  "key": "C minor",
+  "bpm": 80,
+  "beatSec": 0.75,
+  "targetLoudnessLufs": -14,
+  "truePeakMaxDbtp": -1,
+  "sections": [
+    {
+      "id": "open_book_cover",
+      "startSec": 0,
+      "endSec": 2,
+      "energy": "whisper"
+    },
+    {
+      "id": "open_book_zoom",
+      "startSec": 2,
+      "endSec": 4,
+      "energy": "intrigue"
+    },
+    {
+      "id": "gameplay_counter",
+      "startSec": 4,
+      "endSec": 8.5,
+      "energy": "groove"
+    },
+    {
+      "id": "gameplay_decor",
+      "startSec": 8.5,
+      "endSec": 13,
+      "energy": "build"
+    },
+    {
+      "id": "peak_haunt_montage",
+      "startSec": 13,
+      "endSec": 20.5,
+      "energy": "peak_1"
+    },
+    {
+      "id": "peak_combo_payday",
+      "startSec": 20.5,
+      "endSec": 28,
+      "energy": "peak_2"
+    },
+    {
+      "id": "climax_wax_seal",
+      "startSec": 28,
+      "endSec": 33.5,
+      "energy": "climax"
+    },
+    {
+      "id": "hard_silence_zoom_out",
+      "startSec": 33.5,
+      "endSec": 34.2,
+      "energy": "silence"
+    },
+    {
+      "id": "close_book_logo",
+      "startSec": 34.2,
+      "endSec": 37.2,
+      "energy": "slam_resolve"
+    },
+    {
+      "id": "stinger_devil_laugh",
+      "startSec": 37.2,
+      "endSec": 40,
+      "energy": "stinger"
+    }
+  ],
+  "musicalBeatsSec": [
+    4,
+    4.75,
+    5.5,
+    6.25,
+    7,
+    7.75,
+    8.5,
+    9.25,
+    10,
+    10.75,
+    11.5,
+    12.25,
+    13,
+    13.75,
+    14.5,
+    15.25,
+    16,
+    16.75,
+    17.5,
+    18.25,
+    19,
+    19.75,
+    20.5,
+    21.25,
+    22,
+    22.75,
+    23.5,
+    24.25,
+    25,
+    25.75,
+    26.5,
+    27.25,
+    28,
+    28.75,
+    29.5,
+    30.25,
+    31,
+    31.75,
+    32.5,
+    33.25
+  ],
+  "sfxEvents": [
+    {
+      "timeSec": 0.15,
+      "cue": "book_turn_slow",
+      "beatId": "open_book_cover"
+    },
+    {
+      "timeSec": 2.15,
+      "cue": "cutscene_door_creak",
+      "beatId": "open_book_zoom"
+    },
+    {
+      "timeSec": 4.35,
+      "cue": "bell_ding",
+      "beatId": "gameplay_counter"
+    },
+    {
+      "timeSec": 8.85,
+      "cue": "book_turn",
+      "beatId": "gameplay_decor"
+    },
+    {
+      "timeSec": 10.75,
+      "cue": "stamp_thud",
+      "beatId": "gameplay_decor"
+    },
+    {
+      "timeSec": 13.5,
+      "cue": "scare_skill_chime",
+      "beatId": "peak_haunt_montage"
+    },
+    {
+      "timeSec": 16,
+      "cue": "scare_skill_scratch",
+      "beatId": "peak_haunt_montage"
+    },
+    {
+      "timeSec": 18.5,
+      "cue": "scare_skill_glass",
+      "beatId": "peak_haunt_montage"
+    },
+    {
+      "timeSec": 21.25,
+      "cue": "combo_pop",
+      "beatId": "peak_combo_payday"
+    },
+    {
+      "timeSec": 22.75,
+      "cue": "combo_pop",
+      "beatId": "peak_combo_payday"
+    },
+    {
+      "timeSec": 24.25,
+      "cue": "combo_pop",
+      "beatId": "peak_combo_payday"
+    },
+    {
+      "timeSec": 25,
+      "cue": "event_chaos",
+      "beatId": "peak_combo_payday"
+    },
+    {
+      "timeSec": 26.5,
+      "cue": "night_payday",
+      "beatId": "peak_combo_payday"
+    },
+    {
+      "timeSec": 31,
+      "cue": "stamp_thud",
+      "beatId": "climax_wax_seal"
+    },
+    {
+      "timeSec": 34.2,
+      "cue": "book_close",
+      "beatId": "close_book_logo"
+    },
+    {
+      "timeSec": 34.22,
+      "cue": "stamp_thud",
+      "beatId": "close_book_logo"
+    },
+    {
+      "timeSec": 37.25,
+      "cue": "devil_evil_laugh",
+      "beatId": "stinger_devil_laugh"
+    }
+  ]
+}

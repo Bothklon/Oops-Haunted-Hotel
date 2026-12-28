@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase B — Manager Character Creator &amp; Actions Preview (390px)</title>
+  <link rel="stylesheet" href="../src/game/creator_v2.css" />
+  <style>
+    :root { --ink: #1f1b38; --cream: #f4ead8; --rim: #fff8ee; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #17152b;
+      color: #fff8ee;
+      font-family: "IBM Plex Sans Thai Looped", "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .phone {
+      width: 390px;
+      background: #231e3d;
+      border-radius: 26px;
+      padding: 14px 12px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #4c4170;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-label {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f6cf70;
+      text-align: center;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .showcase-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 16px;
+      background: #f4ead8;
+      color: #1f1b38;
+      box-shadow: inset 1.5px 1.5px 0 #fff8ee;
+    }
+    .showcase-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #2a2142;
+    }
+    .action-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .action-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      background: #362e58;
+      color: #fff8ee;
+    }
+    .action-cell span {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .preset-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .preset-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 12px;
+      background: #332c54;
+      color: #fff8ee;
+    }
+    .preset-box img {
+      width: 92px;
+      height: 101px;
+      object-fit: contain;
+    }
+    .preset-box small {
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Phone 1: Interactive 390px Manager Creator Modal -->
+  <section class="phone">
+    <p class="panel-label">เฟส B: หน้าสร้างตัวผู้จัดการโรงแรม (390px Paper-Cut)</p>
+    <div class="creator-sheet">
+      <div class="creator-header">
+        <h2 class="creator-title">ใบเซ็นสัญญาผู้จัดการ</h2>
+        <button id="btnRand" class="creator-rand-btn" type="button">สุ่มลุค</button>
+      </div>
+
+      <div class="creator-stage">
+        <div class="creator-bust-wrap">
+          <img id="bustImg" alt="ภาพผู้จัดการ" />
+        </div>
+        <div class="creator-stage-side">
+          <div class="creator-mini-row">
+            <div id="miniHost" class="creator-mini-box"></div>
+            <div class="creator-mini-caption">
+              <b>ตัวจิ๋วเดินในตึก</b>
+              <span id="miniLabel">ถือกระดิ่งเคาน์เตอร์</span>
+            </div>
+          </div>
+          <input id="nameInput" class="creator-name-input" type="text" value="ผู้จัดการ" maxlength="18" aria-label="ชื่อผู้จัดการ" />
+          <div class="creator-gender-row">
+            <button id="gM" class="creator-chip is-active" type="button">ชาย</button>
+            <button id="gF" class="creator-chip" type="button">หญิง</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="creator-tabs">
+        <button class="creator-tab is-active" data-tab="hair" type="button">ทรงผม</button>
+        <button class="creator-tab" data-tab="outfit" type="button">ชุด</button>
+        <button class="creator-tab" data-tab="accessory" type="button">ของแต่ง</button>
+        <button class="creator-tab" data-tab="skin" type="button">สีผิว</button>
+      </div>
+
+      <div id="panel" class="creator-panel"></div>
+      <button class="creator-confirm-btn" type="button">เซ็นสัญญาเปิดโรงแรม</button>
+    </div>
+  </section>
+
+  <!-- Phone 2: 4 In-Building Actions + Male/Female Preset Variety + Warp Puff -->
+  <section class="phone">
+    <p class="panel-label">แอ็กชันเดินในตึก 4 ท่า + ลุคตัวอย่าง ช/ญ</p>
+    <div class="showcase-grid">
+      <div class="showcase-card">
+        <p class="showcase-title">แอ็กชันผู้จัดการในตึก (34×34 Paper-Doll)</p>
+        <div id="actionStrip" class="action-strip"></div>
+      </div>
+      <div class="showcase-card">
+        <p class="showcase-title">ตัวอย่างลุคผู้จัดการ ช/ญ (หน้าเคาน์เตอร์ &amp; สัญญา)</p>
+        <div id="presetStrip" class="preset-strip"></div>
+      </div>
+      <div class="showcase-card">
+        <p class="showcase-title">เอฟเฟกต์ NG+ วาร์ป (เตรียมพร้อมเฟส C)</p>
+        <div id="warpRow" class="action-strip"></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { paperUrl } from '../src/art/pieces.js';
+    import {
+      MANAGER_OPTIONS, DEFAULT_MANAGER,
+      managerPortraitUrl, managerBody, managerHead, managerWarpPuff
+    } from '../src/art/manager.js';
+
+    document.documentElement.style.setProperty('--paper', `url(${paperUrl('#f4ead8')})`);
+
+    const state = { ...DEFAULT_MANAGER, gender: 'f', hair: 'wavy', hairColor: 'burgundy', outfit: 'suit', outfitColor: 'plum', accessory: 'beret' };
+    let activeTab = 'hair';
+
+    const bustImg = document.getElementById('bustImg');
+    const miniHost = document.getElementById('miniHost');
+    const panel = document.getElementById('panel');
+    const gM = document.getElementById('gM');
+    const gF = document.getElementById('gF');
+
+    function drawMini(spec, action = 'counter', mood = 'calm') {
+      const c = document.createElement('canvas');
+      c.width = 48; c.height = 52;
+      const g = c.getContext('2d');
+      g.drawImage(managerBody(spec, action).canvas, 5, 16, 38, 38);
+      g.drawImage(managerHead(spec, mood).canvas, 5, 0, 38, 38);
+      return c;
+    }
+
+    function renderPreview() {
+      bustImg.src = managerPortraitUrl(state, 'calm');
+      miniHost.innerHTML = '';
+      miniHost.appendChild(drawMini(state, 'counter', 'calm'));
+      gM.classList.toggle('is-active', state.gender === 'm');
+      gF.classList.toggle('is-active', state.gender === 'f');
+      renderActions();
+    }
+
+    function renderPanel() {
+      panel.innerHTML = '';
+      if (activeTab === 'hair') {
+        const lbl1 = document.createElement('p'); lbl1.className = 'creator-section-label'; lbl1.textContent = 'เลือกทรงผม';
+        const grid = document.createElement('div'); grid.className = 'creator-chip-grid';
+        for (const opt of MANAGER_OPTIONS.hair) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `creator-chip ${state.hair === opt.id ? 'is-active' : ''}`;
+          b.textContent = opt.label;
+          b.onclick = () => { state.hair = opt.id; renderPanel(); renderPreview(); };
+          grid.appendChild(b);
+        }
+        const lbl2 = document.createElement('p'); lbl2.className = 'creator-section-label'; lbl2.textContent = 'สีผมสีน้ำ';
+        const sw = document.createElement('div'); sw.className = 'creator-swatch-row';
+        for (const c of MANAGER_OPTIONS.hairColor) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `creator-swatch ${state.hairColor === c.id ? 'is-active' : ''}`;
+          b.style.background = c.color;
+          b.title = c.label;
+          b.onclick = () => { state.hairColor = c.id; renderPanel(); renderPreview(); };
+          sw.appendChild(b);
+        }
+        panel.append(lbl1, grid, lbl2, sw);
+      } else if (activeTab === 'outfit') {
+        const lbl1 = document.createElement('p'); lbl1.className = 'creator-section-label'; lbl1.textContent = 'ชุดผู้จัดการ';
+        const grid = document.createElement('div'); grid.className = 'creator-chip-grid';
+        for (const opt of MANAGER_OPTIONS.outfit) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `creator-chip ${state.outfit === opt.id ? 'is-active' : ''}`;
+          b.textContent = opt.label;
+          b.onclick = () => { state.outfit = opt.id; renderPanel(); renderPreview(); };
+          grid.appendChild(b);
+        }
+        const lbl2 = document.createElement('p'); lbl2.className = 'creator-section-label'; lbl2.textContent = 'สีชุด';
+        const sw = document.createElement('div'); sw.className = 'creator-swatch-row';
+        for (const c of MANAGER_OPTIONS.outfitColor) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `creator-swatch ${state.outfitColor === c.id ? 'is-active' : ''}`;
+          b.style.background = c.color;
+          b.title = c.label;
+          b.onclick = () => { state.outfitColor = c.id; renderPanel(); renderPreview(); };
+          sw.appendChild(b);
+        }
+        panel.append(lbl1, grid, lbl2, sw);
+      } else if (activeTab === 'accessory') {
+        const lbl = document.createElement('p'); lbl.className = 'creator-section-label'; lbl.textContent = 'เครื่องประดับ';
+        const grid = document.createElement('div'); grid.className = 'creator-chip-grid';
+        for (const opt of MANAGER_OPTIONS.accessory) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `creator-chip ${state.accessory === opt.id ? 'is-active' : ''}`;
+          b.textContent = opt.label;
+          b.onclick = () => { state.accessory = opt.id; renderPanel(); renderPreview(); };
+          grid.appendChild(b);
+        }
+        panel.append(lbl, grid);
+      } else {
+        const lbl = document.createElement('p'); lbl.className = 'creator-section-label'; lbl.textContent = 'โทนสีผิว';
+        const sw = document.createElement('div'); sw.className = 'creator-swatch-row';
+        for (const c of MANAGER_OPTIONS.skin) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `creator-swatch ${state.skin === c.id ? 'is-active' : ''}`;
+          b.style.background = c.color;
+          b.title = c.label;
+          b.onclick = () => { state.skin = c.id; renderPanel(); renderPreview(); };
+          sw.appendChild(b);
+        }
+        panel.append(lbl, sw);
+      }
+    }
+
+    function renderActions() {
+      const strip = document.getElementById('actionStrip');
+      strip.innerHTML = '';
+      for (const [act, label] of [['idle', 'เดินตรวจ'], ['counter', 'เคาน์เตอร์'], ['inspect', 'แต่งห้อง'], ['ghost', 'คุยผี']]) {
+        const cell = document.createElement('div');
+        cell.className = 'action-cell';
+        cell.appendChild(drawMini(state, act, act === 'counter' ? 'happy' : 'calm'));
+        const sp = document.createElement('span'); sp.textContent = label;
+        cell.appendChild(sp);
+        strip.appendChild(cell);
+      }
+    }
+
+    // Presets & Warp Puff
+    const presets = [
+      { label: 'ช · สูทกรมท่า', spec: { gender: 'm', skin: 'warm', hair: 'side', hairColor: 'ink', outfit: 'suit', outfitColor: 'navy', accessory: 'glasses' } },
+      { label: 'ญ · นายท่ามรกต', spec: { gender: 'f', skin: 'honey', hair: 'bun', hairColor: 'chestnut', outfit: 'bellhop', outfitColor: 'emerald', accessory: 'bellpin' } },
+      { label: 'ช · กั๊กทอง', spec: { gender: 'm', skin: 'caramel', hair: 'spiky', hairColor: 'silver', outfit: 'vest', outfitColor: 'violet', accessory: 'monocle' } },
+    ];
+    const presetStrip = document.getElementById('presetStrip');
+    for (const p of presets) {
+      const box = document.createElement('div');
+      box.className = 'preset-box';
+      box.innerHTML = `<img src="${managerPortraitUrl(p.spec, 'happy')}" alt="" /><small>${p.label}</small>`;
+      presetStrip.appendChild(box);
+    }
+
+    const warpRow = document.getElementById('warpRow');
+    const puffCell = document.createElement('div');
+    puffCell.className = 'action-cell';
+    const pc = document.createElement('canvas'); pc.width = 48; pc.height = 48;
+    pc.getContext('2d').drawImage(managerWarpPuff().canvas, 0, 0, 48, 48);
+    puffCell.append(pc, Object.assign(document.createElement('span'), { textContent: 'ควันวาร์ป' }));
+    warpRow.appendChild(puffCell);
+
+    document.querySelectorAll('.creator-tab').forEach((btn) => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.creator-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderPanel();
+      };
+    });
+    gM.onclick = () => { state.gender = 'm'; renderPreview(); };
+    gF.onclick = () => { state.gender = 'f'; renderPreview(); };
+    document.getElementById('btnRand').onclick = () => {
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
+      state.gender = pick(MANAGER_OPTIONS.gender);
+      state.skin = pick(MANAGER_OPTIONS.skin);
+      state.hair = pick(MANAGER_OPTIONS.hair);
+      state.hairColor = pick(MANAGER_OPTIONS.hairColor);
+      state.outfit = pick(MANAGER_OPTIONS.outfit);
+      state.outfitColor = pick(MANAGER_OPTIONS.outfitColor);
+      state.accessory = pick(MANAGER_OPTIONS.accessory);
+      renderPanel();
+      renderPreview();
+    };
+
+    renderPanel();
+    renderPreview();
+  </script>
+</body>
+</html>

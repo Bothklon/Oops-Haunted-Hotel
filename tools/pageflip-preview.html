@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Oops! Haunted Hotel — 390px Book Page-Flip Preview</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <link rel="stylesheet" href="../src/game/ui_counter.css">
+  <link rel="stylesheet" href="../src/game/ui_showroom.css">
+  <link rel="stylesheet" href="../src/game/ui_v2.css">
+  <link rel="stylesheet" href="../src/game/creator_v2.css">
+  <link rel="stylesheet" href="../src/game/pageflip_art.css">
+  <style>
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 10px;
+      background: radial-gradient(circle at 50% 18%, #2c2852 0%, #161b33 72%);
+    }
+    .preview-bar {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(244, 232, 208, 0.96);
+      color: var(--ink);
+      box-shadow: inset 1.5px 1.5px 0 var(--rim), 0 6px 16px rgba(16, 20, 42, 0.45);
+      font-size: 14px;
+    }
+    .preview-bar strong { font-size: 14px; }
+    .preview-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pv-btn {
+      min-height: 36px;
+      min-width: auto;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: var(--cream-deep);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: inset 1px 1px 0 var(--rim);
+    }
+    .pv-btn.is-accent {
+      background: var(--wine);
+      color: var(--rim);
+      box-shadow: inset 1px 1px 0 #d5788a;
+    }
+    .phone-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 760px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 248, 238, 0.24);
+      box-shadow: 0 22px 48px rgba(8, 10, 24, 0.65);
+    }
+    #game {
+      width: 100%;
+      max-width: 390px;
+      height: 100%;
+    }
+    /* Stylized paper-cut hotel stage backdrop for preview */
+    #stage {
+      position: relative;
+      flex: 1;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(255, 224, 150, 0.22) 0%, rgba(255, 224, 150, 0) 34%),
+        linear-gradient(180deg, #1b1f3b 0%, #2b2750 48%, #1e1a36 100%);
+      overflow: hidden;
+    }
+    .mock-hotel {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: 320px;
+      padding: 14px 14px 12px;
+      border-radius: 16px 16px 6px 6px;
+      background: linear-gradient(180deg, #3c315b 0%, #2d2546 100%);
+      box-shadow: inset 1.5px 1.5px 0 rgba(255, 248, 238, 0.35), 0 12px 24px rgba(10, 12, 28, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mock-roof {
+      text-align: center;
+      color: var(--rim);
+      font: 700 16px/1.4 var(--title);
+      letter-spacing: 0.3px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed rgba(255, 248, 238, 0.24);
+    }
+    .mock-floor {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      gap: 6px;
+    }
+    .mock-room {
+      height: 70px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f2dfc0 0%, #dec499 100%);
+      box-shadow: inset 1.5px 1.5px 0 var(--rim), 0 3px 6px rgba(16, 20, 42, 0.38);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .mock-room.is-haunt {
+      background: linear-gradient(180deg, #5d4b88 0%, #3d3160 100%);
+      color: var(--rim);
+    }
+    .mock-shaft {
+      border-radius: 8px;
+      background: #221b38;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 248, 238, 0.18);
+      display: grid;
+      place-items: center;
+      color: #f0b84b;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mock-lobby {
+      height: 74px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #8c2f45 0%, #652032 100%);
+      box-shadow: inset 1.5px 1.5px 0 #d5788a, 0 4px 10px rgba(16, 20, 42, 0.42);
+      color: var(--rim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .mock-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .mock-note {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 248, 238, 0.72);
+      box-shadow: inset 1px 1px 0 var(--rim), 0 2px 6px rgba(22, 27, 51, 0.14);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .tier-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--rim);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .status-chip {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      color: #e9dfc9;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <strong>พรีวิวพลิกหน้าสมุด 390px</strong>
+    <div class="preview-actions">
+      <button id="btnCurtain" class="pv-btn is-accent" type="button">ม่านเปลี่ยนคืน</button>
+      <button id="btnCreator" class="pv-btn" type="button">สร้างผู้จัดการ</button>
+      <button id="btnReduce" class="pv-btn" type="button" aria-pressed="false">ลดการเคลื่อนไหว: ปิด</button>
+    </div>
+  </div>
+
+  <div class="phone-frame">
+    <main id="game">
+      <section id="stage">
+        <header class="hud-v2">
+          <div class="hud-v2-row">
+            <div class="night-pill">
+              <span class="night-pill-top">
+                <img src="../assets/ui/moon.svg" alt="">
+                <span>คืน 4</span>
+              </span>
+              <i class="night-pill-track"><u style="transform:scaleX(0.66)"></u></i>
+            </div>
+            <div class="res-pill is-money">
+              <span class="res-pill-top"><img src="../assets/ui/coin.svg" alt=""><b>124,500</b></span>
+              <i class="res-pill-bar"><u style="transform:scaleX(0.58)"></u></i>
+            </div>
+            <div class="res-pill is-fear">
+              <span class="res-pill-top"><img src="../assets/ui/fear.svg" alt=""><b>98,200</b></span>
+              <i class="res-pill-bar"><u style="transform:scaleX(0.49)"></u></i>
+            </div>
+            <button class="hud-icon-btn" type="button" aria-label="เสียง">
+              <img src="../assets/ui/sound.svg" alt="">
+            </button>
+          </div>
+        </header>
+
+        <div class="mock-hotel">
+          <div class="mock-roof">โรงแรมผีสิง 300 แกรม (ฉากตึก)</div>
+          <div class="mock-floor">
+            <div class="mock-room"><span>ห้อง 301</span><small>แขกหลับสนิท</small></div>
+            <div class="mock-shaft">ชั้น 3</div>
+            <div class="mock-room is-haunt"><span>ห้อง 302</span><small>ผีกล่องดนตรี</small></div>
+          </div>
+          <div class="mock-floor">
+            <div class="mock-room is-haunt"><span>ห้อง 201</span><small>ผีตุ๊กตา</small></div>
+            <div class="mock-shaft">ชั้น 2</div>
+            <div class="mock-room"><span>ห้อง 202</span><small>นักรีวิว</small></div>
+          </div>
+          <div class="mock-floor">
+            <div class="mock-room"><span>ห้อง 101</span><small>นักล่าท้าผี</small></div>
+            <div class="mock-shaft">ชั้น 1</div>
+            <div class="mock-room"><span>ห้อง 102</span><small>ห้องว่าง</small></div>
+          </div>
+          <div class="mock-lobby">
+            <span>ชั้น G ล็อบบี้กลาง</span>
+            <span>คิวรอ 3 คน</span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="dock-v2" aria-label="เมนูหลัก">
+        <button id="dockCounter" class="dock-btn" type="button" aria-pressed="false">
+          <span class="dock-badge">3</span>
+          <img src="../assets/ui/hotel.svg" alt="">
+          <span>เคาน์เตอร์</span>
+        </button>
+        <button id="dockShowroom" class="dock-btn" type="button" aria-pressed="false">
+          <img src="../assets/ui/theme.svg" alt="">
+          <span>แต่งห้อง</span>
+        </button>
+        <button id="dockGhost" class="dock-btn" type="button" aria-pressed="false">
+          <span class="dock-badge">1</span>
+          <img src="../assets/ui/ghost.svg" alt="">
+          <span>คุยผี</span>
+        </button>
+        <button id="dockLedger" class="dock-btn is-book" type="button" aria-pressed="false">
+          <img src="../assets/ui/book.svg" alt="">
+          <span>สัญญา</span>
+        </button>
+      </nav>
+
+      <!-- Tier 2: Counter / Ghost Card -->
+      <div id="counterModal" class="counter-modal" hidden>
+        <section class="counter-card">
+          <header class="counter-top" data-mode="guest">
+            <span class="counter-queue">
+              <img src="../assets/ui/hotel.svg" alt="">
+              <span id="cTitle">เคาน์เตอร์เช็กอิน</span>
+            </span>
+            <div class="counter-top-actions">
+              <button class="counter-quick-btn close-btn" type="button">ปิด</button>
+            </div>
+          </header>
+          <div class="mock-card-body">
+            <div><span class="tier-badge">ระดับ 2: พับกางการ์ด Pop-up (~200ms)</span></div>
+            <div class="mock-note" id="cDesc">
+              เปิดกางเหมือนกระดาษโน้ต 300 แกรมทับหน้าตึก พร้อมเงาสันพับสีน้ำเงิน-ม่วงและขอบรับแสง #FFF8EE กดสลับรับแขกหลายคิวได้ไวไม่ล้าตา
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tier 2: Showroom Card -->
+      <div id="showroomModal" class="counter-modal" hidden>
+        <section class="counter-card">
+          <header class="counter-top" data-mode="guest">
+            <span class="counter-queue">
+              <img src="../assets/ui/theme.svg" alt="">
+              <span>แต่งเฟอร์นิเจอร์ทั้งตึก</span>
+            </span>
+            <div class="counter-top-actions">
+              <button class="counter-quick-btn close-btn" type="button">ปิด</button>
+            </div>
+          </header>
+          <div class="mock-card-body">
+            <div><span class="tier-badge">ระดับ 2: พับกางการ์ด Pop-up (~200ms)</span></div>
+            <div class="mock-note">
+              ทิศการพลิกเปลี่ยนอัตโนมัติตามตำแหน่งปุ่มเมนูด้านล่าง (กดปุ่มขวาพลิกไปหน้า, กดปุ่มซ้ายพลิกย้อนกลับ)
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tier 1: Full Book Ledger + Tier 3 Inner Tabs -->
+      <div id="ledgerModal" class="counter-modal" hidden>
+        <section class="counter-card">
+          <header class="counter-top" data-mode="guest">
+            <span class="counter-queue">
+              <img src="../assets/ui/book.svg" alt="">
+              <span>สมุดสัญญาปีศาจ</span>
+            </span>
+            <div class="counter-top-actions">
+              <button class="counter-quick-btn close-btn" type="button">ปิด</button>
+            </div>
+          </header>
+          <div class="ledger-tabs" role="tablist">
+            <button class="ledger-tab" data-ltab="contract" type="button" aria-selected="true">สมุดสัญญา</button>
+            <button class="ledger-tab" data-ltab="expand" type="button" aria-selected="false">ขยายตึก &amp; ผี</button>
+            <button class="ledger-tab" data-ltab="codex" type="button" aria-selected="false">สมุดตัวละคร</button>
+          </div>
+          <div id="ledgerPanel" class="ledger-paper" style="padding:14px;min-height:220px;background:var(--cream)">
+            <span class="tier-badge">ระดับ 1: พลิกหน้าสมุดเต็มใบ (~260ms) + สันสมุดซ้าย</span>
+            <div class="mock-note" id="ledgerText" style="margin-top:8px">
+              หน้าสมุดสัญญามีเงาสันปกด้านซ้าย เงาสันพับกวาดข้ามหน้า และขอบตัดกระดาษ #FFF8EE ลองกดสลับแท็บด้านบนเพื่อดูระดับ 3 (ปัดแท็บคั่นหน้า ~150ms)
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tier 1: Manager Creator -->
+      <div id="creatorModal" class="counter-modal" hidden>
+        <section class="creator-sheet" style="width:100%;max-width:374px;padding:14px">
+          <header class="creator-header">
+            <h2 class="creator-title">ใบเซ็นสัญญาผู้จัดการ</h2>
+            <button class="creator-rand-btn close-btn" type="button">ปิด</button>
+          </header>
+          <div style="margin-top:10px">
+            <span class="tier-badge">ระดับ 1: พลิกหน้าเต็มใบ (~260ms)</span>
+            <div class="mock-note" style="margin-top:6px">
+              หน้าใบเซ็นสัญญาผู้จัดการใช้เงาสันสมุดด้านซ้ายและการพลิกเต็มใบชุดเดียวกับสมุดสัญญาปีศาจ
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Optional Full-Screen Paper Curtain Sheet -->
+      <div id="pageCurtain" class="pageflip-curtain" hidden>
+        <div id="pageSheet" class="pageflip-sheet"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="statusChip" class="status-chip">แตะปุ่มด้านล่างหรือด้านบนเพื่อลองจังหวะพลิกหน้าสมุดทั้ง 3 ระดับ</div>
+
+  <script type="module">
+    import { createPageFlip, flipDirection, flipTierFor } from '../engine/pageflip.js';
+
+    let forceReduced = false;
+    const pf = createPageFlip({ reducedMotion: () => forceReduced });
+    let active = null;
+
+    const modals = {
+      counter: document.getElementById('counterModal'),
+      showroom: document.getElementById('showroomModal'),
+      ghost: document.getElementById('counterModal'),
+      ledger: document.getElementById('ledgerModal'),
+      creator: document.getElementById('creatorModal'),
+    };
+    const dockMap = {
+      counter: document.getElementById('dockCounter'),
+      showroom: document.getElementById('dockShowroom'),
+      ghost: document.getElementById('dockGhost'),
+      ledger: document.getElementById('dockLedger'),
+    };
+    const statusChip = document.getElementById('statusChip');
+
+    function cardOf(key) {
+      return modals[key]?.querySelector('.counter-card, .creator-sheet');
+    }
+    function setDock(key) {
+      Object.entries(dockMap).forEach(([k, btn]) => btn.setAttribute('aria-pressed', String(k === key)));
+    }
+    function closeAll(animate = true) {
+      if (!active) return;
+      const prev = active;
+      active = null;
+      setDock(null);
+      if (animate) {
+        pf.flipOut(modals[prev], cardOf(prev), { tier: flipTierFor(prev), dir: 'back' });
+        statusChip.textContent = `พับกลับหน้าตึก (${flipTierFor(prev)} · back)`;
+      } else {
+        pf.cancelAll();
+        Object.values(modals).forEach((m) => { m.hidden = true; });
+      }
+    }
+    function openView(name) {
+      if (active === name) { closeAll(true); return; }
+      const prev = active ?? 'building';
+      const dir = flipDirection(prev, name);
+      const tier = flipTierFor(name);
+      closeAll(false);
+      active = name;
+      setDock(name);
+
+      if (name === 'counter' || name === 'ghost') {
+        document.getElementById('cTitle').textContent = name === 'ghost' ? 'คุยกับทีมผีประจำชั้น' : 'เคาน์เตอร์เช็กอิน';
+        document.getElementById('cDesc').textContent = name === 'ghost'
+          ? 'โหมดคุยกับผีใช้การ์ด Pop-up ระดับ 2 พลิกสลับทิศตามตำแหน่งเมนูด้านล่างได้ทันทีโดยไม่ค้าง'
+          : 'เปิดกางเหมือนกระดาษโน้ต 300 แกรมทับหน้าตึก พร้อมเงาสันพับสีน้ำเงิน-ม่วงและขอบรับแสง #FFF8EE';
+      }
+      modals[name].hidden = false;
+      pf.flipIn(cardOf(name), { tier, dir });
+      statusChip.textContent = `พลิกจาก ${prev} -> ${name} (${tier} · ${dir})`;
+    }
+
+    document.getElementById('dockCounter').onclick = () => openView('counter');
+    document.getElementById('dockShowroom').onclick = () => openView('showroom');
+    document.getElementById('dockGhost').onclick = () => openView('ghost');
+    document.getElementById('dockLedger').onclick = () => openView('ledger');
+    document.getElementById('btnCreator').onclick = () => openView('creator');
+    document.querySelectorAll('.close-btn').forEach((b) => { b.onclick = () => closeAll(true); });
+
+    const tabCopy = {
+      contract: 'แท็บสมุดสัญญา: แสดงตราประทับทั้ง 5 งวดและปุ่มขึ้นรอบ NG+ พร้อมลายกระดาษครีมอุ่น',
+      expand: 'แท็บขยายตึก & ผี: สลับหน้าด้วยระดับ 3 (150ms) เงาบางเบา กดสลับไปมาได้ลื่นมือ',
+      codex: 'แท็บสมุดตัวละคร: รวมแขก 9 สาย และผี 6 สาย ปัดหน้าไวแบบคั่นริบบิ้นในสมุดบันทึก',
+    };
+    document.querySelectorAll('.ledger-tab').forEach((tab) => {
+      tab.onclick = () => {
+        document.querySelectorAll('.ledger-tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        document.getElementById('ledgerText').textContent = tabCopy[tab.dataset.ltab];
+        pf.flipIn(document.getElementById('ledgerPanel'), { tier: 'tab', dir: 'forward' });
+        statusChip.textContent = `สลับแท็บย่อย -> ${tab.textContent} (tab · 150ms)`;
+      };
+    });
+
+    document.getElementById('btnCurtain').onclick = () => {
+      const curtain = document.getElementById('pageCurtain');
+      const sheet = document.getElementById('pageSheet');
+      curtain.hidden = false;
+      sheet.classList.remove('is-sweeping');
+      void sheet.offsetWidth;
+      sheet.classList.add('is-sweeping');
+      statusChip.textContent = 'ม่านกระดาษเปลี่ยนคืน (300ms · ลายน้ำตราโรงแรม)';
+      setTimeout(() => {
+        sheet.classList.remove('is-sweeping');
+        curtain.hidden = true;
+      }, 330);
+    };
+
+    document.getElementById('btnReduce').onclick = (e) => {
+      forceReduced = !forceReduced;
+      e.currentTarget.setAttribute('aria-pressed', String(forceReduced));
+      e.currentTarget.textContent = `ลดการเคลื่อนไหว: ${forceReduced ? 'เปิด' : 'ปิด'}`;
+      statusChip.textContent = forceReduced ? 'โหมดลดการเคลื่อนไหว: สลับเป็นเฟดนุ่ม 90-100ms' : 'โหมดปกติ: พลิกหน้าสมุด 3 ระดับครบชุด';
+    };
+
+    // Open ledger by default if ?open=ledger
+    const initial = new URLSearchParams(location.search).get('open');
+    if (initial && modals[initial]) openView(initial);
+  </script>
+</body>
+</html>

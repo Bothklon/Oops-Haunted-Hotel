@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 1 Art &amp; UI Preview — Oops! Haunted Hotel</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <link rel="stylesheet" href="../src/game/ui_phase1.css">
+  <style>
+    body { padding: 16px; background: #161b33; color: #f4e8d0; }
+    .wrap { max-width: 390px; margin: 0 auto; display: grid; gap: 14px; }
+    .card { padding: 12px; border-radius: 14px; color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .room-box { display: grid; justify-items: center; gap: 4px; padding: 8px; border-radius: 10px; background: rgba(255,248,238,.72); }
+    .room-box img { width: 82px; height: 82px; border-radius: 6px; image-rendering: auto; }
+    .icons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .icons figure { display: grid; justify-items: center; gap: 3px; width: 64px; font-size: 12px; }
+    .icons img { width: 34px; height: 34px; }
+    .stage-mock { position: relative; height: 220px; border-radius: 12px; background: linear-gradient(#2a2a5e, #56467a); overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="paper card">
+      <h3>ธีมห้องเฟส 1 (Watercolor Overlay)</h3>
+      <div id="themes" class="grid"></div>
+    </section>
+
+    <section class="paper card">
+      <h3>ไอคอน UI วาดมือ (9 ชิ้น)</h3>
+      <div class="icons">
+        <figure><img src="../assets/ui/trait-dark.svg" alt="">ความมืด</figure>
+        <figure><img src="../assets/ui/trait-sound.svg" alt="">เสียง</figure>
+        <figure><img src="../assets/ui/trait-doll.svg" alt="">ตุ๊กตา</figure>
+        <figure><img src="../assets/ui/trait-mirror.svg" alt="">กระจก</figure>
+        <figure><img src="../assets/ui/stamina.svg" alt="">ความอึด</figure>
+        <figure><img src="../assets/ui/rest.svg" alt="">พักผี</figure>
+        <figure><img src="../assets/ui/theme.svg" alt="">ธีมห้อง</figure>
+        <figure><img src="../assets/ui/floors.svg" alt="">ชั้นตึก</figure>
+        <figure><img src="../assets/ui/combo.svg" alt="">คอมโบ</figure>
+      </div>
+    </section>
+
+    <section class="paper card">
+      <h3>แถบนำทางชั้น &amp; ป้ายจุดอ่อน (390px)</h3>
+      <div class="stage-mock">
+        <div class="floor-rail">
+          <button class="floor-tab is-locked" type="button">VIP</button>
+          <button class="floor-tab" type="button">3</button>
+          <button class="floor-tab" type="button" aria-current="true">2</button>
+          <button class="floor-tab" type="button">1</button>
+          <button class="floor-tab is-locked" type="button">ใต้</button>
+        </div>
+        <div class="scroll-hint"><img src="../assets/ui/floors.svg" alt="">ลากขึ้น-ลงดูแต่ละชั้น</div>
+      </div>
+      <div class="meta" style="margin-top:10px">
+        <span class="trait-chip" data-trait="dark"><img src="../assets/ui/trait-dark.svg" alt="">ความมืด</span>
+        <span class="trait-chip" data-trait="sound"><img src="../assets/ui/trait-sound.svg" alt="">เสียง</span>
+        <span class="trait-chip" data-trait="doll"><img src="../assets/ui/trait-doll.svg" alt="">ตุ๊กตา</span>
+        <span class="trait-chip" data-trait="mirror"><img src="../assets/ui/trait-mirror.svg" alt="">กระจก</span>
+      </div>
+      <div class="stam-row">
+        <img src="../assets/ui/stamina.svg" alt="">
+        <i class="stam is-tired"><u style="width:28%"></u></i>
+        <span class="rest-pill"><img src="../assets/ui/rest.svg" alt="">พักอยู่</span>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { paperUrl } from '../src/art/pieces.js';
+    import { themePreviewUrl } from '../src/art/themes.js';
+    document.documentElement.style.setProperty('--paper', `url(${paperUrl('#f4e8d0')})`);
+    const list = [
+      ['classic', 'ห้องมาตรฐาน'],
+      ['candle', 'ห้องเทียนสลัว'],
+      ['musicbox', 'ห้องกล่องดนตรี'],
+      ['dollhouse', 'ห้องตุ๊กตาโบราณ'],
+      ['mirror_hall', 'ห้องกระจกเงา'],
+    ];
+    const box = document.getElementById('themes');
+    for (const [id, name] of list) {
+      const el = document.createElement('div');
+      el.className = 'room-box';
+      el.innerHTML = `<img src="${themePreviewUrl(id, 3, 0)}" alt="${name}"><b>${name}</b>`;
+      box.appendChild(el);
+    }
+  </script>
+</body>
+</html>

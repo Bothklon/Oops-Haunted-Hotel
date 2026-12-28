@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Room Showroom Preview — Oops! Haunted Hotel</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <link rel="stylesheet" href="../src/game/ui_phase1.css">
+  <link rel="stylesheet" href="../src/game/ui_counter.css">
+  <link rel="stylesheet" href="../src/game/ui_showroom.css">
+  <style>
+    .preview-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: radial-gradient(circle at 50% 25%, #3b3470, #161b33 75%);
+    }
+    .preset-bar {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px 0;
+      background: #161b33;
+    }
+    .preset-bar button {
+      min-height: 44px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: #2a2142;
+      color: #f4e8d0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .preset-bar button[aria-pressed="true"] {
+      background: #8c2f45;
+      box-shadow: inset 1px 1px 0 #d5788a;
+    }
+  </style>
+</head>
+<body>
+  <main id="game">
+    <div class="preset-bar" role="tablist">
+      <button id="pre-start" type="button" aria-pressed="true">เริ่ม Lv.0</button>
+      <button id="pre-mix" type="button" aria-pressed="false">แต่งผสม</button>
+      <button id="pre-vip" type="button" aria-pressed="false">หรูสุด+ธีม</button>
+    </div>
+
+    <div class="preview-stage">
+      <div class="counter-modal">
+        <section class="counter-card">
+          <header class="counter-top" data-mode="guest">
+            <span class="counter-queue">
+              <img src="../assets/ui/theme.svg" alt="">
+              <span>แต่งเฟอร์นิเจอร์ทั้งตึก</span>
+            </span>
+            <div class="counter-top-actions">
+              <span class="showroom-wallet">
+                <img src="../assets/ui/coin.svg" alt="">
+                <span id="sMoney">12,500</span>
+              </span>
+              <button id="sReset" class="counter-quick-btn" type="button">รีเซ็ต</button>
+            </div>
+          </header>
+
+          <div class="showroom-stage">
+            <img id="sBg" class="counter-layer bg" alt="">
+            <div id="sRoomWrap" class="showroom-room-wrap">
+              <img id="sRoom" class="showroom-room-img" alt="ห้องตัวอย่าง">
+            </div>
+          </div>
+
+          <div class="counter-body">
+            <div id="sThemes" class="showroom-themes" role="group" aria-label="ลองธีมห้อง"></div>
+
+            <div class="showroom-summary">
+              <span id="sNote">กดอัปเกรดด้านล่างเพื่อเปลี่ยนเฟอร์ทุกห้องพร้อมกัน</span>
+              <span class="showroom-bonuses">
+                <span id="sBonusMoney" class="b-money">+0% เงิน</span>
+                <span id="sBonusFear" class="b-fear">+0% กลัว</span>
+              </span>
+            </div>
+
+            <div id="sGrid" class="showroom-grid"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { paperUrl } from '../src/art/pieces.js';
+    import { showroomBackdropUrl, showroomRoomUrl } from '../src/art/showroom.js';
+
+    document.documentElement.style.setProperty('--paper', `url(${paperUrl('#f4e8d0')})`);
+    document.getElementById('sBg').src = showroomBackdropUrl();
+
+    const CATEGORIES = [
+      {
+        key: 'bed',
+        name: 'เตียงนอน',
+        cls: 'is-money',
+        effect: '+ค่าห้อง',
+        steps: ['เตียงปะชุน', 'ฟูกใหม่', 'เตียงหัวโค้ง', 'ผ้าห่มนุ่ม', 'หมอนคู่+สตูล', 'ขลิบทองหรู', 'เตียงสี่เสาม่านรูด'],
+        prices: [0, 350, 900, 2200, 5500, 14000, 36000],
+      },
+      {
+        key: 'lamp',
+        name: 'โคมไฟ',
+        cls: 'is-fear',
+        effect: '+ความหลอน',
+        steps: ['หลอดเปลือย', 'โคมผ้า+โต๊ะข้าง', 'โคมเขียวมินต์', 'แสงอุ่นสลัว', 'แชนเดอเลียร์ 3 ช่อ', 'โต๊ะไม้เข้ม', 'แชนเดอเลียร์ 5 ช่อ'],
+        prices: [0, 300, 850, 2000, 5000, 13000, 32000],
+      },
+      {
+        key: 'comfort',
+        name: 'แอร์-ผ้าม่าน',
+        cls: 'is-money',
+        effect: '+เกรดแขก',
+        steps: ['ผนังปูนแตก', 'ติดแอร์ผนัง', 'บัวฝ้าเพดาน', 'ม่านกำมะหยี่+บัวไม้', 'วอลเปเปอร์หรู', 'ขอบหน้าต่างทอง', 'ม่านจักรพรรดิ'],
+        prices: [0, 400, 1100, 2600, 6200, 15500, 40000],
+      },
+      {
+        key: 'decor',
+        name: 'ตู้และพรม',
+        cls: 'is-fear',
+        effect: '+กลัว & ทิป',
+        steps: ['ห้องโล่ง', 'ปูพื้นไม้', 'ตู้ลิ้นชัก+พรมทอ', 'กรอบรูปหลอน', 'พรมเปอร์เซียทอง', 'ตาวาว+ต้นไม้', 'ชุดถาดน้ำชาทอง'],
+        prices: [0, 320, 950, 2400, 5800, 14500, 38000],
+      },
+    ];
+
+    const THEMES = [
+      ['classic', 'มาตรฐาน'],
+      ['candle', 'เทียน'],
+      ['musicbox', 'ดนตรี'],
+      ['dollhouse', 'ตุ๊กตา'],
+      ['mirror_hall', 'กระจก'],
+    ];
+
+    const DEVIL_QUIPS = {
+      bed: 'เตียงนุ่มขึ้น แขกจะได้หลับลึก... รอผีปลุก!',
+      lamp: 'แสงสลัวกำลังดี เงาผีจะได้เด้งชัดๆ!',
+      comfort: 'ติดแอร์เย็นเจี๊ยบ แขกจะได้แยกไม่ออกว่าหนาวแอร์หรือหนาวผี',
+      decor: 'กรอบรูปตาวาวกับพรมหรู... ค่าห้องขึ้นแล้วอย่าลืมส่งส่วย!',
+    };
+
+    const state = { bed: 0, lamp: 0, comfort: 0, decor: 0, theme: 'classic', variant: 0 };
+    const $ = (id) => document.getElementById(id);
+
+    // Pre-build reusable DOM buttons once (DOM Recycling!)
+    const themesEl = $('sThemes');
+    const themeBtns = THEMES.map(([id, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'showroom-theme-pill';
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        state.theme = id;
+        render(true);
+      });
+      themesEl.appendChild(b);
+      return [id, b];
+    });
+
+    const gridEl = $('sGrid');
+    const cardRefs = CATEGORIES.map((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `furn-card ${cat.cls}`;
+      btn.innerHTML = `
+        <div class="furn-head">
+          <strong>${cat.name}</strong>
+          <span class="furn-lv"></span>
+        </div>
+        <div class="furn-next"></div>
+        <div class="furn-foot">
+          <span class="furn-eff">${cat.effect}</span>
+          <span class="furn-price"><img src="../assets/ui/coin.svg" alt=""><em></em></span>
+        </div>
+      `;
+      btn.addEventListener('click', () => {
+        if (state[cat.key] >= 6) return;
+        state[cat.key] += 1;
+        $('sNote').textContent = DEVIL_QUIPS[cat.key];
+        render(true);
+      });
+      gridEl.appendChild(btn);
+      return {
+        cat,
+        btn,
+        lv: btn.querySelector('.furn-lv'),
+        next: btn.querySelector('.furn-next'),
+        price: btn.querySelector('.furn-price em'),
+      };
+    });
+
+    function render(pop = false) {
+      $('sRoom').src = showroomRoomUrl(state.variant, state, state.theme);
+      if (pop) {
+        const w = $('sRoomWrap');
+        w.classList.remove('is-pop');
+        void w.offsetWidth;
+        w.classList.add('is-pop');
+        setTimeout(() => w.classList.remove('is-pop'), 220);
+      }
+
+      const moneyPct = (state.bed + state.comfort) * 15;
+      const fearPct = (state.lamp + state.decor) * 12;
+      $('sBonusMoney').textContent = `+${moneyPct}% เงิน`;
+      $('sBonusFear').textContent = `+${fearPct}% กลัว`;
+
+      for (const [id, b] of themeBtns) {
+        b.setAttribute('aria-pressed', String(state.theme === id));
+      }
+
+      for (const ref of cardRefs) {
+        const cur = state[ref.cat.key];
+        ref.lv.textContent = `Lv.${cur}/6`;
+        if (cur >= 6) {
+          ref.btn.disabled = true;
+          ref.next.textContent = `เต็มแล้ว · ${ref.cat.steps[6]}`;
+          ref.price.textContent = 'MAX';
+        } else {
+          ref.btn.disabled = false;
+          ref.next.textContent = `ถัดไป: ${ref.cat.steps[cur + 1]}`;
+          ref.price.textContent = ref.cat.prices[cur + 1].toLocaleString();
+        }
+      }
+    }
+
+    function applyPreset(name) {
+      if (name === 'start') {
+        Object.assign(state, { bed: 0, lamp: 0, comfort: 0, decor: 0, theme: 'classic', variant: 0 });
+        $('sNote').textContent = 'กดอัปเกรดด้านล่างเพื่อเปลี่ยนเฟอร์ทุกห้องพร้อมกัน';
+      } else if (name === 'mix') {
+        Object.assign(state, { bed: 6, lamp: 4, comfort: 3, decor: 5, theme: 'classic', variant: 1 });
+        $('sNote').textContent = DEVIL_QUIPS.bed;
+      } else {
+        Object.assign(state, { bed: 6, lamp: 6, comfort: 6, decor: 6, theme: 'mirror_hall', variant: 0 });
+        $('sNote').textContent = 'ห้องสูทจักรพรรดิ + กระจกเงาหลอน พร้อมโกยทั้งเงินทั้งเสียงกรี๊ด!';
+      }
+      ['start', 'mix', 'vip'].forEach((k) => $(`pre-${k}`).setAttribute('aria-pressed', String(k === name)));
+      render(true);
+    }
+
+    ['start', 'mix', 'vip'].forEach((k) => $(`pre-${k}`).addEventListener('click', () => applyPreset(k)));
+    $('sReset').addEventListener('click', () => applyPreset('start'));
+
+    const init = new URLSearchParams(location.search).get('preset');
+    applyPreset(['start', 'mix', 'vip'].includes(init) ? init : 'start');
+  </script>
+</body>
+</html>

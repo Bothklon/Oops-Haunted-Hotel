@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ท่าแขก: นอน ตกใจ เดิน</title><style>body{margin:0;background:#17152b}canvas{display:block}</style></head><body>
+<script type="module">
+// Art preview, not wired to the game. Default: one-room story in key moments. ?sheet=sleep|scare|walk = every guest look. ?live=1 plays.
+import { Application, Container, Sprite, Texture } from '../vendor/pixi.min.mjs';
+import { sprite } from '../src/art/paint.js';
+import { composeRoom, DEFAULT_ROOM_DECOR } from '../src/art/room-furniture.js';
+import { createSleeper, createGuestActor, BED_POSE } from '../src/art/guest-poses.js';
+const q = new URLSearchParams(location.search), sheet = q.get('sheet'), beds = Object.keys(BED_POSE), live = q.get('live');
+const ids = ['guest_normal', 'guest_timid', 'guest_youtuber', 'guest_vip', 'guest_tycoon', 'guest_reviewer', 'guest_occult', 'guest_exorcist', 'guest_heir'];
+const cols = sheet ? 9 : 6, rows = sheet ? 4 : 2, C = 88, Z = Number(q.get('z')) || (sheet ? 1.6 : 2.4), app = new Application();
+await app.init({ width: cols * C * Z, height: rows * C * Z, background: '#28244a', antialias: true }); document.body.append(app.canvas); app.stage.scale.set(Z);
+const run = [], cell = (i, bed) => { const c = app.stage.addChild(new Container()), m = c.addChild(new Sprite(Texture.WHITE)); c.position.set((i % cols) * C + 3, Math.floor(i / cols) * C + 3); m.setSize(82, 82); c.mask = m; c.addChild(sprite(composeRoom({ ...DEFAULT_ROOM_DECOR, bed }, i % 4))); return c; };
+const sleeper = (c, id, v, bed, t) => { const s = createSleeper(id, v, bed); c.addChild(s.c); run.push((n) => s.pose(t + n)); };
+const actor = (c, id, v, mode, t, x = 60, dir = 1, loop = 1e9) => { const a = createGuestActor(id, v); a.c.position.set(x, 77); c.addChild(a.c); run.push((n) => a.pose(mode, (t + n) % loop, dir)); };
+if (sheet) for (let i = 0; i < 36; i++) { const id = ids[i % 9], v = Math.floor(i / 9), bed = beds[i % 6], c = cell(i, bed); if (sheet === 'sleep') sleeper(c, id, v, bed, i * 0.4); else actor(c, id, v, sheet, sheet === 'scare' ? 0.3 : i * 0.13 + 0.1, 42, 1, sheet === 'scare' ? 1.4 : 1e9); }
+else {
+  sleeper(cell(0, beds[0]), 'guest_normal', 0, beds[0], 1); sleeper(cell(1, beds[1]), 'guest_timid', 1, beds[1], 2);
+  actor(cell(2, beds[0]), 'guest_normal', 0, 'scare', 0.08, 60, 1, 1.4); actor(cell(3, beds[0]), 'guest_normal', 0, 'scare', 0.3, 60, 1, 1.4); actor(cell(4, beds[0]), 'guest_normal', 0, 'run', 0.1, 60); actor(cell(5, beds[0]), 'guest_normal', 0, 'run', 0.28, 60, -1);
+  [0.05, 0.17, 0.33, 0.5].forEach((t, i) => actor(cell(6 + i, beds[2]), 'guest_normal', 1, 'walk', t, 60)); sleeper(cell(10, beds[5]), 'guest_exorcist', 0, beds[5], 0.5); sleeper(cell(11, beds[3]), 'guest_occult', 0, beds[3], 0.5);
+}
+let n = Number(q.get('t')) || 0; const draw = () => { run.forEach((f) => f(n)); };
+draw(); if (live) app.ticker.add((k) => { n += k.deltaMS / 1000; draw(); }); else { app.ticker.stop(); app.render(); }
+globalThis.at = (t) => { n = t; draw(); app.render(); };
+document.body.dataset.ready = '1';
+</script></body></html>

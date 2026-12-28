@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "events": [
+    {
+      "id": "long_weekend",
+      "label": "วันหยุดยาว: กรุ๊ปทัวร์หลอน",
+      "shortEffect": "ค่าห้อง +45% · กลัว +15% · ผีเหนื่อยไวขึ้น",
+      "warnText": "พรุ่งนี้วันหยุดยาว! คนจะแห่มาพัก รีบพักผีเตรียมรับมือด้วยนะ",
+      "startNight": 6,
+      "intervalNights": 10,
+      "durationNights": 2,
+      "rateMult": 1.45,
+      "fearMult": 1.15,
+      "nerveMult": 1.15,
+      "staminaCostMult": 1.3,
+      "groupCheckIn": true
+    },
+    {
+      "id": "thunderstorm",
+      "label": "คืนฝนฟ้าคะนอง",
+      "shortEffect": "สายเสียงแรง x1.45 · ความกลัวรวม +10%",
+      "warnText": "พยากรณ์อากาศว่าพรุ่งนี้พายุเข้า สายเสียงเตรียมกรี๊ดได้เลย",
+      "startNight": 3,
+      "intervalNights": 10,
+      "durationNights": 1,
+      "fearMult": 1.1,
+      "traitBoosts": { "sound": 1.45 }
+    },
+    {
+      "id": "power_outage",
+      "label": "คืนไฟดับทั้งตึก",
+      "shortEffect": "สายมืดพุ่ง x1.5 · ค่าห้อง -10%",
+      "warnText": "พรุ่งนี้การไฟฟ้าตัดไฟซ่อมสาย คืนมืดสนิทเหมาะกับผีสายมืดสุดๆ",
+      "startNight": 9,
+      "intervalNights": 10,
+      "durationNights": 1,
+      "rateMult": 0.9,
+      "traitBoosts": { "dark": 1.5 }
+    },
+    {
+      "id": "full_moon",
+      "label": "คืนจันทร์เต็มดวง",
+      "shortEffect": "แขกใจแข็งขึ้น แต่ค่าห้อง +30% กลัว +20%",
+      "warnText": "พรุ่งนี้พระจันทร์เต็มดวง แขกจะใจแข็งขึ้นแต่จ่ายหนักและกลัวคุ้มมาก",
+      "startNight": 12,
+      "intervalNights": 10,
+      "durationNights": 1,
+      "rateMult": 1.3,
+      "fearMult": 1.2,
+      "nerveMult": 1.25
+    },
+    {
+      "id": "ghost_tour",
+      "label": "ทัวร์ล่าผีบุกตึก",
+      "shortEffect": "ทิปไวรัล +40% · ผีเหนื่อยไว x1.2",
+      "warnText": "พรุ่งนี้ทัวร์ล่าผีจะบุกโรงแรม เตรียมผีให้พร้อมรับทิปไวรัลก้อนโต",
+      "startNight": 15,
+      "intervalNights": 10,
+      "durationNights": 2,
+      "viralTipMult": 1.4,
+      "staminaCostMult": 1.2
+    }
+  ]
+}

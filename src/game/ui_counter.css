@@ -1,0 +1,322 @@
+/* Front-Desk Guest Counter & Ghost Chat Overlay (390px vertical mobile).
+ * Pure paper-cut tokens, zero CSS blur/filter, DOM-recycling ready, GPU transform/opacity only.
+ */
+.counter-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(16, 20, 42, 0.78);
+  contain: layout paint style;
+}
+
+.counter-card {
+  width: 100%;
+  max-width: 370px;
+  margin: auto;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream) var(--paper);
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), 0 10px 26px rgba(10, 12, 28, 0.55);
+  contain: layout paint style;
+}
+
+/* Top bar: queue indicator + event pill + quick-skip/close */
+.counter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  background: #2a2142;
+  color: var(--rim);
+}
+.counter-top[data-mode="ghost"] {
+  background: #1c2046;
+}
+.counter-queue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.counter-queue img {
+  width: 18px;
+  height: 18px;
+}
+.counter-event-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #c24a64;
+  color: var(--rim);
+  font-size: 13px;
+  font-weight: 600;
+}
+.counter-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.counter-quick-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(255, 248, 238, 0.14);
+  color: var(--rim);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Shadow-Box Counter Stage: bg -> actor -> fg (actor stands behind counter) */
+.counter-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 196;
+  overflow: hidden;
+  background: #241e3c;
+  contain: layout paint style;
+}
+.counter-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.counter-layer.bg { z-index: 1; }
+.counter-layer.fg { z-index: 3; }
+
+/* Actor standing behind counter (dedicated 120x132 expressive watercolor bust portrait) */
+.counter-actor {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  z-index: 2;
+  width: 140px;
+  height: 154px;
+  transform: translateX(-50%);
+  transition: transform 190ms cubic-bezier(0.22, 1.28, 0.36, 1), opacity 160ms ease;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.counter-actor.is-entering {
+  opacity: 0;
+  transform: translate(calc(-50% + 44px), 10px) scale(0.92);
+}
+.counter-actor.is-leaving {
+  opacity: 0;
+  transform: translate(calc(-50% - 48px), 4px) scale(0.92);
+}
+.counter-actor.is-bounce {
+  transform: translate(-50%, -8px) scale(1.04);
+}
+.counter-actor.is-shake {
+  transform: translate(calc(-50% - 5px), -4px) rotate(-2deg) scale(1.03);
+}
+.counter-actor .actor-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+/* Dialogue & Speaker Strip */
+.counter-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.counter-speaker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.counter-name {
+  font: 700 17px/1.45 var(--title);
+  color: var(--ink);
+}
+.counter-speech {
+  padding: 9px 12px;
+  border-radius: 6px 14px 14px 14px;
+  background: rgba(255, 248, 238, 0.88);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  box-shadow: inset 1px 1px 0 var(--rim), 1px 2px 5px rgba(22, 27, 51, 0.18);
+}
+
+/* Ghost Desk: 1-tap floor assignment + rest/wake + passive badge */
+.ghost-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ghost-floor-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  padding: 1px 0;
+}
+.ghost-floor-strip::-webkit-scrollbar { display: none; }
+.ghost-floor-pill {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(42, 33, 66, 0.1);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ghost-floor-pill[aria-pressed="true"] {
+  background: #2a2142;
+  color: var(--rim);
+  box-shadow: inset 1px 1px 0 rgba(255, 248, 238, 0.35);
+}
+.ghost-rest-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #4e6968;
+  color: var(--rim);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ghost-rest-btn.is-resting {
+  background: #b66b2d;
+}
+.ghost-passive-pill {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(42, 33, 66, 0.08);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: inset 1px 1px 0 rgba(255, 248, 238, 0.55);
+}
+.ghost-passive-pill b {
+  color: #5c2a46;
+}
+.ghost-passive-pill.is-warn {
+  background: rgba(194, 74, 100, 0.14);
+  color: #6b1d30;
+}
+
+/* Clickable Choice Stack (thumb-zone, >=50px tall, crisp Thai text) */
+.counter-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 2px;
+}
+.counter-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: var(--cream-deep);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), 1px 3px 6px rgba(22, 27, 51, 0.22);
+  transition: transform 110ms ease;
+}
+.counter-choice strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.counter-choice small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.counter-choice.is-fear {
+  background: #ede4f7;
+  box-shadow: inset 4px 0 0 var(--violet), inset 1.5px 1.5px 0 var(--rim), 1px 3px 6px rgba(22, 27, 51, 0.22);
+}
+.counter-choice.is-money {
+  background: #f8efd7;
+  box-shadow: inset 4px 0 0 var(--gold), inset 1.5px 1.5px 0 var(--rim), 1px 3px 6px rgba(22, 27, 51, 0.22);
+}
+.counter-choice.is-rest {
+  background: #e1f0ec;
+  box-shadow: inset 4px 0 0 var(--teal), inset 1.5px 1.5px 0 var(--rim), 1px 3px 6px rgba(22, 27, 51, 0.22);
+}
+.counter-choice img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.counter-choice:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counter-actor, .counter-choice { transition: none !important; }
+}
+
+/* While a reply shows, the buttons step back; a tap anywhere on the desk skips it. */
+.counter-choices.is-replying .counter-choice { opacity: 0.45; }
+
+/* Guest Quirk & Returning Regular Special Request strip (compact, >=14px Thai safe) */
+.counter-guest-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+.counter-guest-meta[hidden] { display: none; }
+.counter-meta-pill {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.38;
+  color: var(--ink);
+  background: rgba(131, 87, 196, 0.12);
+  box-shadow: inset 3px 0 0 #6a42a8;
+}
+.counter-meta-pill b {
+  font-weight: 600;
+  color: #462378;
+}
+.counter-meta-pill span {
+  color: var(--ink-soft);
+}
+.counter-meta-pill.is-regular {
+  background: rgba(212, 144, 31, 0.16);
+  box-shadow: inset 3px 0 0 #b87412;
+}
+.counter-meta-pill.is-regular b {
+  color: #7d4a07;
+}

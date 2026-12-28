@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Sync Preview — Counter vs In-Hotel</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <style>
+    body {
+      background: #161b33;
+      color: #f4e8d0;
+      padding: 14px 12px 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h1 { font: 700 20px/1.4 var(--title); color: #fff8ee; margin: 0; }
+    .sub { font-size: 14px; color: #c7bedb; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .pair-card {
+      background: #231e3b;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: inset 1px 1px 0 rgba(255,248,238,0.18), 0 5px 14px rgba(8,10,24,0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pair-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f6dfa4;
+    }
+    .pair-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 1fr;
+      align-items: end;
+      gap: 6px;
+      background: #2e274c;
+      border-radius: 10px;
+      padding: 8px 6px 6px;
+    }
+    .slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .slot small {
+      font-size: 12px;
+      color: #cfc6e2;
+    }
+    .bust {
+      width: 84px;
+      height: 92px;
+      object-fit: contain;
+    }
+    .doll {
+      position: relative;
+      width: 54px;
+      height: 76px;
+    }
+    .doll img {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      image-rendering: auto;
+    }
+    .doll .body { bottom: 2px; width: 48px; height: 48px; }
+    .doll .head { bottom: 26px; width: 48px; height: 48px; }
+    .ghost-mini {
+      width: 66px;
+      height: 74px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>เทียบตัวละคร: หน้าเคาน์เตอร์ ↔ ในตัวตึก (100% Sync)</h1>
+      <p class="sub">โครงหัว 4 ทรง + หู + คอ + ทรงผม/หมวก + คิ้วตาจัดเต็ม ครบทั้งแขก 20 ลุค และผี 9 ลุค</p>
+    </header>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <script type="module">
+    import { guestBody, guestHead, ghost } from '../src/art/pieces.js';
+    import { guestPortraitUrl, ghostPortraitUrl } from '../src/art/counter.js';
+
+    const SAMPLES = [
+      { kind: 'guest', id: 'guest_normal', v: 0, mood: 'calm', title: 'แขกทั่วไป #1 (หมวกแก๊ป)' },
+      { kind: 'guest', id: 'guest_timid', v: 0, mood: 'nervous', title: 'แขกขี้กลัว #1 (กอดหมอน)' },
+      { kind: 'guest', id: 'guest_youtuber', v: 0, mood: 'smug', title: 'ยูทูบเบอร์ #1 (หูฟัง+มือถือ)' },
+      { kind: 'guest', id: 'guest_vip', v: 1, mood: 'calm', title: 'แขก VIP #2 (หมวกปีกกว้าง)' },
+      { kind: 'guest', id: 'guest_tycoon', v: 0, mood: 'smug', title: 'เศรษฐี #1 (หมวกทรงสูง+หนวด)' },
+      { kind: 'ghost', id: 'ghost_basic', v: 1, mood: 'tired', title: 'น้องผ้าคลุม #2 (หมวกนอน)' },
+      { kind: 'ghost', id: 'ghost_mid', v: 1, mood: 'sassy', title: 'เจ๊โถงทางเดิน #2 (ปิ่นดอกไม้)' },
+      { kind: 'ghost', id: 'ghost_boss', v: 0, mood: 'hyped', title: 'ท่านใต้ถุน #1 (มงกุฎ+เขี้ยว)' },
+    ];
+
+    const grid = document.getElementById('grid');
+    for (const s of SAMPLES) {
+      const card = document.createElement('section');
+      card.className = 'pair-card';
+      if (s.kind === 'guest') {
+        const bust = guestPortraitUrl(s.id, s.v, s.mood);
+        const body = guestBody(s.id, s.v).canvas.toDataURL();
+        const head = guestHead(s.id, false, s.v).canvas.toDataURL();
+        const scared = guestHead(s.id, true, s.v).canvas.toDataURL();
+        card.innerHTML = `
+          <div class="pair-title">${s.title}</div>
+          <div class="pair-row">
+            <div class="slot"><img class="bust" src="${bust}" alt=""><small>เคาน์เตอร์</small></div>
+            <div class="slot"><div class="doll"><img class="body" src="${body}" alt=""><img class="head" src="${head}" alt=""></div><small>ในตึก</small></div>
+            <div class="slot"><div class="doll"><img class="body" src="${body}" alt=""><img class="head" src="${scared}" alt=""></div><small>โดนหลอก</small></div>
+          </div>
+        `;
+      } else {
+        const bust = ghostPortraitUrl(s.id, s.v, s.mood);
+        const gImg = ghost(s.id, s.v).canvas.toDataURL();
+        card.innerHTML = `
+          <div class="pair-title">${s.title}</div>
+          <div class="pair-row" style="grid-template-columns: 92px 1fr;">
+            <div class="slot"><img class="bust" src="${bust}" alt=""><small>โต๊ะคุยผี</small></div>
+            <div class="slot"><img class="ghost-mini" src="${gImg}" alt=""><small>ในตัวตึก</small></div>
+          </div>
+        `;
+      }
+      grid.appendChild(card);
+    }
+  </script>
+</body>
+</html>

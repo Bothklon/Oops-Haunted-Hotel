@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ผีบนหลังคา: เทียบสองแบบ</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>body{margin:0;background:#17152b;color:#fff8ee;font:600 16px/1.5 Mali,sans-serif}main{max-width:780px;margin:auto}h2{font-size:18px;margin:0;padding:8px 14px}canvas{display:block;width:100%}</style></head>
+<body><main><h2>แบบเดิม: ผี 18 ตัวค้างบนหลังคา</h2><div id="now"></div><h2>แบบเสนอ: ผลัดกันโผล่ ครั้งละไม่เกิน 2 ตัว</h2><div id="peek"></div></main>
+<script type="module">
+// Art/motion preview only, not wired to the game. ?t=2.5 freezes the proposal at that second.
+import { Application, Container } from '../vendor/pixi.min.mjs';
+import { sprite } from '../src/art/paint.js';
+import { roofHalf, centerGable, wingSlab, shaftSegment } from '../src/art/elevator.js';
+import { sky, roomFrame, emptyRoom, GHOST_SIZE } from '../src/art/pieces.js';
+import { dressedGhostSprites, GHOST_GEAR_ART, GHOST_GEAR_IDS } from '../src/art/ghost-gear.js';
+import { ROOF_HIDEOUTS, HIDE_W, dormerBack, dormerFront, chimneyFront } from '../src/art/roof-hideouts.js';
+const types = Object.keys(GHOST_SIZE), pick = (s) => GHOST_GEAR_IDS.filter((i) => GHOST_GEAR_ART[i].slot === s), heads = pick('head'), charms = pick('charm');
+const roster = Array.from({ length: 18 }, (_, i) => ({ type: types[i % types.length], look: i % 3, gear: i % 4 === 3 ? {} : { head: heads[i % 8], charm: charms[(i * 3) % 8] } }));
+const doll = (m) => { const c = new Container(), p = dressedGhostSprites(m.type, m.look, m.gear); for (const s of [p.body, p.head, p.charm]) if (s) c.addChild(s); return c; };
+async function stage(host) {
+  const app = new Application(), W = Math.min(innerWidth, 780), H = W * 0.31;
+  await app.init({ width: W, height: H, background: '#28244a', resolution: Math.min(devicePixelRatio, 2), autoDensity: true, antialias: false });
+  document.getElementById(host).append(app.canvas);
+  const w = app.stage.addChild(new Container()); w.scale.set(W / 548); w.position.set(W / 2, H * 0.13);
+  const bg = w.addChild(sprite(sky('night'), 0, -90, 0.5, 0)); bg.width = 620;
+  w.addChild(sprite(roofHalf(false), -268, 46), sprite(roofHalf(true), 0, 46), sprite(centerGable(), -56, 32), sprite(wingSlab(), -231, 110), sprite(wingSlab(), 39, 110), sprite(shaftSegment(), -39, 110));
+  [-131, 45, -225, 139].forEach((x, i) => w.addChild(sprite(roomFrame(false), x - 5, 105), sprite(emptyRoom(i), x, 110)));
+  return { app, w };
+}
+{ // same slots and motion as scene.js today
+  const { app, w } = await stage('now'), X = [-155, 155, -88, 88, -210, 210, -45, 45, -125, 125, -185, 185]; let t = 0;
+  const g = roster.map((m, i) => { const c = w.addChild(doll(m)); c.x = X[i % 12]; return c; });
+  app.ticker.add((k) => { t += k.deltaMS / 1000; g.forEach((c, i) => { c.y = 78 + (i % 2) * 12 + Math.sin(t * 2.4 + i) * 5; c.rotation = Math.sin(t * 1.8 + i * 2) * 0.09; }); });
+}
+{ // four fixed hiding places; hidden ghosts are not drawn at all
+  const { app, w } = await stage('peek'), frozen = new URLSearchParams(location.search).get('t'); let t = 0;
+  const spots = ROOF_HIDEOUTS.map((h) => {
+    if (h.kind === 'dormer') w.addChild(sprite(dormerBack(), h.x, h.y, 0.5, 1));
+    const slot = w.addChild(new Container()); w.addChild(sprite(h.kind === 'dormer' ? dormerFront() : chimneyFront(), h.x, h.y, 0.5, 1));
+    return { ...h, slot, turn: -1 };
+  });
+  const CYCLE = 8.4, SHOW = 3.4;
+  const pose = (s, n) => {
+    const at = t - n * (CYCLE / 4), turn = Math.floor(at / CYCLE), a = at - turn * CYCLE;
+    s.slot.visible = at >= 0 && a < SHOW; if (!s.slot.visible) return;
+    if (s.turn !== turn) { s.turn = turn; const m = roster[(turn * 4 + n) % 18]; s.slot.removeChildren().forEach((c) => c.destroy({ children: true })); const c = s.slot.addChild(doll(m)), [gw, gh] = GHOST_SIZE[m.type]; c.y = -gh / 2; s.k = Math.min(1, HIDE_W / gw); }
+    const e = (x) => { x = Math.max(0, Math.min(1, x)); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; }; // small paper overshoot
+    const up = Math.min(e(a / 0.45), e((SHOW - a) / 0.3)), peek = a < 0.45 || a > 0.95 ? 1 : 0.62; // eyes first, then the whole head
+    s.slot.position.set(s.x, s.y + s.up * up * peek); s.slot.scale.set(s.k, s.k * (0.45 + 0.55 * up)); s.slot.rotation = Math.sin(a * 2.6) * 0.06;
+  };
+  app.ticker.add((k) => { t = frozen === null ? t + k.deltaMS / 1000 : Number(frozen); spots.forEach(pose); });
+}
+document.body.dataset.ready = '1';
+</script></body></html>

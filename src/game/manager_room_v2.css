@@ -1,0 +1,672 @@
+/* Manager's Private Room — 390px Vertical Mobile Paper-Cut UI Overlay
+ * Companion for src/art/manager-room.js & src/art/counter.js (COUNTER_DOOR_RECT).
+ * Rules: Zero CSS blur/filter, contain: layout paint style, GPU transform/opacity only,
+ * Thai font >=14px with safe line-height, all touch targets >=44x44px.
+ */
+
+/* ===== 1. DIEGETIC DOOR HOTSPOT BEHIND THE COUNTER ===== */
+.counter-door-btn {
+  position: absolute;
+  left: 69.5%;
+  top: 10%;
+  width: 22%;
+  height: 58%;
+  min-width: 48px;
+  min-height: 48px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 2px 6px;
+  border: 0;
+  border-radius: 30px 30px 6px 6px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.counter-door-btn:active {
+  transform: scale(0.96);
+}
+.counter-door-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #2a2142;
+  color: var(--rim, #fff8ee);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: inset 1px 1px 0 #d9a94a, 0 2px 6px rgba(22, 27, 51, 0.55);
+}
+
+/* ===== 2. MANAGER'S PRIVATE ROOM MODAL (390px Paper-Cut Diorama) ===== */
+.mroom-card {
+  width: 100%;
+  max-width: 374px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--cream, #f4e8d0) var(--paper, none);
+  color: var(--ink, #2a2142);
+  contain: layout paint style;
+}
+.is-book-fullscreen > .mroom-card {
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border-radius: 0;
+}
+
+.mroom-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 310;
+  background: #261e3b;
+  overflow: hidden;
+  flex-shrink: 0;
+  contain: layout paint style;
+}
+.mroom-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mroom-stage-img.is-pop {
+  animation: mroomPop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes mroomPop {
+  0%   { opacity: 0.84; transform: scale(0.985); }
+  100% { opacity: 1;    transform: scale(1); }
+}
+
+/* Live Manager Paper-Doll standing on the room rug (stepped 12fps gentle bob) */
+.mroom-actor {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  width: 60px;
+  height: 60px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+.mroom-actor img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: mroomBob 1.4s steps(4, end) infinite;
+}
+@keyframes mroomBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+/* Diegetic Standing Brass Mirror Hotspot (aligned to MIRROR_RECT in manager-room.js) */
+.mroom-dress-btn {
+  position: absolute;
+  left: 42.222%;
+  top: 41.29%;
+  width: 17.222%;
+  height: 39.355%;
+  min-width: 48px;
+  min-height: 48px;
+  z-index: 4;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 2px 5px;
+  border: 0;
+  border-radius: 32px 32px 10px 10px;
+  background: transparent;
+  color: var(--rim, #fff8ee);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: none;
+}
+.mroom-dress-btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 68px;
+  height: 24px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(42, 33, 66, 0.92);
+  box-shadow: inset 1px 1px 0 #d9a94a, 0 2px 6px rgba(16, 20, 42, 0.55);
+  z-index: -1;
+}
+.mroom-dress-btn:active {
+  transform: scale(0.96);
+}
+
+/* ===== 3. ACTIVE BUFF SUMMARY STRIP & DIALOGUE QUIP ===== */
+.mroom-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  overflow-y: auto;
+  contain: layout paint style;
+}
+
+.mroom-buffs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.mroom-buff-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 248, 238, 0.85);
+  color: var(--ink, #2a2142);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: inset 1px 1px 0 var(--rim, #fff8ee), 0 1px 3px rgba(22, 27, 51, 0.16);
+}
+.mroom-buff-pill.is-money  { color: #8c5a12; }
+.mroom-buff-pill.is-fear   { color: #5b3794; }
+.mroom-buff-pill.is-tip    { color: #266458; }
+.mroom-buff-pill.is-regen  { color: #8c2f45; }
+
+.mroom-quip {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 248, 238, 0.72);
+  color: #544162;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: inset 1px 1px 0 var(--rim, #fff8ee);
+}
+
+/* ===== 4. 5-SLOT TABS (>=44px height, fits 390px cleanly) ===== */
+.mroom-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.mroom-tab {
+  min-height: 44px;
+  min-width: 0;
+  padding: 4px 2px;
+  border-radius: 10px;
+  background: var(--cream-deep, #e3d1ae);
+  color: var(--ink, #2a2142);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: inset 1px 1px 0 var(--rim, #fff8ee);
+}
+.mroom-tab[aria-selected="true"],
+.mroom-tab.is-active {
+  background: var(--wine, #8c2f45);
+  color: var(--rim, #fff8ee);
+  box-shadow: inset 1px 1px 0 #d5788a, 0 2px 6px rgba(48, 18, 36, 0.32);
+}
+
+/* ===== 5. HORIZONTAL PAPER-CUT FURNITURE CAROUSEL TRAY ===== */
+.mroom-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 10px 12px 12px;
+  border-radius: 14px;
+  background: rgba(227, 209, 174, 0.52);
+  box-shadow: inset 0 2px 6px rgba(42, 33, 66, 0.14), inset 0 -1px 0 var(--rim, #fff8ee);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  scrollbar-width: none;
+}
+.mroom-grid::-webkit-scrollbar {
+  display: none;
+}
+.mroom-item {
+  flex: 0 0 228px;
+  min-width: 228px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 248, 238, 0.92);
+  color: var(--ink, #2a2142);
+  text-align: left;
+  box-shadow: inset 1.5px 1.5px 0 var(--rim, #fff8ee), 0 3px 8px rgba(22, 27, 51, 0.18);
+  contain: layout paint style;
+}
+.mroom-item.is-equipped {
+  background: #fdf6e6;
+  box-shadow: inset 0 0 0 2px var(--wine, #8c2f45), 0 3px 9px rgba(140, 47, 69, 0.24);
+}
+.mroom-item.is-locked {
+  opacity: 0.82;
+  background: #ece2cc;
+}
+
+.mroom-item-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mroom-thumb {
+  width: 64px;
+  height: 48px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  object-fit: cover;
+  box-shadow: 0 2px 5px rgba(22, 27, 51, 0.24);
+}
+.mroom-item-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mroom-item-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink, #2a2142);
+}
+.mroom-item-buff {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #2f7a6c;
+}
+.mroom-item-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-soft, #6a5b72);
+}
+
+.mroom-action-btn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: #2a2142;
+  color: var(--rim, #fff8ee);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: inset 1px 1px 0 #d9a94a;
+}
+.mroom-action-btn.is-equip {
+  background: var(--wine, #8c2f45);
+  box-shadow: inset 1px 1px 0 #d5788a;
+}
+.mroom-action-btn.is-active,
+.mroom-action-btn.is-active:disabled {
+  background: #2f6c5e;
+  color: var(--rim, #fff8ee);
+  box-shadow: inset 0 0 0 1.5px #d9a94a;
+  opacity: 1;
+  cursor: default;
+}
+.mroom-action-btn:disabled:not(.is-active) {
+  background: #cfc3d4;
+  color: #5f526a;
+  box-shadow: inset 1px 1px 0 rgba(255, 248, 238, 0.55);
+  cursor: default;
+}
+
+:root[data-reduce-motion="1"] .mroom-actor img,
+:root[data-reduce-motion="1"] .mroom-stage-img.is-pop {
+  animation: none !important;
+}
+
+/* ===== 4. INTEGRATED MANAGER SKILL SWITCHER BAR & PICKER (Model B) ===== */
+.mroom-aura-preview {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 118px;
+  height: 118px;
+  transform: translate(-50%, -50%) scale(0.96);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+.mroom-aura-preview.is-on {
+  opacity: 0.48;
+  transform: translate(-50%, -50%) scale(1);
+  animation: mroomAuraPulse 2.4s ease-in-out infinite;
+}
+@keyframes mroomAuraPulse {
+  0%, 100% { opacity: 0.42; transform: translate(-50%, -50%) scale(0.97); }
+  50%      { opacity: 0.56; transform: translate(-50%, -50%) scale(1.04); }
+}
+:root[data-reduce-motion="1"] .mroom-aura-preview.is-on {
+  animation: none !important;
+}
+
+/* Diegetic wall-mounted Skill Charm & NG+ Warp Key hotspots flanking the brass mirror */
+.mroom-skill-charm-btn,
+.mroom-warp-charm-btn {
+  position: absolute;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  cursor: pointer;
+  touch-action: manipulation;
+  contain: layout paint style;
+}
+.mroom-skill-charm-btn {
+  left: 59.444%;
+  top: 43.226%;
+  width: 13.889%;
+  height: 16.774%;
+}
+.mroom-warp-charm-btn {
+  left: 27.778%;
+  top: 43.226%;
+  width: 13.333%;
+  height: 16.774%;
+}
+.mroom-skill-charm-btn img,
+.mroom-warp-charm-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+}
+.mroom-skill-charm-btn img {
+  animation: mroomCharmFloat 2.6s ease-in-out infinite;
+}
+.mroom-warp-charm-btn img {
+  transform-origin: 50% 14%;
+  animation: mroomKeySway 3.2s ease-in-out infinite;
+}
+.mroom-warp-charm-btn.is-off img {
+  opacity: 0.42;
+  animation: none;
+}
+.mroom-skill-charm-btn:active,
+.mroom-warp-charm-btn:active {
+  transform: scale(0.93);
+}
+@keyframes mroomCharmFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2.5px); }
+}
+@keyframes mroomKeySway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%      { transform: rotate(2.5deg); }
+}
+:root[data-reduce-motion="1"] .mroom-skill-charm-btn img,
+:root[data-reduce-motion="1"] .mroom-warp-charm-btn img {
+  animation: none !important;
+}
+
+.mskill-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: stretch;
+  contain: layout paint style;
+}
+.mskill-slot-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 50px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #2a2142;
+  color: var(--rim, #fff8ee);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: inset 1px 1px 0 #d9a94a, 0 2px 5px rgba(22, 27, 51, 0.28);
+}
+.mskill-slot-btn:active {
+  transform: scale(0.98);
+}
+.mskill-slot-btn.is-open {
+  box-shadow: inset 0 0 0 2px #ffe399, 0 2px 6px rgba(22, 27, 51, 0.32);
+}
+.mskill-slot-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: rgba(255, 248, 238, 0.14);
+  flex-shrink: 0;
+  border: 1.5px solid rgba(217, 169, 74, 0.78);
+}
+.mskill-slot-meta {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.mskill-slot-kicker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffe399;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.mskill-slot-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rim, #fff8ee);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mskill-slot-pill {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(217, 169, 74, 0.22);
+  color: #ffe399;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 227, 153, 0.35);
+}
+
+.mskill-warp-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  min-height: 50px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #e6d5b8;
+  color: #5b4c68;
+  border: 1.5px solid rgba(42, 33, 66, 0.22);
+  box-shadow: inset 1px 1px 0 var(--rim, #fff8ee), 0 2px 4px rgba(22, 27, 51, 0.14);
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mskill-warp-btn:active {
+  transform: scale(0.97);
+}
+.mskill-warp-btn.is-unlocked {
+  background: #2f6c5e;
+  color: var(--rim, #fff8ee);
+  border-color: #d9a94a;
+  box-shadow: inset 1px 1px 0 #ffe399, 0 2px 5px rgba(22, 27, 51, 0.26);
+}
+.mskill-warp-btn.is-unlocked.is-off {
+  background: #5b4c68;
+  border-color: rgba(217, 169, 74, 0.55);
+}
+.mskill-warp-label {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mskill-warp-state {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+.mskill-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ede0c6;
+  border: 1.5px solid #d9a94a;
+  box-shadow: inset 1px 1px 0 var(--rim, #fff8ee), 0 3px 8px rgba(22, 27, 51, 0.16);
+  contain: layout paint style;
+}
+.mskill-picker-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mskill-picker-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink, #2a2142);
+}
+.mskill-picker-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #5b4c68;
+}
+.mskill-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mskill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fbf3e4;
+  border: 1.5px solid rgba(42, 33, 66, 0.16);
+  box-shadow: inset 1px 1px 0 var(--rim, #fff8ee), 0 2px 4px rgba(22, 27, 51, 0.12);
+}
+.mskill-card.is-equipped {
+  border-color: #2f6c5e;
+  box-shadow: inset 0 0 0 1.5px #d9a94a;
+  background: #fff9ee;
+}
+.mskill-card.is-locked {
+  opacity: 0.78;
+}
+.mskill-card-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mskill-card-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #352b4f;
+  flex-shrink: 0;
+}
+.mskill-card-info {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.mskill-card-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.mskill-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1.5px rgba(42, 33, 66, 0.35);
+}
+.mskill-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink, #2a2142);
+  line-height: 1.25;
+}
+.mskill-pips {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8c2f45;
+  white-space: nowrap;
+}
+.mskill-visual {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #6a3478;
+}
+.mskill-buff-line {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #2f7a6c;
+}
+.mskill-item-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(42, 33, 66, 0.08);
+  color: #5b2e70;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  width: fit-content;
+}

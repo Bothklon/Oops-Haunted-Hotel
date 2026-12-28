@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>แผนที่ที่ซ่อนผี</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>body{margin:0;background:#17152b}#v{position:relative;margin:auto}canvas{display:block}</style></head><body><div id="v"></div>
+<script type="module">
+// Placement map; the game itself draws these in src/game/ghost-peek.js. Real building + every hiding place shown at once. ?plain=1 hides numbers.
+import { Application, Container, Sprite, Texture, Rectangle, Text } from '../vendor/pixi.min.mjs';
+import { createScene, W, H } from '../src/game/scene.js';
+import { sprite, bake, cut, oval } from '../src/art/paint.js';
+import { GHOST_SIZE } from '../src/art/pieces.js';
+import { lobbyLeft, lobbyRight, LOBBY } from '../src/art/lobby.js';
+import { dressedGhostSprites } from '../src/art/ghost-gear.js';
+import { ROOF_HIDEOUTS, HIDE_W, dormerFront, chimneyFront } from '../src/art/roof-hideouts.js';
+await document.fonts.ready;
+const q = new URLSearchParams(location.search), Z = 1.5, VW = 560 * Z, VH = 690 * Z, LY = 486;
+const app = new Application(); await app.init({ width: VW, height: VH, background: '#28244a', antialias: false }); document.getElementById('v').append(app.canvas); document.getElementById('v').style.width = VW + 'px';
+const world = app.stage.addChild(new Container()), scene = createScene(world, {});
+scene.build({ roomCount: 11, open: new Set(['floor2', 'floor3']), luxury: 1, lobbyTier: 1, ghostRoster: [], roomThemes: [] });
+const camera = world.children[1]; // bgDeep, camera, front
+world.children.slice(2).forEach((c) => { c.visible = false; });
+for (let i = 0; i < 90; i++) scene.update(1 / 30);
+world.scale.set(1); camera.scale.set(Z); camera.position.set(VW / 2, -2 * Z);
+world.children[0].scale.set(2.3); world.children[0].position.set(-60, 420);
+const top = camera.addChild(new Container());
+const doll = (type, gear, k = 1) => { const c = new Container(), p = dressedGhostSprites(type, 0, gear), [w, h] = GHOST_SIZE[type]; for (const s of [p.body, p.head, p.charm]) if (s) { s.y -= h / 2; c.addChild(s); } c.scale.set(Math.min(1, HIDE_W / w) * k); return c; };
+// Front cover = a window onto the already baked lobby texture, so it needs no new texture memory.
+const cover = (entry, ox, x, y, w, h) => { const s = new Sprite(new Texture({ source: entry.texture.source, frame: new Rectangle(x, y, w, h) })); s.position.set(ox + x, LY + y); return s; };
+const pins = [], pin = (n, x, y) => pins.push([n, x, y]);
+const put = (g, x, y, rot = 0) => { g.position.set(x, y); g.rotation = rot; top.addChild(g); };
+const roofG = [['ghost_basic', { head: 'head_nightcap' }], ['ghost_cat', {}], ['ghost_boss', {}], ['ghost_doll', { head: 'head_veil' }]];
+ROOF_HIDEOUTS.forEach((h, i) => { const d = h.kind === 'dormer'; put(doll(...roofG[i]), h.x, h.y + h.up); top.addChild(sprite(d ? dormerFront() : chimneyFront(), h.x, h.y, 0.5, 1)); pin(d ? 1 : 2, h.x + (d ? 40 : 34), h.y - (d ? 66 : 62)); });
+// hang upside down from a room ceiling
+put(doll('ghost_mid', {}, 0.92), -200, 299, Math.PI); pin(3, -169, 312);
+put(doll('ghost_mirror', {}, 0.92), 70, 393, Math.PI); pin(3, 101, 406);
+// eyes behind the boards of a closed room
+const eyes = bake('peek-eyes', 26, 12, (g) => { for (const x of [7, 19]) { cut(g, oval(x, 6, 4.6, 4.2), '#fff4cf', { depth: 0, rim: 0, wash: 0.2 }); cut(g, oval(x + 1, 6.4, 1.8, 2.4), '#2a2142', { depth: 0, rim: 0, wash: 0 }); } });
+for (const [x, y] of [[-184, 110], [180, 590]]) { top.addChild(sprite(eyes, x, y + 41, 0.5, 0.5)); pin(4, x + 26, y + 24); }
+// lobby desk and sofa
+put(doll('ghost_bellboy', {}), -180, LY + 73); top.addChild(cover(lobbyLeft(1), LOBBY.leftX, 11, 53, 104, 31)); pin(5, -205, LY + 30);
+put(doll('ghost_musicbox', {}), 98, LY + 74); top.addChild(cover(lobbyRight(1), LOBBY.rightX, 20, 54, 70, 30)); pin(6, 134, LY + 38);
+if (!q.get('plain')) for (const [n, x, y] of pins) { top.addChild(sprite(bake('pin', 22, 22, (g) => cut(g, oval(11, 11, 9), '#c23a56', { depth: 1.5 })), x, y, 0.5, 0.5)); const t = top.addChild(new Text({ text: String(n), style: { fontFamily: 'Mali', fontSize: 13, fontWeight: '700', fill: 0xffffff } })); t.anchor.set(0.5); t.position.set(x, y); t.resolution = 3; }
+app.ticker.stop(); app.render(); globalThis.snap = async () => { app.render(); const b = await new Promise((r) => app.canvas.toBlob(r)); return b; }; document.body.dataset.ready = '1';
+</script></body></html>

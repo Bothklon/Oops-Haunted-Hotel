@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "skipLabel": "ข้าม",
+  "replayLabel": "ดูคัทซีนเปิดเกมอีกครั้ง",
+  "slides": [
+    {
+      "id": "open_01_hotel",
+      "sceneKey": "hotel_exterior",
+      "speaker": "",
+      "mood": "calm",
+      "text": "ประกาศเซ้งโรงแรมกลางเมือง 0 บาท ฟรีทุกอย่าง… ยกเว้นดอกจันทร์ตัวจิ๋วท้ายกระดาษ",
+      "nextLabel": "ต่อไป",
+      "juice": {
+        "anim": "popup_open",
+        "fx": "dust_mote",
+        "sfx": "cutscene_thunder_soft"
+      }
+    },
+    {
+      "id": "open_02_lobby",
+      "sceneKey": "lobby_ghosts",
+      "speaker": "",
+      "mood": "nervous",
+      "text": "เปิดประตูเข้ามาเจอฝุ่นหนาเตอะ กับบิลลี่และเจ้าแมวมิดไนต์แอบจ้องอยู่หลังเคาน์เตอร์",
+      "nextLabel": "ต่อไป",
+      "juice": {
+        "anim": "bounce",
+        "fx": "sparkle",
+        "sfx": "cutscene_door_creak"
+      }
+    },
+    {
+      "id": "open_03_devil",
+      "sceneKey": "devil_contract",
+      "speaker": "เจ้าหนี้ปีศาจ",
+      "mood": "smug",
+      "text": "อ้าว หยิบสมุดข้าไปเซ็นซะแล้ว อ่านก่อนสักบรรทัดก็ไม่มี",
+      "nextLabel": "ต่อไป",
+      "juice": {
+        "anim": "sway",
+        "fx": "alert_pop",
+        "sfx": "devil_note"
+      }
+    },
+    {
+      "id": "open_04_stamp",
+      "sceneKey": "contract_stamp",
+      "speaker": "เจ้าหนี้ปีศาจ",
+      "mood": "hyped",
+      "text": "ยินดีด้วย เจ้าติดหนี้ 5 งวด เงิน 5 ล้าน ความกลัว 5 ล้าน… ลงชื่อซะ แล้วเปิดตึกคืนนี้เลย!",
+      "nextLabel": "ลงชื่อผู้จัดการ",
+      "juice": {
+        "anim": "shake",
+        "fx": "cash_burst",
+        "sfx": "stamp_thud"
+      }
+    }
+  ]
+}

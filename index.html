@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161b33">
+  <title>Oops! Haunted Hotel</title>
+  <link rel="icon" href="assets/ui/ghost.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="src/game/ui.css">
+  <link rel="stylesheet" href="src/game/ui_phase1.css">
+  <link rel="stylesheet" href="src/game/ui_counter.css">
+  <link rel="stylesheet" href="src/game/ui_showroom.css">
+  <link rel="stylesheet" href="src/game/ui_v2.css">
+  <link rel="stylesheet" href="src/game/codex_v2.css">
+  <link rel="stylesheet" href="src/game/creator_v2.css">
+  <link rel="stylesheet" href="src/game/pageflip_art.css">
+  <link rel="stylesheet" href="src/game/manager_room_v2.css">
+  <link rel="stylesheet" href="src/game/wardrobe.css">
+  <link rel="stylesheet" href="src/game/intro-cutscene.css">
+  <link rel="stylesheet" href="src/game/narrative-extras.css">
+  <link rel="stylesheet" href="src/game/late-challenges.css">
+</head>
+<body>
+  <main id="game">
+    <section id="stage">
+      <!-- 1. Floating Pill Top HUD -->
+      <header class="hud-v2" aria-label="สถานะโรงแรม">
+        <div class="hud-v2-row">
+          <div class="night-pill" title="คืนปัจจุบันและเวลา">
+            <span class="night-pill-top">
+              <img src="assets/ui/moon.svg" alt="">
+              <span id="nightLabel">คืน 1</span>
+            </span>
+            <i class="night-pill-track"><u id="clock"></u></i>
+          </div>
+
+          <div id="moneyPill" class="res-pill is-money" title="เงินสด">
+            <span class="res-pill-top">
+              <img src="assets/ui/coin.svg" alt="เงิน">
+              <b id="money">0</b>
+            </span>
+            <i class="res-pill-bar"><u id="moneyBar"></u></i>
+            <span id="moneyLagDot" class="imbalance-dot" hidden></span>
+          </div>
+
+          <div id="fearPill" class="res-pill is-fear" title="ความกลัว">
+            <span class="res-pill-top">
+              <img src="assets/ui/fear.svg" alt="ความกลัว">
+              <b id="fear">0</b>
+            </span>
+            <i class="res-pill-bar"><u id="fearBar"></u></i>
+            <span id="fearLagDot" class="imbalance-dot" hidden></span>
+          </div>
+
+          <button id="settingsBtn" class="hud-icon-btn" type="button" aria-label="ตั้งค่าโรงแรม">
+            <img src="assets/ui/settings.svg" alt="">
+            <span id="settingsMuteDot" class="hud-mute-dot" hidden></span>
+          </button>
+        </div>
+
+        <button id="eventRibbon" class="event-ribbon" type="button" hidden>
+          <span class="event-ribbon-dot"></span>
+          <span id="eventRibbonText"></span>
+        </button>
+
+        <button id="chaosAlertBtn" class="chaos-alert-btn" type="button" hidden>
+          <span class="chaos-alert-badge">ด่วน!</span>
+          <span id="chaosAlertText"></span>
+        </button>
+
+        <button id="lateBountyPill" class="bounty-strip" type="button" hidden>
+          <span class="bounty-head">
+            <span id="lateBountyBadge" class="bounty-tag">ใบสั่งพิเศษ</span>
+            <span id="lateBountyText" class="bounty-strip-title"></span>
+          </span>
+        </button>
+      </header>
+
+      <!-- 2. Collapsible Corner Controls -->
+      <div class="corner-ctrl is-left">
+        <div id="zoomPop" class="corner-popover" hidden>
+          <button class="corner-pop-btn" data-zoom="in" type="button">ซูม +</button>
+          <button class="corner-pop-btn" data-zoom="fit" type="button">ทั้งตึก</button>
+          <button class="corner-pop-btn" data-zoom="out" type="button">ซูม -</button>
+        </div>
+        <button id="zoomFab" class="corner-fab" type="button" aria-expanded="false" aria-label="ซูมตึก">
+          <span>ซูม</span>
+        </button>
+      </div>
+
+      <button id="devilToast" class="devil-toast" type="button" hidden>
+        <img src="assets/ui/devil.svg" alt="ปีศาจ">
+        <span id="devilToastText"></span>
+      </button>
+
+      <div class="corner-ctrl is-right">
+        <div id="floorPop" class="corner-popover" hidden></div>
+        <button id="floorFab" class="corner-fab" type="button" aria-expanded="false" aria-label="เลือกชั้น">
+          <img src="assets/ui/floors.svg" alt="">
+          <span id="floorLabel">ชั้น G</span>
+        </button>
+      </div>
+
+      <!-- 2B. Tap-to-Inspect Room Paper-Cut Popover -->
+      <aside id="roomInspectPop" class="room-inspect-pop" role="dialog" aria-label="ข้อมูลห้องพัก" hidden>
+        <div class="ri-head">
+          <div class="ri-title-wrap">
+            <span id="riTitle" class="ri-title">ห้อง 1</span>
+            <span id="riFloor" class="ri-floor-pill">ชั้น 1</span>
+          </div>
+          <button id="riCloseBtn" class="ri-close-btn" type="button" aria-label="ปิดข้อมูลห้อง">✕</button>
+        </div>
+        <div id="riBody" class="ri-body"></div>
+        <div class="ri-actions">
+          <button id="riDecorBtn" class="ri-btn is-primary" type="button">แต่งห้องนี้</button>
+          <button id="riGhostBtn" class="ri-btn" type="button">จัดผีชั้นนี้</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. Unified 4-Button Bottom Dock -->
+    <nav class="dock-v2" aria-label="เมนูหลัก">
+      <button id="dockCounter" class="dock-btn" type="button" aria-pressed="false">
+        <span id="counterBadge" class="dock-badge" hidden>0</span>
+        <img src="assets/ui/hotel.svg" alt="">
+        <span>เคาน์เตอร์</span>
+      </button>
+      <button id="dockShowroom" class="dock-btn" type="button" aria-pressed="false">
+        <img src="assets/ui/theme.svg" alt="">
+        <span>แต่งห้อง</span>
+      </button>
+      <button id="dockGhost" class="dock-btn" type="button" aria-pressed="false">
+        <span id="ghostBadge" class="dock-badge" hidden>0</span>
+        <img src="assets/ui/ghost.svg" alt="">
+        <span>คุยผี</span>
+      </button>
+      <button id="dockLedger" class="dock-btn is-book" type="button" aria-pressed="false">
+        <img src="assets/ui/book.svg" alt="">
+        <span>สัญญา</span>
+      </button>
+    </nav>
+
+    <!-- 4A. Counter & Ghost Chat Modal -->
+    <div id="counterModal" class="counter-modal is-book-fullscreen" hidden>
+      <section class="counter-card">
+        <header id="cTop" class="counter-top" data-mode="guest">
+          <span class="counter-queue">
+            <img id="cIcon" src="assets/ui/hotel.svg" alt="">
+            <span id="cTitle">เคาน์เตอร์เช็กอิน</span>
+          </span>
+          <div class="counter-top-actions">
+            <button id="cQuickBtn" class="counter-quick-btn" type="button" hidden>รับไว</button>
+            <button id="closeCounter" class="counter-quick-btn" type="button">ปิด</button>
+          </div>
+        </header>
+        <div class="counter-stage">
+          <img id="cBg" class="counter-layer bg" alt="">
+          <div id="cActorWrap" class="counter-actor"><img id="cPortrait" class="actor-portrait" alt=""></div>
+          <img id="cFg" class="counter-layer fg" alt="">
+          <button id="cDressBtn" class="wd-open" type="button" hidden><span id="cDressLabel">แต่งตัว</span><b id="cDressBadge" hidden></b></button>
+        </div>
+        <div class="counter-body">
+          <div id="cGhostTabs" class="showroom-themes" hidden></div>
+          <div id="cGhostControls" class="ghost-controls" hidden></div>
+          <div class="counter-speaker">
+            <span id="cName" class="counter-name"></span>
+            <span id="cChip" class="trait-chip"></span>
+          </div>
+          <div id="cGuestMeta" class="counter-guest-meta" hidden></div>
+          <div id="cPassive" class="ghost-passive-pill" hidden></div>
+          <p id="cSpeech" class="counter-speech"></p>
+          <div id="cChoices" class="counter-choices"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4B. Room Furniture Showroom Modal -->
+    <div id="showroomModal" class="counter-modal is-book-fullscreen" hidden>
+      <section class="counter-card">
+        <header class="counter-top" data-mode="guest">
+          <span class="counter-queue">
+            <img src="assets/ui/theme.svg" alt="">
+            <span id="srTitle">แต่งห้องพักแขก</span>
+          </span>
+          <div class="counter-top-actions">
+            <span class="showroom-wallet"><img src="assets/ui/coin.svg" alt=""><span id="srWallet">0</span></span>
+            <button id="closeShowroom" class="counter-quick-btn" type="button">ปิด</button>
+          </div>
+        </header>
+        <div class="ledger-tabs decor-mode-tabs" role="tablist" aria-label="เลือกโซนแต่งห้อง" style="grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:6px">
+          <button id="srTabGuests" class="ledger-tab" type="button" role="tab" aria-selected="true">ห้องพักแขก</button>
+          <button id="srTabOffice" class="ledger-tab" type="button" role="tab" aria-selected="false">ห้องผู้จัดการ</button>
+        </div>
+        <div class="sr-room-bar">
+          <div id="srRoomTabs" class="sr-room-tabs" role="tablist" aria-label="เลือกห้องที่จะแต่ง"></div>
+          <button id="srApplyAll" class="sr-apply-all" type="button" title="นำชุดเฟอร์นิเจอร์และธีมของห้องนี้ไปใช้กับทุกห้อง">ใช้ทุกห้อง</button>
+        </div>
+        <div class="showroom-stage">
+          <img id="srBg" class="counter-layer bg" alt="">
+          <div class="showroom-room-wrap"><img id="srRoom" class="showroom-room-img" alt="ห้องตัวอย่าง"></div>
+        </div>
+        <div class="counter-body">
+          <div id="srThemes" class="showroom-themes" aria-label="ธีมผีสิงของห้องนี้"></div>
+          <div class="showroom-summary">
+            <span id="srNote">ซื้อเข้าคลังครั้งเดียว จัดวางแยกห้องไหนก็ได้ฟรี</span>
+            <span class="showroom-bonuses">
+              <span id="srMoneyBonus" class="b-money">+0% เงิน</span>
+              <span id="srFearBonus" class="b-fear">+0% กลัว</span>
+            </span>
+          </div>
+          <div id="srCombos" class="sr-combo-strip" aria-live="polite" hidden></div>
+          <div id="srSlotTabs" class="sr-slot-tabs" role="tablist" aria-label="หมวดเฟอร์นิเจอร์"></div>
+          <div id="srGrid" class="showroom-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4C. Contract Ledger & Building Expansion Modal -->
+    <div id="ledgerModal" class="counter-modal is-book-fullscreen" hidden>
+      <section class="counter-card">
+        <header class="counter-top" data-mode="guest">
+          <span class="counter-queue">
+            <img src="assets/ui/book.svg" alt="">
+            <span id="ledgerTitle">สมุดสัญญาปีศาจ</span>
+          </span>
+          <div class="counter-top-actions">
+            <button id="editAvatarBtn" class="counter-quick-btn" type="button">แต่งตัว</button>
+            <button id="closeLedger" class="counter-quick-btn" type="button">ปิด</button>
+          </div>
+        </header>
+        <div class="ledger-tabs" role="tablist">
+          <button id="tabContract" class="ledger-tab" type="button" role="tab" aria-selected="true">สมุดสัญญา</button>
+          <button id="tabExpand" class="ledger-tab" type="button" role="tab" aria-selected="false">ขยายตึก &amp; ผี</button>
+          <button id="tabCollection" class="ledger-tab" type="button" role="tab" aria-selected="false">สมุดตัวละคร</button>
+        </div>
+        <div id="panelContract" class="ledger-paper"></div>
+        <div id="panelExpand" class="ledger-paper" hidden></div>
+        <div id="panelCollection" class="ledger-paper" hidden></div>
+      </section>
+    </div>
+
+    <!-- 4C-bis. Opening Cutscene Leather-Bound Storybook Modal (390px Pop-Up) -->
+    <div id="introModal" class="intro-modal" role="dialog" aria-modal="true" aria-label="คัทซีนเปิดเกม" hidden>
+      <div class="intro-book-shell">
+        <div class="intro-ribbon" aria-hidden="true"></div>
+        <div id="introCover" class="intro-cover" role="button" tabindex="0" aria-label="เปิดสมุดคัทซีนเปิดเกม">
+          <img id="introCoverImg" class="intro-cover-img" alt="ปกสมุดสัญญาโรงแรมผีสิง">
+          <button id="introCoverSkipBtn" class="intro-cover-skip" type="button">ข้าม</button>
+          <span class="intro-cover-cta">แตะเพื่อเปิดสมุด</span>
+        </div>
+        <div id="introFlipLeaf" class="intro-flip-leaf" aria-hidden="true"></div>
+        <section id="introBookPage" class="intro-book-page">
+          <header class="intro-top">
+            <div class="intro-page-meta">
+              <span id="introPageNum" class="intro-page-num">หน้า 1 / 4</span>
+              <div id="introDots" class="intro-dots" aria-hidden="true"></div>
+            </div>
+            <button id="introSkipBtn" class="intro-skip-btn" type="button">ข้าม</button>
+          </header>
+          <div class="intro-stage-wrap">
+            <div class="intro-plate-frame">
+              <div id="introStage" class="intro-stage" data-scene="hotel_exterior" data-anim="popup_open">
+                <img class="intro-layer is-back" data-intro-layer="back" alt="">
+                <img class="intro-layer is-mid" data-intro-layer="mid" alt="">
+                <img class="intro-layer is-front" data-intro-layer="front" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="intro-body">
+            <div class="intro-rule" aria-hidden="true"></div>
+            <div class="intro-caption-card">
+              <div id="introSpeaker" class="intro-speaker"></div>
+              <p id="introText" class="intro-text"></p>
+              <p id="introTease" class="intro-tease" hidden></p>
+            </div>
+            <div class="intro-rule" aria-hidden="true"></div>
+          </div>
+          <footer class="intro-footer">
+            <p id="introTapHint" class="intro-tap-hint">แตะหรือปัดเพื่อพลิกหน้า</p>
+            <div class="intro-footer-actions">
+              <button id="introNgPlusBtn" class="intro-next-btn is-final" type="button" hidden>เปิดสมุดรอบใหม่ (NG+)</button>
+              <button id="introNextBtn" class="intro-next-btn" type="button">พลิกหน้า ▸</button>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </div>
+
+    <!-- 4D. Phase B: Player Manager Creator Modal (390px Paper-Cut v2) -->
+    <div id="creatorModal" class="counter-modal is-book-fullscreen" hidden>
+      <section class="creator-sheet">
+        <header class="creator-header">
+          <div class="creator-title-wrap">
+            <img src="assets/ui/book.svg" class="creator-title-icon" alt="">
+            <h2 id="creatorTitle" class="creator-title">ใบเซ็นสัญญาผู้จัดการ</h2>
+          </div>
+          <div class="creator-header-actions">
+            <button id="creatorRandBtn" class="creator-rand-btn" type="button">สุ่มลุค</button>
+            <button id="closeCreator" class="creator-rand-btn" type="button" hidden>ปิด</button>
+          </div>
+        </header>
+
+        <div class="creator-stage">
+          <img id="creatorBg" class="creator-stage-bg" alt="">
+          <div class="creator-bust-wrap">
+            <img id="creatorPortrait" alt="ตัวละครผู้จัดการ">
+          </div>
+        </div>
+
+        <div class="creator-identity-bar">
+          <div class="creator-name-gender-row">
+            <input id="creatorName" class="creator-name-input" type="text" maxlength="16" placeholder="ใส่ชื่อผู้จัดการ" aria-label="ชื่อผู้จัดการ">
+            <div class="creator-gender-row">
+              <button class="creator-chip" data-av-gender="m" type="button">ชาย</button>
+              <button class="creator-chip is-active" data-av-gender="f" type="button">หญิง</button>
+            </div>
+          </div>
+          <div class="creator-mini-row">
+            <div id="creatorMiniBox" class="creator-mini-box" title="แตะเพื่อเปลี่ยนท่าเดินในตึก" role="button" tabindex="0"></div>
+            <div class="creator-mini-caption">
+              <span class="creator-mini-line"><b>ตัวจิ๋วในตึก:</b> <span id="creatorMiniAction">รับแขกเคาน์เตอร์</span></span>
+              <span class="creator-mini-hint">แตะตัวจิ๋วเพื่อลองเปลี่ยนท่า</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="creatorQuote" class="creator-quote">“เซ็นชื่อแล้วแต่งตัวให้พร้อม เดี๋ยวแขกก็มาเคาะประตูแล้ว!”</p>
+
+        <div id="creatorTabs" class="creator-tabs" role="tablist">
+          <button class="creator-tab is-active" data-creator-tab="hair" type="button">ทรงผม</button>
+          <button class="creator-tab" data-creator-tab="outfit" type="button">ชุด</button>
+          <button class="creator-tab" data-creator-tab="accessory" type="button">ของแต่ง</button>
+          <button class="creator-tab" data-creator-tab="skin" type="button">สีผิว</button>
+        </div>
+
+        <div id="creatorPanel" class="creator-panel"></div>
+
+        <button id="creatorSaveBtn" class="creator-confirm-btn" type="button">เซ็นสัญญา &amp; เปิดโรงแรม</button>
+      </section>
+    </div>
+
+    <!-- 4E. Manager's Private Room Modal (Behind Floor G Counter) -->
+    <div id="officeModal" class="counter-modal is-book-fullscreen" hidden>
+      <section class="mroom-card counter-card">
+        <header class="counter-top" data-mode="guest">
+          <span class="counter-queue">
+            <img src="assets/ui/hotel.svg" alt="">
+            <span id="officeTitle">ห้องพักผู้จัดการ</span>
+          </span>
+          <div class="counter-top-actions">
+            <button id="closeOffice" class="counter-quick-btn" type="button">ปิด</button>
+          </div>
+        </header>
+        <div class="ledger-tabs decor-mode-tabs" role="tablist" aria-label="เลือกโซนแต่งห้อง" style="grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:8px">
+          <button id="ofTabGuests" class="ledger-tab" type="button" role="tab" aria-selected="false">ห้องแขกทั้งตึก</button>
+          <button id="ofTabOffice" class="ledger-tab" type="button" role="tab" aria-selected="true">ห้องผู้จัดการ</button>
+        </div>
+        <div id="officeStageWrap" class="mroom-stage">
+          <img id="officeStageImg" class="mroom-stage-img" alt="ห้องพักผู้จัดการ">
+          <div id="officeAuraPreview" class="mroom-aura-preview" aria-hidden="true"></div>
+          <button id="officeWarpCharmBtn" class="mroom-warp-charm-btn" type="button" aria-label="แตะกุญแจวาร์ป NG+ เพื่อเปิดหรือปิด" hidden>
+            <img id="officeWarpCharmImg" alt="">
+          </button>
+          <button id="officeSkillCharmBtn" class="mroom-skill-charm-btn" type="button" aria-label="แตะชิ้นสกิลเพื่อเปลี่ยนสกิลติดตัว" hidden>
+            <img id="officeSkillCharmImg" alt="">
+          </button>
+          <button id="officeAvatarBtn" class="mroom-dress-btn mroom-mirror-btn" type="button" aria-label="แตะกระจกเพื่อแต่งตัวผู้จัดการ">
+            <span class="mroom-mirror-tag">แต่งตัว</span>
+          </button>
+        </div>
+        <div id="officeDecorBody" class="mroom-body">
+          <div id="officeSkillBar" class="mskill-bar"></div>
+          <div id="officeSkillPicker" class="mskill-picker" hidden></div>
+          <div id="officeBuffs" class="mroom-buffs"></div>
+          <p id="officeNote" class="mroom-quip">“หลบแขกมาพักหายใจสักแป๊บ · ห้ามผีเคาะตอนหลับ”</p>
+          <div id="officeTabs" class="mroom-tabs" role="tablist" aria-label="หมวดแต่งห้องผู้จัดการ"></div>
+          <div id="officeGrid" class="mroom-grid mroom-carousel" role="region" aria-label="รายการเฟอร์นิเจอร์เลื่อนซ้ายขวา"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4F. Ghost Wardrobe Modal (opens from the ghost desk) -->
+    <div id="wardrobeModal" class="counter-modal is-book-fullscreen" hidden>
+      <section class="counter-card wd">
+        <header class="counter-top" data-mode="ghost">
+          <span class="counter-queue"><img src="assets/ui/ghost.svg" alt=""><span id="wdTitle">ตู้เสื้อผ้าผี</span></span>
+          <div class="counter-top-actions">
+            <span class="showroom-wallet"><img src="assets/ui/coin.svg" alt="เงิน"><span id="wdMoney">0</span></span>
+            <span class="showroom-wallet"><img src="assets/ui/fear.svg" alt="ความกลัว"><span id="wdFear">0</span></span>
+            <button id="closeWardrobe" class="counter-quick-btn" type="button">กลับ</button>
+          </div>
+        </header>
+        <div class="wd-stage">
+          <div class="wd-name"><b id="wdName"></b><small id="wdTag"></small></div>
+          <div id="wdLooks" class="wd-looks" role="group" aria-label="เลือกสีผี"></div>
+          <img id="wdBust" class="wd-bust" alt="">
+          <div class="wd-mini"><img id="wdMini" alt=""><small id="wdMiniLabel">บนตึก</small></div>
+        </div>
+        <p id="wdQuip" class="wd-quip" aria-live="polite" hidden></p>
+        <div id="wdSlots" class="wd-slots"></div>
+        <div id="wdGrid" class="wd-grid"></div>
+        <div id="wdDetail" class="wd-detail" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- 4G. Full Settings Book Modal -->
+    <div id="settingsModal" class="counter-modal is-book-fullscreen" hidden>
+      <section class="counter-card">
+        <header class="counter-top" data-mode="guest">
+          <span class="counter-queue">
+            <img src="assets/ui/settings.svg" alt="">
+            <span>ตั้งค่าโรงแรม</span>
+          </span>
+          <div class="counter-top-actions">
+            <button id="closeSettings" class="counter-quick-btn" type="button">ปิด</button>
+          </div>
+        </header>
+        <div class="settings-paper">
+          <section class="set-group">
+            <h3 class="set-group-title">เสียงและบรรยากาศ</h3>
+            <div class="set-row">
+              <div class="set-row-info">
+                <b>เสียงเกมทั้งหมด</b>
+                <small>ปิดหรือเปิดเสียงเอฟเฟกต์และบรรยากาศ</small>
+              </div>
+              <button id="setMuteToggle" class="set-toggle" type="button" role="switch" aria-checked="true">เปิด</button>
+            </div>
+            <div class="set-row is-col">
+              <div class="set-slider-head">
+                <b>ความดังเสียง</b>
+                <span id="setVolumeVal" class="set-slider-val">100%</span>
+              </div>
+              <input id="setVolumeRange" class="set-slider" type="range" min="0" max="100" step="5" value="100" aria-label="ความดังเสียง">
+            </div>
+            <div class="set-row">
+              <div class="set-row-info">
+                <b>เสียงบรรยากาศโรงแรม</b>
+                <small>เสียงลมกระดาษและบรรยากาศยามค่ำคืน</small>
+              </div>
+              <button id="setAmbientToggle" class="set-toggle" type="button" role="switch" aria-checked="true">เปิด</button>
+            </div>
+            <div class="set-row">
+              <div class="set-row-info">
+                <b>ดนตรีคลอโรงแรม (BGM)</b>
+                <small>กล่องดนตรีและวอลซ์กระดาษเบาๆ เปลี่ยนตามช่วงเวลา</small>
+              </div>
+              <button id="setBgmToggle" class="set-toggle" type="button" role="switch" aria-checked="true">เปิด</button>
+            </div>
+          </section>
+
+          <section class="set-group">
+            <h3 class="set-group-title">การแสดงผลและความลื่นไหล</h3>
+            <div class="set-row">
+              <div class="set-row-info">
+                <b>ลดแอนิเมชัน</b>
+                <small>ลดการพลิกหน้าและขยับตัว ช่วยประหยัดแบตและสบายตา</small>
+              </div>
+              <button id="setReduceMotionToggle" class="set-toggle" type="button" role="switch" aria-checked="false">ปิด</button>
+            </div>
+          </section>
+
+          <section class="set-group">
+            <h3 class="set-group-title">คู่มือการเล่น</h3>
+            <div class="set-row">
+              <div class="set-row-info">
+                <b>บทฝึกจับมือสอนเล่น</b>
+                <small>ไฮไลต์ปุ่มพาทำจริงทีละขั้น ตั้งแต่รับแขก คุยผี ถึงเปิดสมุดสัญญา</small>
+              </div>
+              <button id="setReplayGuideBtn" class="set-action-btn" type="button">เริ่มฝึก</button>
+            </div>
+            <div class="set-row">
+              <div class="set-row-info">
+                <b id="setReplayIntroLabel">ดูคัทซีนเปิดเกมอีกครั้ง</b>
+                <small>ย้อนชมนิทานป๊อปอัปจุดเริ่มต้นสัญญาหนี้ 5 งวด</small>
+              </div>
+              <button id="setReplayIntroBtn" class="set-action-btn" type="button">ดูซ้ำ</button>
+            </div>
+          </section>
+
+          <section class="set-group is-danger">
+            <h3 class="set-group-title">จัดการข้อมูลเซฟ</h3>
+            <p id="setSaveSummary" class="set-save-summary"></p>
+            <button id="setResetAskBtn" class="set-danger-btn" type="button">รีเซ็ตเซฟเริ่มใหม่ทั้งหมด</button>
+            <div id="setResetConfirmBox" class="set-reset-confirm" hidden>
+              <p class="set-reset-warn">คำเตือน: การรีเซ็ตจะลบความคืบหน้า เงิน ผี เฟอร์นิเจอร์ และรอบ NG+ ทั้งหมด เริ่มต้นจากคืนที่ 1 ใหม่ (การตั้งค่าเสียงจะยังอยู่)</p>
+              <div class="set-reset-actions">
+                <button id="setResetCancelBtn" class="set-action-btn" type="button">ยกเลิก</button>
+                <button id="setResetConfirmBtn" class="set-danger-solid-btn" type="button">ยืนยันลบเซฟ</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Paper-Cut Full-Screen Curtain (Night / Chapter / NG+ Page Turn) -->
+    <div id="pageflipCurtain" class="pageflip-curtain" hidden aria-hidden="true">
+      <div id="pageflipSheet" class="pageflip-sheet"></div>
+    </div>
+
+    <!-- 6. Story / Devil / Seal / Ending Full-Screen Book Modal -->
+    <section id="modal" class="is-book-fullscreen" hidden><div class="paper devil-book-page" id="modalCard"></div></section>
+
+    <!-- 7. Hands-On Spotlight Tutorial Overlay (4-Panel Scrim + Ring + Pointer + Coach Bubble) -->
+    <div id="guideLayer" class="guide-layer" aria-live="polite" hidden>
+      <div id="guideScrimTop" class="guide-scrim"></div>
+      <div id="guideScrimBottom" class="guide-scrim"></div>
+      <div id="guideScrimLeft" class="guide-scrim"></div>
+      <div id="guideScrimRight" class="guide-scrim"></div>
+      <div id="guideRing" class="guide-ring" aria-hidden="true"></div>
+      <div id="guidePointer" class="guide-pointer" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="32" height="32">
+          <path d="M18 30 L7 16 H13.5 V6 H22.5 V16 H29 Z" fill="#ffd87d" stroke="#2a2142" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <aside id="guideBubble" class="guide-bubble">
+        <div class="guide-head">
+          <span id="guideStepBadge" class="guide-step-pill">บทฝึกมือใหม่ 1/7</span>
+          <button id="guideSkipBtn" class="guide-skip-btn" type="button">ข้ามบทฝึก</button>
+        </div>
+        <h3 id="guideTitle" class="guide-title"></h3>
+        <p id="guideBody" class="guide-body"></p>
+        <div id="guideFallbackRow" class="guide-actions" hidden>
+          <button id="guideNextBtn" class="guide-cta-btn" type="button">ไปขั้นถัดไป</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="src/game/main.js"></script>
+</body>
+</html>

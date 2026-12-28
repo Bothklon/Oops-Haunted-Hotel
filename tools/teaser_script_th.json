@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "project": "Oops! Haunted Hotel",
+  "format": {
+    "aspectRatio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "totalDurationSec": 40.0,
+  "musicDirection": {
+    "style": "Skyfall-Noir orchestral (original, royalty-free)",
+    "key": "C minor",
+    "bpm": 76
+  },
+  "spoilerGuard": {
+    "noCountDebitName": true,
+    "noEndings": true,
+    "noNgPlus": true
+  },
+  "beats": [
+    {
+      "id": "open_book_cover",
+      "startSec": 0.0,
+      "endSec": 2.0,
+      "visual": "ปกสมุดหนังไวน์แดงปิดบนโต๊ะมืด มีฝุ่นทองลอยเบา ๆ",
+      "caption": "โรงแรมกลางเมือง เซ้งฟรี 0 บาท...",
+      "captionStyle": "cinematic_top",
+      "music": "เปียโนโน้ตต่ำกังวาน + ลมกระดาษดึก",
+      "sfx": ["book_turn_slow"],
+      "juice": { "anim": "popup_open", "fx": "dust_mote" }
+    },
+    {
+      "id": "open_book_zoom",
+      "startSec": 2.0,
+      "endSec": 4.0,
+      "visual": "ปกสมุดกางเปิดไวแล้วซูมทะลุหน้ากระดาษ Match-Cut พุ่งเข้าตัวตึกเกมเพลย์",
+      "caption": "...ยกเว้นดอกจันท้ายสัญญา",
+      "captionStyle": "cinematic_center",
+      "music": "โน้ตเปียโนตอกจังหวะก่อนสตริงส์เข้า",
+      "sfx": ["cutscene_door_creak"],
+      "juice": { "anim": "bounce", "fx": "sparkle" }
+    },
+    {
+      "id": "gameplay_counter",
+      "startSec": 4.0,
+      "endSec": 8.5,
+      "visual": "แพนกล้องจากล็อบบี้ Floor G ขึ้นตัวตึกบ้านตุ๊กตา สลับช็อตเช็กอินรับแขกหน้าเคาน์เตอร์",
+      "caption": "ต้อนรับแขกให้ดี",
+      "captionStyle": "cinematic_top",
+      "music": "สตริงส์ทุ้มเริ่มเดิน + จังหวะกลองช้าหนักแน่น",
+      "sfx": ["bell_ding"],
+      "juice": { "anim": "sway", "fx": "dust_mote" }
+    },
+    {
+      "id": "gameplay_decor",
+      "startSec": 8.5,
+      "endSec": 13.0,
+      "visual": "Snap-Cut เปลี่ยนธีมแต่งห้องหรูและเฟอร์นิเจอร์ตามบีตดนตรี",
+      "caption": "แต่งห้องให้หรู...",
+      "captionStyle": "cinematic_top",
+      "music": "สตริงส์ไต่ระดับสร้างแรงส่งก่อนหักมุม",
+      "sfx": ["book_turn", "stamp_thud"],
+      "juice": { "anim": "bounce", "fx": "sparkle" }
+    },
+    {
+      "id": "peak_haunt_montage",
+      "startSec": 13.0,
+      "endSec": 20.5,
+      "visual": "ตัดสลับเร็ว 1.2-1.8 วิ/ช็อต: แตะห้องส่องจุดอ่อน → คืนฝนฟ้าคะนอง/ไฟดับ/จันทร์เต็มดวง → ผีโผล่ปล่อยท่าหลอกเฉพาะตัว",
+      "caption": "แล้วปล่อยลูกน้องออกหลอกทั้งตึก!",
+      "captionStyle": "cinematic_bold",
+      "music": "Brass + Timpani โหมเต็มวงจังหวะพีค",
+      "sfx": ["scare_skill_chime", "scare_skill_scratch", "scare_skill_glass"],
+      "juice": { "anim": "shake", "fx": "alert_pop" }
+    },
+    {
+      "id": "peak_combo_payday",
+      "startSec": 20.5,
+      "endSec": 28.0,
+      "visual": "ตัดสลับแขกสะดุ้งวิ่ง + ป้ายคอมโบหลอน + ควันความกลัวและเหรียญเงินพุ่งจากหน้าต่าง",
+      "caption": "ปั่นทั้งเงิน… ทั้งความกลัว",
+      "captionStyle": "cinematic_bold",
+      "music": "บีตหนักต่อเนื่องไล่ระดับความมันส์",
+      "sfx": ["combo_pop", "event_chaos", "night_payday"],
+      "juice": { "anim": "bounce", "fx": "cash_burst" }
+    },
+    {
+      "id": "climax_wax_seal",
+      "startSec": 28.0,
+      "endSec": 33.5,
+      "visual": "ช็อตใกล้เงาเจ้าหนี้ปีศาจยิ้มมุมปาก (ไม่เฉลยชื่อ) → ตราครั่งแดงกระแทกประทับลงสัญญาพร้อมแฉกแสงทอง",
+      "caption": "5 งวด · 5 ล้าน · ห้ามเบี้ยว",
+      "captionStyle": "cinematic_bold",
+      "music": "คอร์ด G7b9 โหมสูงสุดก่อนตัดเงียบ",
+      "sfx": ["stamp_thud"],
+      "juice": { "anim": "shake", "fx": "sparkle" }
+    },
+    {
+      "id": "hard_silence_zoom_out",
+      "startSec": 33.5,
+      "endSec": 34.2,
+      "visual": "ซูมถอยออกจากตัวตึกกลับเข้าสู่หน้าสมุดอย่างรวดเร็ว",
+      "caption": "",
+      "captionStyle": "none",
+      "music": "ตัดเงียบฉับพลัน (Hard Silence ~0.35-0.7 วิ)",
+      "sfx": [],
+      "juice": { "anim": "sway", "fx": "dust_mote" }
+    },
+    {
+      "id": "close_book_logo",
+      "startSec": 34.2,
+      "endSec": 37.2,
+      "visual": "ปกสมุดหนังปิดกระแทกดังปัง! ฝุ่นทองฟุ้ง ขึ้นโลโก้ฟอยล์ทอง Oops! Haunted Hotel",
+      "logoTitle": "Oops! Haunted Hotel",
+      "caption": "ยินดีต้อนรับ... ผู้จัดการคนใหม่",
+      "captionStyle": "outro_subtitle",
+      "music": "โน้ตเปียโนต่ำปิด 1 ที",
+      "sfx": ["book_close", "stamp_thud"],
+      "juice": { "anim": "shake", "fx": "dust_mote" }
+    },
+    {
+      "id": "stinger_devil_laugh",
+      "startSec": 37.2,
+      "endSec": 40.0,
+      "visual": "จอดำวาบเหลือดวงตากับรอยยิ้มเขี้ยวเจ้าเล่ห์ของเจ้าหนี้ปีศาจ (ไม่ขึ้นชื่อจริง)",
+      "caption": "",
+      "captionStyle": "none",
+      "music": "หางก้องโถงโรงแรมจางลงเงียบ",
+      "sfx": ["devil_evil_laugh"],
+      "laughDirection": "หัวเราะทุ้มเจ้าเล่ห์แบบคนถือไพ่เหนือกว่า (หึ… หึหึ… ฮะฮะฮ่า) ก้องโถงเบา ๆ",
+      "juice": { "anim": "popup_open", "fx": "sparkle" }
+    }
+  ]
+}

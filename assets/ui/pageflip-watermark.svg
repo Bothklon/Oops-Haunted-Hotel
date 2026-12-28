@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <!-- Subtle Cold-Press Haunted Hotel Book Watermark (for page-turn backface & ledger spine) -->
+  <g stroke="#2a2142" stroke-linecap="round" stroke-linejoin="round" opacity="0.14">
+    <!-- Outer wax-seal ring (hand-drawn slightly irregular double circle) -->
+    <path d="M120 26 C173 25 215 67 214 120 C215 172 172 215 120 214 C68 215 25 173 26 120 C25 68 67 25 120 26 Z" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <circle cx="120" cy="120" r="82" stroke-width="1.4"/>
+    <!-- Haunted Hotel roof silhouette + crescent moon -->
+    <path d="M120 56 L152 84 L145 84 L145 112 L95 112 L95 84 L88 84 Z" stroke-width="2.2"/>
+    <path d="M112 112 L112 96 C112 91 128 91 128 96 L128 112" stroke-width="1.8"/>
+    <path d="M150 56 C141 58 137 67 141 74 C145 80 154 81 160 76 C152 77 146 72 146 65 C146 60 148 58 150 56 Z" fill="#2a2142" stroke-width="1.4"/>
+    <!-- Vintage Hotel Room Key -->
+    <circle cx="120" cy="134" r="11" stroke-width="2.2"/>
+    <circle cx="120" cy="134" r="4.5" stroke-width="1.4"/>
+    <path d="M120 145 L120 182 M120 166 L132 166 M120 175 L128 175" stroke-width="2.2"/>
+    <!-- Corner paper-cut stars -->
+    <path d="M74 72 L76 78 L82 80 L76 82 L74 88 L72 82 L66 80 L72 78 Z" fill="#2a2142" stroke="none"/>
+    <path d="M168 154 L169.5 158.5 L174 160 L169.5 161.5 L168 166 L166.5 161.5 L162 160 L166.5 158.5 Z" fill="#2a2142" stroke="none"/>
+  </g>
+</svg>

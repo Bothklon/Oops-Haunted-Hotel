@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "phase": 1,
+  "note": "ชุดคอนเทนต์ดีลปีศาจ 16 ชิ้น (งวด 1-5) + รีวิวแขกใบ้จุดอ่อน 16 ชิ้น ครบทั้ง 9 สายแขก",
+  "deals": [
+    {
+      "id": "deal_midnight_rush",
+      "chapter": 1,
+      "title": "โปรหลอนเที่ยงคืน",
+      "text": "จ่ายเงินมา 600 คืนนี้ข้าเร่งออร่าให้ผีทั้งตึกหลอกแรงขึ้น เอาปะ",
+      "choices": [
+        {
+          "label": "จัดไป",
+          "costHint": "-600 เงิน",
+          "effectHint": "ความกลัว +40% (2 คืน)",
+          "cost": { "money": 600 },
+          "effect": { "fearMult": 1.4, "nights": 2 },
+          "reply": "ใจถึง ข้าชอบลูกหนี้กล้าลงทุน",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขอครึ่งเดียว",
+          "costHint": "-300 เงิน",
+          "effectHint": "ความกลัว +20% (1 คืน)",
+          "cost": { "money": 300 },
+          "effect": { "fearMult": 1.2, "nights": 1 },
+          "reply": "ต่อเก่งนะเจ้า อะ เอาไปคืนเดียวพอ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ไม่เอา",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "ขี้เหนียวจริง เก็บแบงก์ไว้กอดเถอะ",
+          "juice": { "anim": "squash", "fx": "steam", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_ghost_energy",
+      "chapter": 1,
+      "title": "กาแฟนรกสูตรเข้ม",
+      "text": "ผีเจ้าตาโหลหมดแล้ว เอาความกลัวมา 500 เดี๋ยวข้าชงกาแฟนรกให้ฟื้นเต็มร้อย",
+      "choices": [
+        {
+          "label": "ชงมาเลย",
+          "costHint": "-500 กลัว",
+          "effectHint": "ผีทุกตัวฟื้นแรง 100%",
+          "cost": { "fear": 500 },
+          "effect": { "restoreAllStamina": 100 },
+          "reply": "ซดปุ๊บตาสว่างปั๊บ หลอกยันเช้าแน่นอน",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ให้มันพักเอง",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "เจ้านายใจดีเฉย ระวังยอดตกนะเจ้า",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "steam", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_dark_blackout",
+      "chapter": 1,
+      "title": "ตัดไฟทั้งตึก",
+      "text": "คืนนี้อยากลองสับคัตเอาต์ไหม แขกกลัวมืดกรี๊ดลั่นแน่ แต่ค่าห้องลดหน่อยนะ",
+      "choices": [
+        {
+          "label": "สับเลย",
+          "costHint": "ค่าห้อง -20% (1 คืน)",
+          "effectHint": "โบนัสทางความมืด x1.6",
+          "cost": { "moneyMult": 0.8, "nights": 1 },
+          "effect": { "traitBoost": "dark", "mult": 1.6, "nights": 1 },
+          "reply": "มืดตึ๊ดตื๋อ แขกคลำหาสวิตช์จนเจอผีแทน",
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เปิดไฟไว้",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "กลัวแขกคอมเพลนเหรอ นี่โรงแรมผีสิงนะเฮ้ย",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_quick_cash",
+      "chapter": 1,
+      "title": "ขายคลิปหลอนด่วน",
+      "text": "มีเพจอยากซื้อคลิปแขกสะดุ้ง แลกความกลัว 800 ได้เงินสด 1,200 ทันที",
+      "choices": [
+        {
+          "label": "ขายเลย",
+          "costHint": "-800 กลัว",
+          "effectHint": "+1,200 เงินทันที",
+          "cost": { "fear": 800 },
+          "effect": { "instantMoney": 1200 },
+          "reply": "เงินเข้าไวเหมือนผีเข้า เอาไปอัปห้องซะ",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เก็บไว้ก่อน",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "หวงคลิปเหรอ เอาที่เจ้าสบายใจ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "cash_burst", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_whisper_pipes",
+      "chapter": 1,
+      "title": "ท่อน้ำร้องเพลง",
+      "text": "ท่อน้ำชั้นล่างดังเอี๊ยดอ๊าด ข้าช่วยจูนให้เสียงหลอนขึ้นได้ ขอแค่ 750 เงิน",
+      "choices": [
+        {
+          "label": "จูนเลย",
+          "costHint": "-750 เงิน",
+          "effectHint": "โบนัสทางเสียง x1.5 (2 คืน)",
+          "cost": { "money": 750 },
+          "effect": { "traitBoost": "sound", "mult": 1.5, "nights": 2 },
+          "reply": "เปิดก๊อกทีเสียงเหมือนคนกระซิบ แขกขวัญอ่อนมีร้อง",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ปล่อยไว้",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "งกแม้กระทั่งค่าซ่อมท่อ ข้ายอมใจเจ้าเลย",
+          "juice": { "anim": "squash", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_overtime_shift",
+      "chapter": 2,
+      "title": "โอทีผีกะดึก",
+      "text": "สั่งผีหลอกเพิ่มอีกห้องคืนนี้ไหม ได้ความกลัวพุ่ง แต่ผีจะเหนื่อยไวขึ้นสองเท่านะ",
+      "choices": [
+        {
+          "label": "ลุยโอที",
+          "costHint": "ผีเหนื่อยไว x2 (1 คืน)",
+          "effectHint": "ผีทุกตัวหลอกเพิ่ม +1 ห้อง",
+          "cost": { "staminaCostMult": 2, "nights": 1 },
+          "effect": { "bonusTargets": 1, "nights": 1 },
+          "reply": "โหดกว่าข้าอีก พรุ่งนี้อย่าลืมชงกาแฟง้อผีล่ะ",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "พอแค่นี้",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "รักษาน้ำใจลูกน้องดีนี่ แต่ KPI ไม่รอใครนะ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_streamer_hype",
+      "chapter": 2,
+      "title": "ยิงแอดล่อนักไลฟ์",
+      "text": "ลงเงิน 3,500 โปรโมตว่าห้องชั้น 2 มีคนเห็นเงา เดี๋ยวทิปคลิปไวรัลพุ่งสองคืนติด",
+      "choices": [
+        {
+          "label": "ยิงแอดเลย",
+          "costHint": "-3,500 เงิน",
+          "effectHint": "ทิปคลิปไวรัล +50% (2 คืน)",
+          "cost": { "money": 3500 },
+          "effect": { "viralTipMult": 1.5, "nights": 2 },
+          "reply": "เตรียมรับแขกถือไม้เซลฟี่ได้เลย เงินเข้ายับแน่",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ปล่อยออร์แกนิก",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "สายประหยัดตลอด รอดูยอดแล้วกัน",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "cash_burst", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_doll_shipment",
+      "chapter": 2,
+      "title": "ลังตุ๊กตาหลงทาง",
+      "text": "มีลังตุ๊กตาโบราณมาส่งผิดตึก เอาความกลัว 2,500 แลกโบนัสหลอนทางตุ๊กตาไหม",
+      "choices": [
+        {
+          "label": "รับไว้เลย",
+          "costHint": "-2,500 กลัว",
+          "effectHint": "โบนัสทางตุ๊กตา x1.6 (3 คืน)",
+          "cost": { "fear": 2500 },
+          "effect": { "traitBoost": "doll", "mult": 1.6, "nights": 3 },
+          "reply": "ดี วางไว้ตรงทางเดินนะ เวลามันหันคอจะได้เห็นชัด ๆ",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ส่งคืนไป",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "ใจไม่ถึงเลยเจ้า แค่ตุ๊กตากะพริบตาได้เอง",
+          "juice": { "anim": "squash", "fx": "steam", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_devil_audit",
+      "chapter": 2,
+      "title": "พนันยอดคืนนี้",
+      "text": "คืนนี้กล้าพนันไหม จ่าย 4,000 เงิน ถ้าผีหลอกเข้าเป้าทุกห้อง ข้าคืนให้ 9,000",
+      "choices": [
+        {
+          "label": "รับคำท้า",
+          "costHint": "-4,000 เงิน",
+          "effectHint": "หลอกครบทุกห้องได้ +9,000 เงิน",
+          "cost": { "money": 4000 },
+          "effect": { "betAllRoomsScared": 9000, "nights": 1 },
+          "reply": "ชอบแววตาเจ้าคืนนี้ ถ้าพลาดข้ายึดแบงก์นะ",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ไม่เล่นพนัน",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "เป็นคนดีขึ้นมาเชียว ทีตอนเซ็นสมุดไม่เห็นคิดเยอะ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_theme_discount",
+      "chapter": 2,
+      "title": "ช่างนรกลดราคา",
+      "text": "ช่างแต่งห้องจากนรกว่างงาน แลกความกลัว 3,000 ลดค่าแต่งห้องธีมรอบถัดไป 35%",
+      "choices": [
+        {
+          "label": "จองคิวเลย",
+          "costHint": "-3,000 กลัว",
+          "effectHint": "ซื้อห้องธีมครั้งหน้าลด 35%",
+          "cost": { "fear": 3000 },
+          "effect": { "nextThemeDiscount": 0.35 },
+          "reply": "ดีล! ช่างข้าตอกตะปูไว เงียบสนิทเหมือนไม่มีตัวตน",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ยังไม่แต่ง",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "ตามใจ แต่ห้องโล่ง ๆ แขกไม่ค่อยตื่นเต้นนะ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_mirror_gala",
+      "chapter": 3,
+      "minSeal": 2,
+      "title": "กาล่ากระจกต้องสาป",
+      "text": "ชั้น VIP เปิดแล้ว จ่ายมา 18,000 เงิน ข้าจะขัดกระจกทั้งตึกให้เงาหลอกแขกแรงขึ้นสามคืนติด",
+      "choices": [
+        {
+          "label": "ขัดทั้งตึก",
+          "costHint": "-18,000 เงิน",
+          "effectHint": "โบนัสทางกระจก x1.75 (3 คืน)",
+          "cost": { "money": 18000 },
+          "effect": { "traitBoost": "mirror", "mult": 1.75, "nights": 3 },
+          "reply": "เงาวับจนแขกวีไอพีไม่กล้าสบตาตัวเองแน่",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "แพงเกินไป",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "งวดสามแล้วนะเจ้า ยังจะคิดเล็กคิดน้อยอีก",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_vip_blackmail",
+      "chapter": 3,
+      "minSeal": 2,
+      "title": "ปล่อยคลิปหลุดชั้น VIP",
+      "text": "สื่อบันเทิงอยากได้คลิปคนดังกรี๊ด แลกความกลัว 16,000 ได้เงินสด 26,000 แถมทิปไวรัลพุ่งอีกสองคืน",
+      "choices": [
+        {
+          "label": "ส่งคลิปเลย",
+          "costHint": "-16,000 กลัว",
+          "effectHint": "+26,000 เงิน · ทิปไวรัล +60% (2 คืน)",
+          "cost": { "fear": 16000 },
+          "effect": { "instantMoney": 26000, "viralTipMult": 1.6, "nights": 2 },
+          "reply": "ขึ้นเทรนด์อันดับหนึ่งแล้ว เตรียมนับแบงก์ได้เลย",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เก็บความลับแขก",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "มีจรรยาบรรณเฉย น่าเบื่อชะมัด",
+          "juice": { "anim": "squash", "fx": "steam", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "cash_burst", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_basement_quake",
+      "chapter": 4,
+      "minSeal": 3,
+      "title": "ปลุกออร่าชั้นใต้ดิน",
+      "text": "งวดสี่หนี้เป็นล้านแล้ว จ่าย 45,000 เงิน ข้าจะปล่อยไอเย็นจากชั้นใต้ดินเร่งความกลัวทั้งตึกสามคืน",
+      "choices": [
+        {
+          "label": "เปิดเต็มแรง",
+          "costHint": "-45,000 เงิน",
+          "effectHint": "ความกลัว +65% (3 คืน)",
+          "cost": { "money": 45000 },
+          "effect": { "fearMult": 1.65, "nights": 3 },
+          "reply": "ยะเยือกยันดาดฟ้า คืนนี้ยอดความกลัวพุ่งทะลุเพดานแน่",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขอแค่ครึ่งทาง",
+          "costHint": "-22,000 เงิน",
+          "effectHint": "ความกลัว +35% (2 คืน)",
+          "cost": { "money": 22000 },
+          "effect": { "fearMult": 1.35, "nights": 2 },
+          "reply": "รอบคอบขึ้นเยอะนะ อะ เอาไปสองคืนพอ",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ยังไม่เสี่ยง",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "เก็บเงินไว้จ่ายดอกเบี้ยข้าแล้วกัน",
+          "juice": { "anim": "squash", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_high_stakes_bet",
+      "chapter": 4,
+      "minSeal": 3,
+      "title": "พนันใหญ่ลั่นตึก",
+      "text": "กล้าเดิมพันหลักแสนไหม วางมา 50,000 เงิน ถ้าผีเจ้าหลอกเข้าเป้าครบทุกห้องคืนนี้ ข้าจ่ายคืน 120,000",
+      "choices": [
+        {
+          "label": "วางเดิมพัน",
+          "costHint": "-50,000 เงิน",
+          "effectHint": "หลอกครบทุกห้องได้ +120,000 เงิน",
+          "cost": { "money": 50000 },
+          "effect": { "betAllRoomsScared": 120000, "nights": 1 },
+          "reply": "ใจถึงมาก! เดี๋ยวข้านั่งดูจากล็อบบี้เลย อย่าพลาดแม้แต่ห้องเดียว",
+          "juice": { "anim": "shake", "fx": "cash_burst", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ไม่รับคำท้า",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "โธ่ นึกว่าจะได้ดูของดีซะหน่อย",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_hell_overdrive",
+      "chapter": 5,
+      "minSeal": 4,
+      "title": "โอทีขุมนรกเต็มสูบ",
+      "text": "งวดสุดท้าย 5 ล้านใกล้ถึงแล้ว ทุ่ม 80,000 เงิน สั่งผีทุกตัวหลอกเพิ่ม +2 ห้องและแรงขึ้นสองคืน แต่เหนื่อยไวสองเท่านะ",
+      "choices": [
+        {
+          "label": "เร่งปิดงวด",
+          "costHint": "-80,000 เงิน · ผีเหนื่อยไว x2 (2 คืน)",
+          "effectHint": "หลอกเพิ่ม +2 ห้อง · กลัว +80% (2 คืน)",
+          "cost": { "money": 80000, "staminaCostMult": 2, "nights": 2 },
+          "effect": { "bonusTargets": 2, "fearMult": 1.8, "nights": 2 },
+          "reply": "เดือดจัด! ผีทั้งตึกวิ่งวุ่นเหมือนใกล้ปิดงบปลายปีเลย",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "สงสารลูกน้อง",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "ใจอ่อนตอนโค้งสุดท้าย ระวังปิดยอดไม่ทันนะเจ้า",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "paper_flip" }
+    },
+    {
+      "id": "deal_final_audit",
+      "chapter": 5,
+      "minSeal": 4,
+      "title": "ปิดงบด่วนสายฟ้าแลบ",
+      "text": "ยอดความกลัวเหลือเฟือใช่ไหม แลกความกลัว 90,000 เอาเงินสด 160,000 แถมข้าชงกาแฟนรกปลุกผีทั้งตึกให้ฟื้นเต็มร้อย",
+      "choices": [
+        {
+          "label": "แลกเลย",
+          "costHint": "-90,000 กลัว",
+          "effectHint": "+160,000 เงิน · ผีฟื้นแรง 100%",
+          "cost": { "fear": 90000 },
+          "effect": { "instantMoney": 160000, "restoreAllStamina": 100 },
+          "reply": "ปิดดีลไวมาก เงินพร้อม ผีพร้อม รอส่งตราสุดท้ายได้เลย",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เก็บความกลัวไว้",
+          "costHint": "ไม่เสียอะไร",
+          "effectHint": "ไม่มีผล",
+          "cost": {},
+          "effect": {},
+          "reply": "หวงยอดกลัวเหรอ เอาที่เจ้าคุมบัญชีไหวแล้วกัน",
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ui_tap" }
+        }
+      ],
+      "juice": { "anim": "popup_open", "fx": "cash_burst", "sfx": "paper_flip" }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev_normal_dark_1",
+      "guestId": "guest_normal",
+      "phobiaHint": "dark",
+      "stars": 4,
+      "text": "ห้องสะอาดดี แต่พอปิดไฟแล้วเงาตรงมุมห้องมันขยับเอง หลับไม่ลงเลย"
+    },
+    {
+      "id": "rev_normal_dark_2",
+      "guestId": "guest_normal",
+      "phobiaHint": "dark",
+      "stars": 3,
+      "text": "คราวหน้าขอไฟหัวเตียงสว่างกว่านี้ ไฟสลัวทีไรรู้สึกมีคนยืนปลายเตียง"
+    },
+    {
+      "id": "rev_timid_sound_1",
+      "guestId": "guest_timid",
+      "phobiaHint": "sound",
+      "stars": 4,
+      "text": "ตีสองมีเสียงเคาะประตูเบา ๆ เปิดไปไม่เจอใคร ใจจะวายแล้วแม่"
+    },
+    {
+      "id": "rev_timid_sound_2",
+      "guestId": "guest_timid",
+      "phobiaHint": "sound",
+      "stars": 5,
+      "text": "ได้ยินเสียงเพลงกล่องดนตรีจากห้องข้าง ๆ ทั้งที่ห้องนั้นไม่มีคนพัก ขนลุก!"
+    },
+    {
+      "id": "rev_youtuber_doll_1",
+      "guestId": "guest_youtuber",
+      "phobiaHint": "doll",
+      "stars": 5,
+      "text": "ตอนไลฟ์สดตุ๊กตาบนชั้นมันหันหน้าตามกล้องจริง คนดูแตกแตนเลยครับ"
+    },
+    {
+      "id": "rev_youtuber_doll_2",
+      "guestId": "guest_youtuber",
+      "phobiaHint": "doll",
+      "stars": 4,
+      "text": "ความมืดไม่เท่าไหร่ แต่เจอตุ๊กตาตาโตจ้องกลางดึกอันนี้ยอมแพ้จริง"
+    },
+    {
+      "id": "rev_vip_mirror_1",
+      "guestId": "guest_vip",
+      "phobiaHint": "mirror",
+      "stars": 4,
+      "text": "บริการดีเยี่ยม แต่ช่วยเช็กกระจกหน้าห้องน้ำที เงาในนั้นมันยิ้มช้ากว่าผม"
+    },
+    {
+      "id": "rev_tycoon_dark_1",
+      "guestId": "guest_tycoon",
+      "phobiaHint": "dark",
+      "stars": 5,
+      "text": "ป๋าไม่กลัวผีหรอก แต่พอไฟดับสนิทแล้วมีเสียงลมหายใจข้างหู อันนี้ขนหัวลุกจริง"
+    },
+    {
+      "id": "rev_reviewer_sound_1",
+      "guestId": "guest_reviewer",
+      "phobiaHint": "sound",
+      "stars": 4,
+      "text": "เตียงนุ่มให้เต็มสิบ แต่หักหนึ่งดาวตรงเสียงกระซิบในท่อแอร์ตอนตีสาม บอกเลยว่าหลอนเกินมาตรฐาน"
+    },
+    {
+      "id": "rev_reviewer_sound_2",
+      "guestId": "guest_reviewer",
+      "phobiaHint": "sound",
+      "stars": 5,
+      "text": "กะจะมาจับผิดเรื่องเสียงรบกวน ดันเจอเสียงเคาะหัวเตียงเป็นจังหวะเพลง หลอนจนลืมจดคะแนน!"
+    },
+    {
+      "id": "rev_occult_dark_1",
+      "guestId": "guest_occult",
+      "phobiaHint": "dark",
+      "stars": 5,
+      "text": "ตอนเปิดเทียนบรรยากาศดีมากค่ะ แต่พอไฟดับมืดสนิทแล้วเงามุมห้องขยับได้ เราสองคนกอดกันตัวสั่นเลย"
+    },
+    {
+      "id": "rev_occult_dark_2",
+      "guestId": "guest_occult",
+      "phobiaHint": "dark",
+      "stars": 4,
+      "text": "หมอดูว่าพลังงานดีจริงค่ะ แต่ช่วยอย่าดับไฟมืดตึ๊ดตื๋อได้ไหม เธอขา... เมื่อกี้เงามันหันมามอง"
+    },
+    {
+      "id": "rev_exorcist_doll_1",
+      "guestId": "guest_exorcist",
+      "phobiaHint": "doll",
+      "stars": 4,
+      "text": "ผีทั่วไปอาจารย์ไม่หวั่นหรอก แต่ตุ๊กตาบนตู้มันกะพริบตาใส่นี่สิ ยันต์หลุดมือเลยข้า"
+    },
+    {
+      "id": "rev_exorcist_doll_2",
+      "guestId": "guest_exorcist",
+      "phobiaHint": "doll",
+      "stars": 5,
+      "text": "ของแรงจริง! ข้าสวดไล่ตั้งนาน ตุ๊กตาหน้าตายตรงมุมห้องดันหันคอกลับมายิ้มให้ ยอมใจเลย"
+    },
+    {
+      "id": "rev_heir_mirror_1",
+      "guestId": "guest_heir",
+      "phobiaHint": "mirror",
+      "stars": 4,
+      "text": "ตึกเก่าของตระกูลฉันยังสวยเหมือนเดิม ติดแค่กระจกบานใหญ่ในห้อง... เงาข้างในมันไม่ยอมหันตามฉัน"
+    },
+    {
+      "id": "rev_heir_mirror_2",
+      "guestId": "guest_heir",
+      "phobiaHint": "mirror",
+      "stars": 5,
+      "text": "ดูแลคฤหาสน์ได้ดีมาก แต่คืนนี้อย่าให้ฉันส่องกระจกอีกเลยนะ เหมือนเห็นคุณปู่มายืนโบกมือข้างหลัง"
+    }
+  ]
+}

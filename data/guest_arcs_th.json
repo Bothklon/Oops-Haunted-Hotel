@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "arcs": {
+    "guest_exorcist": {
+      "arcId": "arc_exorcist",
+      "guestTier": "guest_exorcist",
+      "title": "หมอผีตกอับกับความขลังที่ตามหา",
+      "steps": [
+        {
+          "step": 1,
+          "stepBadge": "ขาประจำ · ตอน 1/3",
+          "id": "arc_exorcist_1",
+          "guestTier": "guest_exorcist",
+          "phobia": "doll",
+          "mood": "smug",
+          "speakerName": "หมอผีตกอับ",
+          "text": "ข่าวลือว่าตึกนี้ผีดุนักหนา อาจารย์เตรียมยันต์มาเป็นปึก ขอห้องที่เฮี้ยนสุดเลย",
+          "choices": [
+            {
+              "label": "จัดห้องตุ๊กตาให้",
+              "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+              "tone": "fear",
+              "reply": "หึ แค่ตุ๊กตาเด็กเล่น ข้าปราบมาเยอะแล้ว... เอ๊ะ ทำไมมันจ้องข้า",
+              "replyMood": "nervous",
+              "effect": { "rateMult": 0.95, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+              "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+            },
+            {
+              "label": "เก็บค่ายกครูเพิ่ม",
+              "hint": "ค่าห้อง +30% · หลอกเบาลง",
+              "tone": "money",
+              "reply": "เอ้า เอาไป! ถือว่าค่าเปิดสถานที่ให้อาจารย์โชว์ฝีมือ",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.3, "fearMult": 0.9, "stayNights": 3 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "stepBadge": "ขาประจำ · ตอน 2/3",
+          "id": "arc_exorcist_2",
+          "guestTier": "guest_exorcist",
+          "phobia": "doll",
+          "mood": "nervous",
+          "speakerName": "หมอผีตกอับ",
+          "text": "คราวก่อนตุ๊กตาห้องเจ้าทำข้าฝันถึงสามวันติด... แต่พลังงานมันขลังจริง ขอกลับมาแก้มืออีกที",
+          "choices": [
+            {
+              "label": "จัดรอบแก้มือโหด",
+              "hint": "กลัว +40% · ทิปเพิ่ม",
+              "tone": "fear",
+              "reply": "คราวนี้ข้าพกสายสิญจน์มาสองม้วน... แต่ขอเปิดไฟโถงไว้หน่อยนะ",
+              "replyMood": "shock",
+              "effect": { "rateMult": 1.05, "fearMult": 1.4, "stayNights": 2, "themeHint": "dollhouse" },
+              "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+            },
+            {
+              "label": "ขายเครื่องรางปลอบใจ",
+              "hint": "เงินสดทันที · พัก 3 คืน",
+              "tone": "money",
+              "reply": "นี่มันพวงกุญแจโรงแรมชัด ๆ... แต่ก็เอาเถอะ อุ่นใจไว้ก่อน",
+              "replyMood": "calm",
+              "effect": { "rateMult": 1.2, "fearMult": 0.95, "instantMoneyMult": 0.65, "stayNights": 3 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "stepBadge": "ขาประจำ · ตอนจบ 3/3",
+          "id": "arc_exorcist_3",
+          "guestTier": "guest_exorcist",
+          "phobia": "doll",
+          "mood": "happy",
+          "speakerName": "หมอผีตกอับ",
+          "text": "เลิกปราบแล้ว! ผีที่นี่หลอกได้อารมณ์กว่าสำนักข้าอีก คืนนี้จัดหนัก ๆ นะ ถ้าน้อยไปข้าหักดาวจริงด้วย",
+          "choices": [
+            {
+              "label": "จัดชุดใหญ่ให้เลย",
+              "hint": "ค่าห้อง +25% · กลัว +45%",
+              "tone": "fear",
+              "reply": "เยี่ยม! แบบนี้สิโรงแรมห้าดาวของจริง อาจารย์จองบัตรสมาชิกไว้เลย",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.25, "fearMult": 1.45, "stayNights": 3, "themeHint": "dollhouse" },
+              "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "stamp_thud" }
+            },
+            {
+              "label": "เปิดบิลสมาชิก VIP",
+              "hint": "ค่าห้อง +40% · เงินสดทันที",
+              "tone": "money",
+              "reply": "แพงหน่อยแต่คุ้มความขลัง จ่ายไม่อั้นเลยเจ้าหนุ่ม!",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.4, "fearMult": 1.1, "instantMoneyMult": 0.85, "stayNights": 4 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        }
+      ]
+    },
+    "guest_youtuber": {
+      "arcId": "arc_youtuber",
+      "guestTier": "guest_youtuber",
+      "title": "นักไลฟ์ล่าผีกับคลิปล้านวิว",
+      "steps": [
+        {
+          "step": 1,
+          "stepBadge": "ขาประจำ · ตอน 1/3",
+          "id": "arc_youtuber_1",
+          "guestTier": "guest_youtuber",
+          "phobia": "doll",
+          "mood": "happy",
+          "speakerName": "นักไลฟ์ล่าผี",
+          "text": "ช่องผมยอดตกมาเดือนนึงแล้ว ขอถ่ายคอนเทนต์ค้างคืนหน่อยนะ ถ้ามีผีจริงนี่รวยเละ",
+          "choices": [
+            {
+              "label": "จัดห้องมีมุมกล้องหลอน",
+              "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+              "tone": "fear",
+              "reply": "โห ตุ๊กตาตรงมุมห้องนี่เข้าเฟรมเป๊ะเลย คืนนี้มีช็อตเด็ดชัวร์",
+              "replyMood": "nervous",
+              "effect": { "rateMult": 1.0, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+              "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+            },
+            {
+              "label": "คิดค่าสถานที่ถ่ายทำ",
+              "hint": "ค่าห้อง +30% · หลอกเบาลง",
+              "tone": "money",
+              "reply": "จัดไปครับ แลกกับได้ถ่ายเต็มที่ไม่โดนไล่ก็คุ้มแล้ว",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.3, "fearMult": 0.9, "stayNights": 3 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "stepBadge": "ขาประจำ · ตอน 2/3",
+          "id": "arc_youtuber_2",
+          "guestTier": "guest_youtuber",
+          "phobia": "doll",
+          "mood": "hyped",
+          "speakerName": "นักไลฟ์ล่าผี",
+          "text": "คลิปตุ๊กตาหันคอคราวก่อนทะลุล้านวิวแล้ว! คนดูคอมเมนต์ขอ EP.2 กันยับเลยครับ",
+          "choices": [
+            {
+              "label": "จัดคิวผีเข้ากล้อง",
+              "hint": "กลัว +40% · เงินสดทันที",
+              "tone": "fear",
+              "reply": "จริงดิ! งั้นผมเปิดโดเนตสดเลย คืนนี้แตกแตนแน่นอน",
+              "replyMood": "shock",
+              "effect": { "rateMult": 1.1, "fearMult": 1.4, "instantMoneyMult": 0.6, "stayNights": 2, "themeHint": "dollhouse" },
+              "juice": { "anim": "shake", "fx": "cash_burst", "sfx": "stamp_thud" }
+            },
+            {
+              "label": "ขอติดชื่อโรงแรมต้นคลิป",
+              "hint": "ค่าห้อง +35% · พัก 3 คืน",
+              "tone": "money",
+              "reply": "ได้เลยครับ สปอนเซอร์หลักอย่างเป็นทางการ จัดให้เต็มป้าย!",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.35, "fearMult": 1.0, "stayNights": 3 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "stepBadge": "ขาประจำ · ตอนจบ 3/3",
+          "id": "arc_youtuber_3",
+          "guestTier": "guest_youtuber",
+          "phobia": "doll",
+          "mood": "happy",
+          "speakerName": "นักไลฟ์ล่าผี",
+          "text": "ช่องผมได้โล่เงินเพราะโรงแรมนี้เลยครับ! คืนนี้ขอเหมาถ่ายตอนปิดซีซัน เอาให้หลอนติดเทรนด์โลก",
+          "choices": [
+            {
+              "label": "เปิดโหมดหลอนเต็มตึก",
+              "hint": "ค่าห้อง +25% · กลัว +45%",
+              "tone": "fear",
+              "reply": "สุดยอด! เตรียมไมค์กันเสียงกรี๊ดไว้แล้ว ลุยเลยครับผู้จัดการ!",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.25, "fearMult": 1.45, "stayNights": 3, "themeHint": "dollhouse" },
+              "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+            },
+            {
+              "label": "เซ็นสัญญาเหมาถ่าย",
+              "hint": "ค่าห้อง +40% · เงินสดทันที",
+              "tone": "money",
+              "reply": "โอนมัดจำเรียบร้อย! ไว้ซีซันหน้าผมกลับมาเหมาอีกแน่นอน",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.4, "fearMult": 1.1, "instantMoneyMult": 0.85, "stayNights": 4 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        }
+      ]
+    },
+    "guest_reviewer": {
+      "arcId": "arc_reviewer",
+      "guestTier": "guest_reviewer",
+      "title": "นักรีวิวปากแจ๋วกับศึกห้าดาว",
+      "steps": [
+        {
+          "step": 1,
+          "stepBadge": "ขาประจำ · ตอน 1/3",
+          "id": "arc_reviewer_1",
+          "guestTier": "guest_reviewer",
+          "phobia": "sound",
+          "mood": "smug",
+          "speakerName": "นักรีวิวปากแจ๋ว",
+          "text": "เห็นคนพูดถึงโรงแรมนี้เยอะ ขอมาตรวจมาตรฐานหน่อยนะ ถ้ามีเสียงรบกวนแม้แต่นิดเดียวหักดาวทันที",
+          "choices": [
+            {
+              "label": "ส่งเข้าห้องกล่องดนตรี",
+              "hint": "ตรงทางเสียง · กลัว +35%",
+              "tone": "fear",
+              "reply": "ห้องนี้มีกล่องดนตรีตกแต่งด้วยเหรอ... หวังว่ามันจะไม่ดังเองกลางดึกนะ",
+              "replyMood": "nervous",
+              "effect": { "rateMult": 0.95, "fearMult": 1.35, "stayNights": 2, "themeHint": "musicbox" },
+              "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+            },
+            {
+              "label": "จัดห้องเงียบสุดให้",
+              "hint": "ค่าห้อง +30% · หลอกเบาลง",
+              "tone": "money",
+              "reply": "ดูใส่ใจดีนี่ เดี๋ยวรอดูผลงานคืนนี้แล้วกัน",
+              "replyMood": "calm",
+              "effect": { "rateMult": 1.3, "fearMult": 0.85, "stayNights": 3 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "stepBadge": "ขาประจำ · ตอน 2/3",
+          "id": "arc_reviewer_2",
+          "guestTier": "guest_reviewer",
+          "phobia": "sound",
+          "mood": "nervous",
+          "speakerName": "นักรีวิวปากแจ๋ว",
+          "text": "รีวิวรอบก่อนคนอ่านหาว่าผมเว่อร์เรื่องเสียงกระซิบตีสาม คืนนี้ขอกลับมาอัดเสียงพิสูจน์อีกรอบ!",
+          "choices": [
+            {
+              "label": "เปิดห้องรับเสียงเต็มระบบ",
+              "hint": "กลัว +40% · พัก 2 คืน",
+              "tone": "fear",
+              "reply": "เครื่องอัดพร้อมแล้ว... ว่าแต่ทำไมท่อแอร์เริ่มมีเสียงฮัมเพลงตั้งแต่หัวค่ำล่ะ",
+              "replyMood": "shock",
+              "effect": { "rateMult": 1.05, "fearMult": 1.4, "stayNights": 2, "themeHint": "musicbox" },
+              "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+            },
+            {
+              "label": "เสิร์ฟชาร้อนสูตรพิเศษ",
+              "hint": "ค่าห้อง +30% · เงินสดทันที",
+              "tone": "money",
+              "reply": "หอมใช้ได้... เอาล่ะ บวกคะแนนบริการให้อีกครึ่งดาวก่อนแล้วกัน",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.3, "fearMult": 0.95, "instantMoneyMult": 0.55, "stayNights": 3 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "stepBadge": "ขาประจำ · ตอนจบ 3/3",
+          "id": "arc_reviewer_3",
+          "guestTier": "guest_reviewer",
+          "phobia": "sound",
+          "mood": "happy",
+          "speakerName": "นักรีวิวปากแจ๋ว",
+          "text": "ยอมแพ้เลย! เสียงหลอนที่นี่ระดับออร์เคสตร้าจริง ๆ ผมเขียนป้ายแนะนำห้าดาวให้แล้ว ขอห้องประจำด้วยนะ",
+          "choices": [
+            {
+              "label": "จัดโชว์เสียงหลอนปิดท้าย",
+              "hint": "ค่าห้อง +25% · กลัว +45%",
+              "tone": "fear",
+              "reply": "ได้เลย เดี๋ยวผมตั้งใจฟังทุกโน้ตแล้วเอาไปเขียนคอลัมน์พิเศษให้!",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.25, "fearMult": 1.45, "stayNights": 3, "themeHint": "musicbox" },
+              "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+            },
+            {
+              "label": "เปิดโปรขาประจำห้าดาว",
+              "hint": "ค่าห้อง +40% · เงินสดทันที",
+              "tone": "money",
+              "reply": "บริการสมราคาห้าดาวจริง ๆ ยินดีจ่ายเต็มทุกบาทครับ",
+              "replyMood": "happy",
+              "effect": { "rateMult": 1.4, "fearMult": 1.1, "instantMoneyMult": 0.85, "stayNights": 4 },
+              "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

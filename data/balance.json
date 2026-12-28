@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 2,
+  "nightSeconds": 60,
+  "traits": ["dark", "sound", "doll", "mirror"],
+  "seals": [
+    {
+      "id": "seal1",
+      "money": 10000,
+      "fear": 10000,
+      "unlocks": [
+        "floor2",
+        "ghost_mid",
+        "theme_musicbox",
+        "charm_shop"
+      ]
+    },
+    {
+      "id": "seal2",
+      "money": 100000,
+      "fear": 100000,
+      "unlocks": [
+        "floor3",
+        "guest_youtuber",
+        "theme_dollhouse",
+        "combo2"
+      ]
+    },
+    {
+      "id": "seal3",
+      "money": 500000,
+      "fear": 500000,
+      "unlocks": [
+        "floor4_vip",
+        "theme_mirror",
+        "event_exorcist"
+      ]
+    },
+    {
+      "id": "seal4",
+      "money": 1500000,
+      "fear": 1500000,
+      "unlocks": [
+        "basement",
+        "ghost_boss"
+      ]
+    },
+    {
+      "id": "seal5",
+      "money": 5000000,
+      "fear": 5000000,
+      "unlocks": [
+        "ending"
+      ]
+    }
+  ],
+  "start": {
+    "rooms": 2,
+    "luxury": 0,
+    "decorLevel": 0,
+    "ghosts": {
+      "ghost_basic": 1
+    }
+  },
+  "rooms": {
+    "startMax": 4,
+    "perFloor": 4,
+    "floorUnlocks": [
+      "floor2",
+      "floor3",
+      "floor4_vip",
+      "basement"
+    ],
+    "baseCost": 420,
+    "growth": 1.62
+  },
+  "themes": {
+    "classic": {
+      "cost": 0,
+      "rateMult": 1.0,
+      "fearMult": 1.0,
+      "trait": null
+    },
+    "candle": {
+      "cost": 900,
+      "rateMult": 1.15,
+      "fearMult": 1.18,
+      "trait": "dark"
+    },
+    "musicbox": {
+      "cost": 6500,
+      "rateMult": 1.28,
+      "fearMult": 1.30,
+      "trait": "sound",
+      "requires": "theme_musicbox"
+    },
+    "dollhouse": {
+      "cost": 36000,
+      "rateMult": 1.44,
+      "fearMult": 1.44,
+      "trait": "doll",
+      "requires": "theme_dollhouse"
+    },
+    "mirror_hall": {
+      "cost": 140000,
+      "rateMult": 1.62,
+      "fearMult": 1.60,
+      "trait": "mirror",
+      "requires": "theme_mirror"
+    }
+  },
+  "decor": {
+    "baseCost": 480,
+    "growth": 1.15,
+    "ratePerLevel": 0.032,
+    "fearPerLevel": 0.016,
+    "max": 65
+  },
+  "luxury": {
+    "costs": [
+      750,
+      5800,
+      30000,
+      125000,
+      390000,
+      950000
+    ],
+    "rateMult": [
+      1,
+      1.18,
+      1.42,
+      1.68,
+      1.95,
+      2.18,
+      2.52
+    ],
+    "mix": [
+      {
+        "guest_normal": 1
+      },
+      {
+        "guest_normal": 0.6,
+        "guest_timid": 0.4
+      },
+      {
+        "guest_normal": 0.3,
+        "guest_timid": 0.7
+      },
+      {
+        "guest_timid": 0.5,
+        "guest_youtuber": 0.5
+      },
+      {
+        "guest_timid": 0.2,
+        "guest_youtuber": 0.5,
+        "guest_vip": 0.3
+      },
+      {
+        "guest_youtuber": 0.4,
+        "guest_vip": 0.6
+      },
+      {
+        "guest_vip": 0.6,
+        "guest_tycoon": 0.4
+      }
+    ]
+  },
+  "guests": {
+    "guest_normal": {
+      "label": "แขกขาจร",
+      "rate": 44,
+      "nerve": 90,
+      "fearCap": 115,
+      "phobia": "dark",
+      "unlockHint": "แขกประจำตั้งแต่คืนแรก"
+    },
+    "guest_timid": {
+      "label": "คนขวัญอ่อน",
+      "rate": 54,
+      "nerve": 210,
+      "fearCap": 250,
+      "phobia": "sound",
+      "unlockHint": "อัปความหรูหรือเฟอร์นิเจอร์ขั้น 1"
+    },
+    "guest_reviewer": {
+      "label": "นักรีวิวปากแจ๋ว",
+      "rate": 66,
+      "nerve": 280,
+      "fearCap": 340,
+      "phobia": "sound",
+      "unlockBy": { "furniture": { "bed": 2 } },
+      "unlockHint": "อัปเตียงนอนถึง Lv.2"
+    },
+    "guest_youtuber": {
+      "label": "นักไลฟ์ล่าผี",
+      "rate": 72,
+      "nerve": 480,
+      "fearCap": 620,
+      "phobia": "doll",
+      "requires": "guest_youtuber",
+      "unlockHint": "ส่งส่วยงวดที่ 2"
+    },
+    "guest_occult": {
+      "label": "คู่รักสายมู",
+      "rate": 84,
+      "nerve": 560,
+      "fearCap": 780,
+      "phobia": "dark",
+      "unlockBy": { "theme": "candle" },
+      "unlockHint": "แต่งห้องธีมเทียนสลัว 1 ห้อง"
+    },
+    "guest_exorcist": {
+      "label": "หมอผีตกอับ",
+      "rate": 96,
+      "nerve": 860,
+      "fearCap": 1080,
+      "phobia": "doll",
+      "unlockBy": { "seal": 2, "furniture": { "decor": 3 } },
+      "unlockHint": "งวด 2 + อัปตู้และพรม Lv.3"
+    },
+    "guest_vip": {
+      "label": "แขกวีไอพี",
+      "rate": 110,
+      "nerve": 1150,
+      "fearCap": 1520,
+      "phobia": "mirror",
+      "requires": "floor4_vip",
+      "unlockHint": "ส่งส่วยงวดที่ 3 (เปิดชั้น VIP)"
+    },
+    "guest_heir": {
+      "label": "ทายาทเจ้าของตึกเก่า",
+      "rate": 138,
+      "nerve": 1650,
+      "fearCap": 2200,
+      "phobia": "mirror",
+      "unlockBy": { "seal": 3, "theme": "mirror_hall" },
+      "unlockHint": "งวด 3 + แต่งห้องกระจกเงา 1 ห้อง"
+    },
+    "guest_tycoon": {
+      "label": "เสี่ยกระเป๋าหนัก",
+      "rate": 168,
+      "nerve": 2400,
+      "fearCap": 3400,
+      "phobia": "dark",
+      "requires": "basement",
+      "unlockHint": "ส่งส่วยงวดที่ 4 (เปิดชั้นใต้ดิน)"
+    }
+  },
+  "ghosts": {
+    "ghost_basic": {
+      "label": "บิลลี่",
+      "power": 72,
+      "targets": 3,
+      "hireCost": 620,
+      "levelCost": 480,
+      "defaultTrait": "dark",
+      "passive": {
+        "name": "ขยันฝึกงาน",
+        "desc": "เสียแรงหลอกน้อยลง 3 หน่วย/คืน",
+        "staminaCostDelta": -3
+      },
+      "scareAnim": {
+        "style": "peek_puff",
+        "fx": "puff",
+        "skillTag": "ขยันฝึกงาน"
+      },
+      "unlockHint": "ผีคู่ใจตั้งแต่เริ่มเกม"
+    },
+    "ghost_cat": {
+      "label": "มิดไนต์",
+      "power": 130,
+      "targets": 3,
+      "hireCost": 2400,
+      "levelCost": 1650,
+      "defaultTrait": "dark",
+      "passive": {
+        "name": "อุ้งเท้าเรียกทิป",
+        "desc": "แขกที่โดนหลอกควักทิปเพิ่ม +14%",
+        "tipBonusPct": 0.14
+      },
+      "scareAnim": {
+        "style": "pounce_slash",
+        "fx": "scratch",
+        "skillTag": "อุ้งเท้าเรียกทิป"
+      },
+      "unlockBy": { "rooms": 3 },
+      "unlockHint": "เปิดห้องพักครบ 3 ห้อง"
+    },
+    "ghost_musicbox": {
+      "label": "เมโลดี้",
+      "power": 190,
+      "targets": 4,
+      "hireCost": 8500,
+      "levelCost": 5800,
+      "defaultTrait": "sound",
+      "requires": "theme_musicbox",
+      "passive": {
+        "name": "โน้ตตรงจุด",
+        "desc": "หลอกตรงจุดอ่อนแขกแรงขึ้น +10%",
+        "phobiaBonusPct": 0.10
+      },
+      "scareAnim": {
+        "style": "windup_spin",
+        "fx": "note",
+        "skillTag": "โน้ตตรงจุด"
+      },
+      "unlockBy": { "theme": "musicbox" },
+      "unlockHint": "แต่งห้องกล่องดนตรี 1 ห้อง"
+    },
+    "ghost_mid": {
+      "label": "มาดามเวลเว็ต",
+      "power": 240,
+      "targets": 4,
+      "hireCost": 13000,
+      "levelCost": 8200,
+      "defaultTrait": "sound",
+      "requires": "ghost_mid",
+      "passive": {
+        "name": "ราชินีโถงทางเดิน",
+        "desc": "ประจำชั้นแล้วหลอกชั้นนั้นแรงขึ้น +10%",
+        "floorFearPct": 0.10
+      },
+      "scareAnim": {
+        "style": "hall_glide",
+        "fx": "petal",
+        "skillTag": "ราชินีโถง"
+      },
+      "unlockHint": "ส่งส่วยงวดที่ 1"
+    },
+    "ghost_doll": {
+      "label": "ดอลลี่",
+      "power": 480,
+      "targets": 4,
+      "hireCost": 48000,
+      "levelCost": 26000,
+      "defaultTrait": "doll",
+      "passive": {
+        "name": "จ้องไม่กะพริบ",
+        "desc": "ลดความใจแข็งของแขกลง 12%",
+        "nervePiercePct": 0.12
+      },
+      "scareAnim": {
+        "style": "doll_tilt",
+        "fx": "thread",
+        "skillTag": "จ้องไม่กะพริบ"
+      },
+      "unlockBy": { "seal": 2, "furniture": { "lamp": 2 } },
+      "unlockHint": "งวด 2 + อัปโคมไฟถึง Lv.2"
+    },
+    "ghost_bellboy": {
+      "label": "มิสเตอร์เบลล์",
+      "power": 680,
+      "targets": 5,
+      "hireCost": 98000,
+      "levelCost": 48000,
+      "defaultTrait": "sound",
+      "passive": {
+        "name": "บริการ 5 ดาว",
+        "desc": "เสียแรง -4/คืน และพักฟื้นแรงไวขึ้น +15",
+        "staminaCostDelta": -4,
+        "restRecoverBonus": 15
+      },
+      "scareAnim": {
+        "style": "head_bounce",
+        "fx": "bell",
+        "skillTag": "บริการ 5 ดาว"
+      },
+      "unlockBy": { "seal": 2, "rooms": 8 },
+      "unlockHint": "งวด 2 + เปิดห้องพักครบ 8 ห้อง"
+    },
+    "ghost_mirror": {
+      "label": "มิร่า",
+      "power": 920,
+      "targets": 5,
+      "hireCost": 195000,
+      "levelCost": 98000,
+      "defaultTrait": "mirror",
+      "passive": {
+        "name": "เงาสะท้อนห้อง",
+        "desc": "ห้องธีมตรงธาตุหลอนแรงขึ้นอีก +12%",
+        "themeBonusPct": 0.12
+      },
+      "scareAnim": {
+        "style": "mirror_flip",
+        "fx": "shard",
+        "skillTag": "เงาสะท้อน"
+      },
+      "unlockBy": { "seal": 3, "theme": "mirror_hall" },
+      "unlockHint": "งวด 3 + แต่งห้องกระจกเงา 1 ห้อง"
+    },
+    "ghost_maid": {
+      "label": "มิสซิสดัสตี้",
+      "power": 1240,
+      "targets": 5,
+      "hireCost": 410000,
+      "levelCost": 185000,
+      "defaultTrait": "dark",
+      "passive": {
+        "name": "ไม้กวาดตีสอง",
+        "desc": "กวาดหลอกเพิ่มได้อีก 1 ห้อง/คืน",
+        "extraTargets": 1
+      },
+      "scareAnim": {
+        "style": "broom_sweep",
+        "fx": "dust",
+        "skillTag": "ไม้กวาดตีสอง"
+      },
+      "unlockBy": { "seal": 3, "collectionGuests": 6 },
+      "unlockHint": "งวด 3 + สะสมทะเบียนแขกครบ 6 สาย"
+    },
+    "ghost_boss": {
+      "label": "ลอร์ดเกรฟ",
+      "power": 1550,
+      "targets": 6,
+      "hireCost": 720000,
+      "levelCost": 340000,
+      "defaultTrait": "mirror",
+      "requires": "ghost_boss",
+      "passive": {
+        "name": "บารมีท่านลอร์ด",
+        "desc": "ติดคอมโบผี 2 สายขึ้นไป หลอนแรงขึ้น +10%",
+        "comboBonusPct": 0.10
+      },
+      "scareAnim": {
+        "style": "lord_loom",
+        "fx": "bat",
+        "skillTag": "บารมีลอร์ด"
+      },
+      "unlockHint": "ส่งส่วยงวดที่ 4"
+    },
+    "ghost_devil": {
+      "label": "เคานต์เดบิต",
+      "power": 200,
+      "targets": 4,
+      "hireCost": 6000,
+      "levelCost": 6800,
+      "maxOwned": 1,
+      "defaultTrait": "dark",
+      "passive": {
+        "name": "ทวงหนี้",
+        "desc": "เงินหรือความกลัว ฝั่งไหนตามหลังงวดนี้ ช่วยฝั่งนั้น +30% แต่เหนื่อยเร็วขึ้น 4 หน่วย/คืน",
+        "collectMoneyPct": 0.30,
+        "collectFearPct": 0.30,
+        "staminaCostDelta": 4
+      },
+      "scareAnim": {
+        "style": "debt_swoop",
+        "fx": "bill",
+        "skillTag": "ทวงหนี้!"
+      },
+      "unlockBy": { "finishedRounds": 2 },
+      "hintAfterRounds": 1,
+      "unlockHint": "จบรอบ 2 เพื่อปลดล็อก"
+    }
+  },
+  "ghostLevel": {
+    "powerPerLevel": 0.24,
+    "costGrowth": 1.44,
+    "max": 30
+  },
+  "ghostCap": {
+    "base": 4,
+    "perFloor": 3,
+    "max": 18
+  },
+  "ghostPeek": {
+    "maxGhosts": 3,
+    "maxRoof": 2,
+    "showSeconds": 4,
+    "restSeconds": 6,
+    "scareSeconds": 1.25,
+    "eyesSeconds": 2.6,
+    "gapSeconds": [0.7, 1.8],
+    "eyesGapSeconds": [3, 7],
+    "cooldownSeconds": 1.5,
+    "holdSeconds": 1.5
+  },
+  "guestRoutine": {
+    "bedtime": [0.12, 0.4],
+    "wakeup": [0.86, 0.96],
+    "nightOwlEvery": 5,
+    "nightOwlBedtime": 0.62,
+    "settleSeconds": 2.5,
+    "calmSeconds": 6,
+    "scareSeconds": 0.85,
+    "runSeconds": 1.5,
+    "pantSeconds": 1.6,
+    "walkSpeed": 34,
+    "runSpeed": 78
+  },
+  "maxPerGhostType": 4,
+  "hireGrowth": 2.1,
+  "phobiaMatchMult": 1.35,
+  "themeMatchMult": 1.22,
+  "stamina": {
+    "max": 100,
+    "costPerNight": 16,
+    "restRecover": 55,
+    "tiredAt": 30,
+    "tiredMult": 0.72,
+    "exhaustedMult": 0.45
+  },
+  "combo": {
+    "requires": "combo2",
+    "minTypes": 2,
+    "fearMult": 1.32
+  },
+  "viralTipRate": 0.60,
+  "furniture": {
+    "bed": {
+      "label": "เตียงนอน",
+      "role": "money",
+      "ratePerLevel": 0.14,
+      "fearPerLevel": 0.02,
+      "costs": [500, 2200, 8500, 32000, 115000, 360000]
+    },
+    "comfort": {
+      "label": "แอร์-ผ้าม่าน",
+      "role": "money",
+      "ratePerLevel": 0.12,
+      "fearPerLevel": 0.04,
+      "costs": [600, 2600, 9800, 36000, 130000, 410000]
+    },
+    "lamp": {
+      "label": "โคมไฟ",
+      "role": "fear",
+      "ratePerLevel": 0.03,
+      "fearPerLevel": 0.13,
+      "costs": [550, 2400, 9200, 34000, 125000, 390000]
+    },
+    "decor": {
+      "label": "ตู้และพรม",
+      "role": "fear",
+      "ratePerLevel": 0.05,
+      "fearPerLevel": 0.11,
+      "costs": [650, 2900, 11000, 40000, 145000, 440000]
+    }
+  },
+  "counter": {
+    "maxQueuePerNight": 4,
+    "defaultStayNights": 3,
+    "maxFleePerNight": 2,
+    "fleeTipMult": 0.75
+  },
+  "endings": {
+    "lopsidedRatio": 0.5
+  }
+}

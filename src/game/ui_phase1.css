@@ -1,0 +1,440 @@
+/* Phase 1 HUD extensions: floor quick-jump rail, trait badges, ghost stamina tiers, theme cards.
+ * Import after src/game/ui.css. Pure paper-cut tokens, zero CSS blur/filter, mobile 390px safe.
+ */
+:root {
+  --trait-dark: #3a3366;
+  --trait-sound: #3f6e8c;
+  --trait-doll: #a85572;
+  --trait-mirror: #2f7a6c;
+  --stam-warn: #d98a2b;
+  --stam-low: #b3263c;
+}
+
+/* Floor quick-jump bookmark rail (sits on right edge of #stage, never blocks rooms) */
+.floor-rail {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform: translateY(-50%);
+  contain: layout paint style;
+  pointer-events: auto;
+}
+.floor-tab {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 6px;
+  border-radius: 10px 4px 4px 10px;
+  background: var(--cream) var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), -1px 2px 6px rgba(22, 27, 51, 0.34);
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+.floor-tab[aria-current="true"] {
+  background: var(--wine);
+  color: var(--rim);
+  transform: translateX(-4px);
+  box-shadow: inset 1.5px 1.5px 0 #d5788a, -2px 3px 7px rgba(22, 27, 51, 0.42);
+}
+.floor-tab.is-locked {
+  background: #3c3560;
+  color: #b7b0cc;
+  opacity: 0.72;
+  box-shadow: inset 1px 1px 0 rgba(255, 248, 238, 0.25);
+}
+
+/* One-handed zoom controls (left edge of #stage, 44x44px touch targets) */
+.zoom-rail {
+  position: absolute;
+  left: 6px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  contain: layout paint style;
+  pointer-events: auto;
+}
+.zoom-btn {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--cream) var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), 1px 2px 6px rgba(22, 27, 51, 0.36);
+}
+.zoom-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--rim);
+}
+
+/* GPU-only progress bar for night clock (zero layout thrashing at 60 FPS) */
+.clock u {
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Drag-to-scroll hint pill at bottom of stage */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(22, 27, 51, 0.82);
+  color: var(--rim);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 220ms ease, transform 220ms ease;
+  contain: layout paint style;
+}
+.scroll-hint img { width: 16px; height: 16px; }
+.scroll-hint.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+/* Trait / phobia paper chips (>=14px Thai safe, high contrast) */
+.trait-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 6px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--rim);
+  box-shadow: inset 1px 1px 0 rgba(255, 248, 238, 0.4), 1px 2px 4px rgba(22, 27, 51, 0.26);
+}
+.trait-chip img { width: 17px; height: 17px; flex-shrink: 0; }
+.trait-chip[data-trait="dark"]   { background: var(--trait-dark); }
+.trait-chip[data-trait="sound"]  { background: var(--trait-sound); }
+.trait-chip[data-trait="doll"]   { background: var(--trait-doll); }
+.trait-chip[data-trait="mirror"] { background: var(--trait-mirror); }
+
+/* Ghost stamina 3-tier states + resting tag */
+.stam-row {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.stam-row img { width: 16px; height: 16px; }
+.stam.is-tired u { background: var(--stam-warn); }
+.stam.is-exhausted u { background: var(--stam-low); }
+
+.rest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #5d4a78;
+  color: var(--rim);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.rest-pill img { width: 15px; height: 15px; }
+
+/* Room theme card polish inside bottom sheet */
+.theme-item {
+  border-left: 4px solid var(--gold);
+}
+.theme-item[data-theme="candle"]      { border-left-color: #ff9e5e; }
+.theme-item[data-theme="musicbox"]    { border-left-color: #62a4d8; }
+.theme-item[data-theme="dollhouse"]   { border-left-color: #d87ea0; }
+.theme-item[data-theme="mirror_hall"] { border-left-color: #4f8f8a; }
+
+.theme-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #2b264a;
+  box-shadow: inset 1px 1px 0 var(--rim), 1px 2px 4px rgba(22, 27, 51, 0.3);
+}
+
+/* Nightly Summary, Guest Review & Devil Deal Cards (390px Paper-Cut Book Page) */
+.ns-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 4px 0 10px;
+}
+.ns-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: rgba(255, 248, 238, 0.88);
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), 1px 2px 6px rgba(22, 27, 51, 0.16);
+}
+.ns-stat.is-money { box-shadow: inset 3px 0 0 var(--gold), inset 1.5px 1.5px 0 var(--rim), 1px 2px 6px rgba(22, 27, 51, 0.16); }
+.ns-stat.is-fear  { box-shadow: inset 3px 0 0 var(--violet), inset 1.5px 1.5px 0 var(--rim), 1px 2px 6px rgba(22, 27, 51, 0.16); }
+.ns-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.ns-stat-label img { width: 16px; height: 16px; }
+.ns-stat b {
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.ns-bet-win {
+  padding: 7px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #fdf2d2;
+  color: #7a4c10;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), 0 2px 5px rgba(22, 27, 51, 0.15);
+}
+.ns-buffs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ns-buff-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(42, 33, 66, 0.10);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ns-review {
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 248, 238, 0.92);
+  border: 1.5px dashed rgba(122, 92, 70, 0.35);
+  box-shadow: inset 1px 1px 0 var(--rim), 1px 3px 8px rgba(22, 27, 51, 0.16);
+}
+.ns-review-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.ns-review-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #2b264a;
+  flex-shrink: 0;
+  box-shadow: inset 1px 1px 0 rgba(255, 248, 238, 0.35);
+}
+.ns-review-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ns-review-meta b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.ns-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #d4901f;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.ns-stars .is-off { color: #cbbca0; }
+.ns-review-quote {
+  margin: 0 0 8px !important;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.ns-review-hint {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(47, 122, 108, 0.15);
+  color: #1f5c50;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ns-event-pill {
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(58, 51, 102, 0.12);
+  color: #2f2859;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ns-req-win {
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(212, 144, 31, 0.18);
+  color: #7a4805;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Mid-night non-blocking Chaos Event alert pill (>=44px tall, warm paper-cut badge) */
+.chaos-alert-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #f8efd7 var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), inset 4px 0 0 #b83a56, 0 4px 12px rgba(16, 20, 42, 0.42);
+  pointer-events: auto;
+  transition: transform 120ms ease;
+}
+.chaos-alert-btn[hidden] { display: none; }
+.chaos-alert-btn:active { transform: translateY(2px); }
+.chaos-alert-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #b83a56;
+  color: var(--rim);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.chaos-speaker-pill {
+  display: inline-block;
+  margin: 0 auto 6px;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: rgba(131, 87, 196, 0.14);
+  color: #462378;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Devil Deal choice buttons inside #modalCard */
+.deal-wallet {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 4px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.deal-wallet span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.deal-wallet img { width: 16px; height: 16px; }
+.deal-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+#modalCard .deal-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--cream-deep);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: inset 1.5px 1.5px 0 var(--rim), 1px 3px 6px rgba(22, 27, 51, 0.22);
+}
+#modalCard .deal-choice-btn.is-primary {
+  background: #fdf4df;
+  box-shadow: inset 4px 0 0 var(--wine), inset 1.5px 1.5px 0 var(--rim), 1px 3px 6px rgba(22, 27, 51, 0.22);
+}
+#modalCard .deal-choice-btn:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.deal-choice-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.deal-choice-main strong {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.deal-choice-main small {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.deal-choice-cost {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #2a2142;
+  color: #f6dfa4;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#modalCard .deal-choice-btn.is-free .deal-choice-cost {
+  background: rgba(42, 33, 66, 0.12);
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floor-tab, .scroll-hint { transition: none !important; }
+}

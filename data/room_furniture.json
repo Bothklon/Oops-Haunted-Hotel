@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "slots": ["wall", "bed", "lamp", "window", "side", "decor"],
+  "sets": [
+    {
+      "id": "vintage_cozy",
+      "themeColor": "money",
+      "tiers": [
+        { "min": 3, "ratePct": 0.08, "fearPct": 0 },
+        { "min": 5, "ratePct": 0.18, "fearPct": 0 }
+      ]
+    },
+    {
+      "id": "gothic_haunt",
+      "themeColor": "fear",
+      "tiers": [
+        { "min": 3, "ratePct": 0, "fearPct": 0.10 },
+        { "min": 5, "ratePct": 0, "fearPct": 0.24 }
+      ]
+    },
+    {
+      "id": "victorian_grand",
+      "themeColor": "money",
+      "tiers": [
+        { "min": 3, "ratePct": 0.12, "fearPct": 0 },
+        { "min": 5, "ratePct": 0.28, "fearPct": 0 }
+      ]
+    },
+    {
+      "id": "moonlit_mirror",
+      "themeColor": "hybrid",
+      "tiers": [
+        { "min": 3, "ratePct": 0.08, "fearPct": 0.08 },
+        { "min": 5, "ratePct": 0.18, "fearPct": 0.20 }
+      ]
+    }
+  ],
+  "items": [
+    { "id": "rwall_wood", "slot": "wall", "tier": 0, "starter": true, "cost": 0, "currency": "money", "ratePct": 0, "fearPct": 0 },
+    { "id": "rwall_stripe", "slot": "wall", "tier": 1, "set": "vintage_cozy", "cost": 480, "currency": "money", "ratePct": 0.08, "fearPct": 0.02 },
+    { "id": "rwall_wine", "slot": "wall", "tier": 2, "set": "moonlit_mirror", "cost": 1600, "currency": "money", "ratePct": 0.14, "fearPct": 0.06 },
+    { "id": "rwall_gothic", "slot": "wall", "tier": 3, "set": "gothic_haunt", "cost": 5200, "currency": "money", "ratePct": 0.12, "fearPct": 0.18, "unlockBy": { "seals": 1, "collectionGhosts": 3 } },
+    { "id": "rwall_vintage", "slot": "wall", "tier": 4, "set": "victorian_grand", "cost": 18000, "currency": "money", "ratePct": 0.24, "fearPct": 0.12, "unlockBy": { "seals": 2, "rooms": 6, "collectionGuests": 5 } },
+    { "id": "rwall_gold", "slot": "wall", "tier": 5, "set": "victorian_grand", "cost": 68000, "currency": "money", "ratePct": 0.36, "fearPct": 0.18, "unlockBy": { "seals": 3, "rooms": 8, "collectionGuests": 6 } },
+
+    { "id": "rbed_futon", "slot": "bed", "tier": 0, "starter": true, "cost": 0, "currency": "money", "ratePct": 0, "fearPct": 0 },
+    { "id": "rbed_wood", "slot": "bed", "tier": 1, "set": "vintage_cozy", "cost": 520, "currency": "money", "ratePct": 0.10, "fearPct": 0.0 },
+    { "id": "rbed_iron", "slot": "bed", "tier": 2, "set": "gothic_haunt", "cost": 1800, "currency": "money", "ratePct": 0.14, "fearPct": 0.08 },
+    { "id": "rbed_canopy", "slot": "bed", "tier": 3, "set": "moonlit_mirror", "cost": 6200, "currency": "money", "ratePct": 0.22, "fearPct": 0.12, "unlockBy": { "seals": 1, "ownedFurnitureCount": 10 } },
+    { "id": "rbed_princess", "slot": "bed", "tier": 4, "set": "victorian_grand", "cost": 22000, "currency": "money", "ratePct": 0.32, "fearPct": 0.10, "unlockBy": { "seals": 2, "rooms": 6, "collectionGuests": 5 } },
+    { "id": "rbed_coffin", "slot": "bed", "tier": 5, "set": "gothic_haunt", "cost": 75000, "currency": "money", "ratePct": 0.26, "fearPct": 0.34, "unlockBy": { "seals": 2, "collectionGhosts": 4, "anyTheme": true } },
+
+    { "id": "rlamp_bulb", "slot": "lamp", "tier": 0, "starter": true, "cost": 0, "currency": "money", "ratePct": 0, "fearPct": 0 },
+    { "id": "rlamp_fabric", "slot": "lamp", "tier": 1, "set": "vintage_cozy", "cost": 550, "currency": "money", "ratePct": 0.08, "fearPct": 0.06 },
+    { "id": "rlamp_candelabra", "slot": "lamp", "tier": 2, "set": "gothic_haunt", "cost": 2100, "currency": "money", "ratePct": 0.12, "fearPct": 0.16 },
+    { "id": "rlamp_crystal", "slot": "lamp", "tier": 3, "set": "victorian_grand", "cost": 7400, "currency": "money", "ratePct": 0.24, "fearPct": 0.14, "unlockBy": { "seals": 1, "rooms": 4 } },
+    { "id": "rlamp_spirit", "slot": "lamp", "tier": 4, "set": "moonlit_mirror", "cost": 24000, "currency": "money", "ratePct": 0.10, "fearPct": 0.30, "unlockBy": { "seals": 2, "ownedFurnitureCount": 12, "anyTheme": true } },
+    { "id": "rlamp_sunburst", "slot": "lamp", "tier": 5, "set": "victorian_grand", "cost": 82000, "currency": "money", "ratePct": 0.34, "fearPct": 0.22, "unlockBy": { "seals": 3, "rooms": 8, "collectionGuests": 6 } },
+
+    { "id": "rwin_blinds", "slot": "window", "tier": 0, "starter": true, "cost": 0, "currency": "money", "ratePct": 0, "fearPct": 0 },
+    { "id": "rwin_arch", "slot": "window", "tier": 1, "set": "vintage_cozy", "cost": 600, "currency": "money", "ratePct": 0.09, "fearPct": 0.06 },
+    { "id": "rwin_velvet", "slot": "window", "tier": 2, "set": "moonlit_mirror", "cost": 2400, "currency": "money", "ratePct": 0.18, "fearPct": 0.10 },
+    { "id": "rwin_stained", "slot": "window", "tier": 3, "set": "gothic_haunt", "cost": 8500, "currency": "money", "ratePct": 0.16, "fearPct": 0.24, "unlockBy": { "seals": 1, "collectionGhosts": 3 } },
+    { "id": "rwin_grand", "slot": "window", "tier": 4, "set": "victorian_grand", "cost": 28000, "currency": "money", "ratePct": 0.30, "fearPct": 0.14, "unlockBy": { "seals": 2, "rooms": 6, "collectionGuests": 5 } },
+    { "id": "rwin_moon", "slot": "window", "tier": 5, "set": "moonlit_mirror", "cost": 90000, "currency": "money", "ratePct": 0.24, "fearPct": 0.32, "unlockBy": { "seals": 3, "ownedFurnitureCount": 15, "anyTheme": true } },
+
+    { "id": "rside_stool", "slot": "side", "tier": 0, "starter": true, "cost": 0, "currency": "money", "ratePct": 0, "fearPct": 0 },
+    { "id": "rside_bookshelf", "slot": "side", "tier": 1, "set": "vintage_cozy", "cost": 640, "currency": "money", "ratePct": 0.10, "fearPct": 0.08 },
+    { "id": "rside_vanity", "slot": "side", "tier": 2, "set": "moonlit_mirror", "cost": 2600, "currency": "money", "ratePct": 0.18, "fearPct": 0.12 },
+    { "id": "rside_sofa", "slot": "side", "tier": 3, "set": "victorian_grand", "cost": 9200, "currency": "money", "ratePct": 0.26, "fearPct": 0.10, "unlockBy": { "seals": 1, "rooms": 4 } },
+    { "id": "rside_tub", "slot": "side", "tier": 4, "set": "victorian_grand", "cost": 32000, "currency": "money", "ratePct": 0.34, "fearPct": 0.16, "unlockBy": { "seals": 2, "rooms": 6, "collectionGuests": 5 } },
+    { "id": "rside_curio", "slot": "side", "tier": 5, "set": "gothic_haunt", "cost": 98000, "currency": "money", "ratePct": 0.20, "fearPct": 0.36, "unlockBy": { "seals": 2, "collectionGhosts": 4, "anyTheme": true } },
+
+    { "id": "rdecor_frame", "slot": "decor", "tier": 0, "starter": true, "cost": 0, "currency": "money", "ratePct": 0, "fearPct": 0 },
+    { "id": "rdecor_persian", "slot": "decor", "tier": 1, "set": "vintage_cozy", "cost": 680, "currency": "money", "ratePct": 0.12, "fearPct": 0.06 },
+    { "id": "rdecor_mirror", "slot": "decor", "tier": 2, "set": "moonlit_mirror", "cost": 2900, "currency": "money", "ratePct": 0.14, "fearPct": 0.18 },
+    { "id": "rdecor_clock", "slot": "decor", "tier": 3, "set": "moonlit_mirror", "cost": 10500, "currency": "money", "ratePct": 0.18, "fearPct": 0.22, "unlockBy": { "seals": 1, "ownedFurnitureCount": 10 } },
+    { "id": "rdecor_fur", "slot": "decor", "tier": 4, "set": "victorian_grand", "cost": 36000, "currency": "money", "ratePct": 0.30, "fearPct": 0.20, "unlockBy": { "seals": 2, "rooms": 6, "collectionGuests": 5 } },
+    { "id": "rdecor_portrait", "slot": "decor", "tier": 5, "set": "gothic_haunt", "cost": 110000, "currency": "money", "ratePct": 0.22, "fearPct": 0.38, "unlockBy": { "seals": 2, "collectionGhosts": 4, "anyTheme": true } }
+  ]
+}

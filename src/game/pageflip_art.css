@@ -1,0 +1,786 @@
+/* Watercolor Shadow-Box Paper-Cut — Book Page-Flip Visual Enhancement Layer
+ * Drop-in companion for src/game/ui_v2.css & engine/pageflip.js.
+ * Hooks directly into [data-flip-tier], [data-flip-dir], [data-flip-state].
+ * Perf Rules: GPU transform + opacity ONLY, zero CSS filter/blur, contain: layout paint style,
+ * will-change active only while flipping, full prefers-reduced-motion fallback.
+ */
+
+:root {
+  --pf-rim: #fff8ee;
+  --pf-shadow-rgb: 22, 27, 51;
+  --pf-cream: #f4e8d0;
+  --pf-cream-deep: #e3d1ae;
+}
+
+/* Strong 3D book perspective so page-turn foreshortening reads cleanly on 390px */
+.counter-modal,
+#modal.is-book-fullscreen {
+  perspective: 820px;
+}
+#ledgerModal .counter-card,
+#creatorModal .creator-sheet {
+  perspective: 820px;
+}
+
+/* Keep a single flat GPU layer per card so frame 1 never stutters on layer promotion */
+.counter-modal .counter-card,
+.counter-modal .creator-sheet,
+#modal.is-book-fullscreen .devil-book-page {
+  position: relative;
+  overflow-x: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* ===== 0A. FULL-SCREEN BOOK PAGE MODE (.is-book-fullscreen) =====
+ * Turns Counter, Ghost Chat, Showroom, Manager's Room, Ledger, Creator, and Devil Story
+ * into seamless edge-to-edge book pages matching the 3D page-flip transition.
+ */
+.counter-modal.is-book-fullscreen,
+#modal.is-book-fullscreen {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+  background: #161b33;
+}
+
+.is-book-fullscreen > .counter-card,
+.is-book-fullscreen > .creator-sheet,
+#modal.is-book-fullscreen > .devil-book-page {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  box-shadow:
+    inset 12px 0 16px -8px rgba(var(--pf-shadow-rgb), 0.30),
+    inset -4px 0 0 rgba(122, 92, 70, 0.22),
+    inset -2px 0 0 var(--pf-cream),
+    inset -1px 0 0 var(--pf-rim);
+}
+
+.is-book-fullscreen > .counter-card::-webkit-scrollbar,
+.is-book-fullscreen > .creator-sheet::-webkit-scrollbar,
+#modal.is-book-fullscreen > .devil-book-page::-webkit-scrollbar,
+.is-book-fullscreen .counter-body::-webkit-scrollbar,
+.is-book-fullscreen .mroom-body::-webkit-scrollbar,
+.is-book-fullscreen .ledger-paper::-webkit-scrollbar,
+.is-book-fullscreen .creator-panel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Continuous stitched left book-spine shadow on every full-screen page */
+.is-book-fullscreen > .counter-card::before,
+.is-book-fullscreen > .creator-sheet::before,
+#modal.is-book-fullscreen > .devil-book-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--pf-shadow-rgb), 0.28) 0%,
+    rgba(var(--pf-shadow-rgb), 0.08) 45%,
+    rgba(255, 248, 238, 0.24) 70%,
+    rgba(255, 248, 238, 0) 100%
+  );
+}
+
+.is-book-fullscreen .counter-top {
+  position: relative;
+  z-index: 7;
+  padding: calc(8px + env(safe-area-inset-top)) 10px 8px 16px;
+  flex-shrink: 0;
+  border-bottom: 1.5px solid rgba(255, 248, 238, 0.20);
+}
+
+.is-book-fullscreen .counter-quick-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.is-book-fullscreen .counter-stage,
+.is-book-fullscreen .showroom-stage,
+.is-book-fullscreen .mroom-stage {
+  flex-shrink: 0;
+}
+
+/* Balanced vertical rhythm: double-height atrium stage reaching ~mid-screen + same guest size */
+.is-book-fullscreen .counter-stage {
+  aspect-ratio: 360 / 330;
+}
+
+.is-book-fullscreen .counter-actor {
+  bottom: 11.2%;
+}
+
+.is-book-fullscreen .showroom-stage {
+  aspect-ratio: 360 / 230;
+  max-height: 29dvh;
+}
+
+.is-book-fullscreen .mroom-stage {
+  aspect-ratio: 360 / 310;
+  max-height: 40dvh;
+}
+
+.is-book-fullscreen .counter-body,
+.is-book-fullscreen .mroom-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  gap: 10px;
+  padding: 12px 14px calc(18px + env(safe-area-inset-bottom)) 18px;
+}
+
+.is-book-fullscreen .counter-speech {
+  padding: 12px 14px;
+  line-height: 1.65;
+}
+
+.is-book-fullscreen .counter-choices {
+  margin-top: auto;
+  padding-top: 10px;
+  gap: 10px;
+}
+
+.is-book-fullscreen .counter-choice {
+  min-height: 60px;
+  padding: 10px 14px;
+}
+
+/* Ghost Chat: avoid duplicating the ghost name right under the active ghost tab */
+#cGhostTabs:not([hidden]) ~ .counter-speaker {
+  justify-content: flex-start;
+}
+#cGhostTabs:not([hidden]) ~ .counter-speaker .counter-name {
+  display: none;
+}
+
+/* Rows in a scrolling page keep their full height: a scroll strip would otherwise shrink to a line. */
+#counterModal.is-book-fullscreen .counter-body > * {
+  flex-shrink: 0;
+}
+
+/* Ghost desk & guest desk with quirk/request badges: a compact stage keeps all three replies on screen.
+ * Layers and actor stay anchored to the desk edge at the bottom. */
+.is-book-fullscreen .counter-top[data-mode="ghost"] ~ .counter-stage,
+.is-book-fullscreen .counter-top[data-mode="guest"] ~ .counter-stage {
+  aspect-ratio: 360 / 210;
+  max-height: 27dvh;
+}
+.is-book-fullscreen .counter-top[data-mode="ghost"] ~ .counter-stage .counter-layer,
+.is-book-fullscreen .counter-top[data-mode="guest"] ~ .counter-stage .counter-layer {
+  object-position: 50% 100%;
+}
+.is-book-fullscreen .counter-top[data-mode="ghost"] ~ .counter-stage .counter-actor,
+.is-book-fullscreen .counter-top[data-mode="guest"] ~ .counter-stage .counter-actor {
+  width: 124px;
+  height: 136px;
+  bottom: 13%;
+}
+.is-book-fullscreen .counter-top[data-mode="ghost"] ~ .counter-body {
+  gap: 6px;
+  padding: 8px 14px calc(14px + env(safe-area-inset-bottom)) 18px;
+}
+.is-book-fullscreen .counter-top[data-mode="ghost"] ~ .counter-body .counter-speech {
+  padding: 8px 12px;
+  line-height: 1.5;
+}
+.is-book-fullscreen .counter-top[data-mode="ghost"] ~ .counter-body .counter-choices {
+  padding-top: 2px;
+  gap: 6px;
+}
+.is-book-fullscreen .counter-top[data-mode="ghost"] ~ .counter-body .counter-choice {
+  min-height: 50px;
+  padding: 6px 12px;
+}
+/* Showroom: single-screen layout with horizontal snap tray matching Manager's Room */
+#showroomModal.is-book-fullscreen .counter-body {
+  gap: 6px;
+  padding: 8px 14px calc(12px + env(safe-area-inset-bottom)) 18px;
+}
+
+.is-book-fullscreen .showroom-summary {
+  padding: 6px 10px;
+}
+
+.is-book-fullscreen .showroom-grid {
+  gap: 10px;
+}
+
+.is-book-fullscreen .furn-card {
+  min-height: 152px;
+  padding: 12px;
+}
+
+/* Manager's Private Room: single-screen layout with horizontal snap tray */
+.is-book-fullscreen .mroom-body {
+  gap: 8px;
+  padding: 10px 14px calc(14px + env(safe-area-inset-bottom)) 18px;
+}
+
+.is-book-fullscreen .mroom-grid {
+  gap: 10px;
+}
+
+.is-book-fullscreen .ledger-tabs {
+  flex-shrink: 0;
+  padding: 10px 14px 0 18px;
+}
+
+.is-book-fullscreen .ledger-paper {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 16px 14px;
+  gap: 14px;
+  margin: 10px 14px calc(16px + env(safe-area-inset-bottom)) 18px;
+}
+
+#ledgerModal.is-book-fullscreen .seal-pip {
+  width: 40px;
+  height: 40px;
+}
+
+#ledgerModal.is-book-fullscreen .ledger-track {
+  height: 12px;
+}
+
+#ledgerModal.is-book-fullscreen .devil-quote-box {
+  padding: 16px 14px 12px;
+}
+
+#ledgerModal.is-book-fullscreen .ngplus-card {
+  margin-top: auto;
+  padding: 13px 14px;
+  gap: 8px;
+}
+
+#ledgerModal.is-book-fullscreen #panelCollection {
+  overflow: hidden;
+  gap: 10px;
+  padding: 12px 12px 10px;
+}
+
+#ledgerModal.is-book-fullscreen .expand-row {
+  padding: 10px 12px;
+  gap: 10px;
+}
+
+#ledgerModal.is-book-fullscreen #panelExpand::after {
+  content: "ผ่านงวดส่วยเพื่อปลดล็อกห้อง ธีม และผีชุดใหม่เพิ่มเติม";
+  display: block;
+  margin-top: auto;
+  padding: 12px 8px 4px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft, #6a5b72);
+  border-top: 1.5px dashed rgba(140, 108, 78, 0.34);
+}
+
+.is-book-fullscreen > .creator-sheet {
+  padding: calc(12px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom)) 18px;
+}
+
+.is-book-fullscreen .creator-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.is-book-fullscreen .creator-confirm-btn {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* Dedicated Full-Screen Devil / Story / Seal / Ending Book Page (Scene 8) */
+#modal.is-book-fullscreen > .devil-book-page {
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) 20px;
+  text-align: center;
+  gap: 12px;
+  justify-content: flex-start;
+  background:
+    url("../../assets/ui/pageflip-watermark.svg") right 14px bottom 14px / 112px 112px no-repeat,
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(140, 108, 78, 0.13) 31px,
+      rgba(140, 108, 78, 0.13) 32px
+    ),
+    radial-gradient(circle at 50% 24%, rgba(255, 248, 238, 0.52) 0%, rgba(227, 209, 174, 0.20) 64%, transparent 100%),
+    var(--cream, #f4e8d0);
+}
+
+.devil-book-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px 8px;
+  border-bottom: 3px double rgba(139, 52, 80, 0.36);
+  flex-shrink: 0;
+}
+
+.devil-book-kicker span {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #6b233a;
+}
+
+/* Watercolor Shadow-Box Devil Parlor Stage (360x240 matching Scenes 1-6) */
+.devil-book-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 240;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #24132b;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 238, 0.35),
+    0 6px 16px rgba(16, 20, 42, 0.36);
+  flex-shrink: 0;
+  contain: layout paint style;
+}
+
+.devil-stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  display: block;
+  pointer-events: none;
+}
+
+.devil-stage-bust {
+  position: absolute;
+  left: 50%;
+  bottom: 14.5%;
+  width: 42%;
+  height: 70%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 74px 74px 4px 4px;
+  pointer-events: none;
+}
+
+.devil-stage-bust img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  will-change: transform;
+  animation: creatorBreathe 3.0s ease-in-out infinite;
+}
+
+#modal.is-book-fullscreen .devil-book-head {
+  flex-shrink: 0;
+}
+
+#modal.is-book-fullscreen .devil-book-page h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--wine, #8c2f45);
+  padding-bottom: 8px;
+  border-bottom: 1.5px dashed rgba(140, 108, 78, 0.45);
+}
+
+#modal.is-book-fullscreen .devil-book-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 8px 14px 14px 14px;
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px solid rgba(140, 108, 78, 0.28);
+  border-left: 4px solid var(--wine, #8c2f45);
+  box-shadow: inset 1px 1px 0 var(--pf-rim), 0 3px 10px rgba(var(--pf-shadow-rgb), 0.14);
+  text-align: left;
+}
+
+#modal.is-book-fullscreen .devil-book-page p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--ink, #2a2142);
+}
+
+#modal.is-book-fullscreen .devil-book-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+#modal.is-book-fullscreen .devil-wax-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  width: 100%;
+  padding: 10px 16px;
+  border: 1.5px solid #d9a94a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #a63d5c 0%, #75233c 100%);
+  color: #fff8ee;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 232, 180, 0.25),
+    0 5px 14px rgba(56, 16, 36, 0.42);
+  transition: transform 0.12s ease;
+}
+
+#modal.is-book-fullscreen .devil-wax-btn::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 35% 32%, #f4c752 0%, #c88b2a 58%, #8f5616 100%);
+  box-shadow:
+    inset 0 0 0 3px #8a233d,
+    0 2px 4px rgba(22, 12, 24, 0.45);
+}
+
+#modal.is-book-fullscreen .devil-wax-btn:active {
+  transform: scale(0.98);
+}
+[data-flip-state] {
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  contain: layout paint style;
+}
+
+/* ===== 0. SILKY CONTINUOUS 3D BOOK PAGE-TURN MOTION (2-keyframe continuous curves, no midpoint hitch) =====
+ * Angles stay strictly < 90deg so backface-visibility never pops/snaps mid-turn.
+ */
+[data-flip-tier="full"][data-flip-dir="forward"][data-flip-state="in"] {
+  transform-origin: left center;
+  animation: pfBookFullInFwd 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-flip-tier="full"][data-flip-dir="back"][data-flip-state="in"] {
+  transform-origin: right center;
+  animation: pfBookFullInBack 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-flip-tier="full"][data-flip-state="out"] {
+  transform-origin: left center;
+  animation: pfBookFullOut 290ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+[data-flip-tier="card"][data-flip-dir="forward"][data-flip-state="in"] {
+  transform-origin: left center;
+  animation: pfBookCardInFwd 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-flip-tier="card"][data-flip-dir="back"][data-flip-state="in"] {
+  transform-origin: right center;
+  animation: pfBookCardInBack 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-flip-tier="card"][data-flip-state="out"] {
+  transform-origin: left center;
+  animation: pfBookCardOut 240ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+[data-flip-tier="tab"][data-flip-state="in"] {
+  transform-origin: left center;
+  animation: pfBookTabIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pfBookFullInFwd {
+  0%   { opacity: 0; transform: rotateY(-76deg) scale(0.96); }
+  100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+@keyframes pfBookFullInBack {
+  0%   { opacity: 0; transform: rotateY(76deg) scale(0.96); }
+  100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+@keyframes pfBookFullOut {
+  0%   { opacity: 1; transform: rotateY(0deg) scale(1); }
+  100% { opacity: 0; transform: rotateY(-72deg) scale(0.96); }
+}
+@keyframes pfBookCardInFwd {
+  0%   { opacity: 0; transform: rotateY(-68deg) translateY(6px) scale(0.96); }
+  100% { opacity: 1; transform: rotateY(0deg) translateY(0) scale(1); }
+}
+@keyframes pfBookCardInBack {
+  0%   { opacity: 0; transform: rotateY(68deg) translateY(6px) scale(0.96); }
+  100% { opacity: 1; transform: rotateY(0deg) translateY(0) scale(1); }
+}
+@keyframes pfBookCardOut {
+  0%   { opacity: 1; transform: rotateY(0deg) scale(1); }
+  100% { opacity: 0; transform: rotateY(-64deg) scale(0.96); }
+}
+@keyframes pfBookTabIn {
+  0%   { opacity: 0.15; transform: rotateY(-46deg) translateX(4px); }
+  100% { opacity: 1;    transform: rotateY(0deg) translateX(0); }
+}
+
+/* ===== 1. TACTILE BOOK SPINE & PAPER EDGE (Ledger & Manager Contract) ===== */
+#ledgerModal .counter-card,
+#creatorModal .creator-sheet {
+  /* Warm 300gsm cut-paper rim + subtle stitched left spine shadow */
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--pf-rim),
+    inset 10px 0 14px -8px rgba(var(--pf-shadow-rgb), 0.28),
+    inset -1.5px -2px 0 rgba(122, 92, 70, 0.24),
+    0 12px 26px rgba(var(--pf-shadow-rgb), 0.42);
+}
+
+/* Subtle paper-cut stacked pages edge on the right + stitched spine shadow on the left */
+#ledgerModal .counter-card::before,
+#creatorModal .creator-sheet::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 12px;
+  border-radius: 14px 0 0 14px;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--pf-shadow-rgb), 0.30) 0%,
+    rgba(var(--pf-shadow-rgb), 0.10) 42%,
+    rgba(255, 248, 238, 0.55) 68%,
+    rgba(255, 248, 238, 0) 100%
+  );
+}
+
+/* Tactile open-book page thickness + faint hotel watermark on inner ledger pages */
+#ledgerModal .ledger-paper {
+  background-image:
+    url("../../assets/ui/pageflip-watermark.svg"),
+    linear-gradient(
+      90deg,
+      rgba(var(--pf-shadow-rgb), 0.08) 0%,
+      rgba(var(--pf-shadow-rgb), 0) 18px,
+      rgba(var(--pf-shadow-rgb), 0) calc(100% - 7px),
+      rgba(122, 92, 70, 0.20) calc(100% - 6px),
+      var(--pf-cream) calc(100% - 4px),
+      rgba(122, 92, 70, 0.24) calc(100% - 3px),
+      var(--pf-rim) calc(100% - 1.5px)
+    );
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 10px bottom 8px, 0 0;
+  background-size: 96px 96px, 100% 100%;
+}
+
+/* Tactile 300gsm pop-up card rim for Counter, Ghost Chat & Showroom */
+#counterModal .counter-card,
+#showroomModal .counter-card {
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--pf-rim),
+    inset -1.5px -2px 0 rgba(122, 92, 70, 0.22),
+    0 12px 24px rgba(var(--pf-shadow-rgb), 0.42);
+}
+
+/* ===== 2. SWEEPING PAGE-TURN CREASE SHADOW + WARM RIM GLINT =====
+ * Uses a single lightweight ::after overlay driven strictly by GPU translateX + opacity.
+ * No box-shadow animation, no CSS blur/filter.
+ */
+[data-flip-state]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  will-change: transform, opacity;
+  contain: strict;
+}
+
+/* Tier 1: Full-page book turn (460ms) — Smooth spine crease + warm #FFF8EE paper rim */
+[data-flip-tier="full"][data-flip-dir="forward"][data-flip-state="in"]::after {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--pf-shadow-rgb), 0) 0%,
+    rgba(var(--pf-shadow-rgb), 0.44) 34%,
+    rgba(var(--pf-shadow-rgb), 0.18) 48%,
+    rgba(255, 248, 238, 0.80) 54%,
+    rgba(255, 248, 238, 0) 76%
+  );
+  animation: pfCreaseSweepFwd 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-flip-tier="full"][data-flip-dir="back"][data-flip-state="in"]::after {
+  background: linear-gradient(
+    270deg,
+    rgba(var(--pf-shadow-rgb), 0) 0%,
+    rgba(var(--pf-shadow-rgb), 0.44) 34%,
+    rgba(var(--pf-shadow-rgb), 0.18) 48%,
+    rgba(255, 248, 238, 0.80) 54%,
+    rgba(255, 248, 238, 0) 76%
+  );
+  animation: pfCreaseSweepBack 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-flip-tier="full"][data-flip-state="out"]::after {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--pf-shadow-rgb), 0.44) 0%,
+    rgba(var(--pf-shadow-rgb), 0.20) 45%,
+    rgba(255, 248, 238, 0.56) 60%,
+    rgba(255, 248, 238, 0) 85%
+  );
+  animation: pfCreaseOut 290ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Tier 2: Pop-up note fold/unfold (320ms) — Smooth paper-card crease over the hotel */
+[data-flip-tier="card"][data-flip-dir="forward"][data-flip-state="in"]::after {
+  background: linear-gradient(
+    100deg,
+    rgba(var(--pf-shadow-rgb), 0) 0%,
+    rgba(var(--pf-shadow-rgb), 0.36) 38%,
+    rgba(255, 248, 238, 0.74) 53%,
+    rgba(255, 248, 238, 0) 74%
+  );
+  animation: pfCreaseSweepFwd 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-flip-tier="card"][data-flip-dir="back"][data-flip-state="in"]::after {
+  background: linear-gradient(
+    260deg,
+    rgba(var(--pf-shadow-rgb), 0) 0%,
+    rgba(var(--pf-shadow-rgb), 0.36) 38%,
+    rgba(255, 248, 238, 0.74) 53%,
+    rgba(255, 248, 238, 0) 74%
+  );
+  animation: pfCreaseSweepBack 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-flip-tier="card"][data-flip-state="out"]::after {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--pf-shadow-rgb), 0.38) 0%,
+    rgba(var(--pf-shadow-rgb), 0.18) 48%,
+    rgba(255, 248, 238, 0.50) 65%,
+    rgba(255, 248, 238, 0) 85%
+  );
+  animation: pfCreaseOut 240ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Tier 3: Quick bookmark tab flip (220ms) — Crisp smooth paper glint */
+[data-flip-tier="tab"][data-flip-state="in"]::after {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--pf-shadow-rgb), 0) 0%,
+    rgba(var(--pf-shadow-rgb), 0.26) 42%,
+    rgba(255, 248, 238, 0.64) 55%,
+    rgba(255, 248, 238, 0) 76%
+  );
+  animation: pfCreaseSweepFwd 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ===== 3. OPTIONAL FULL-SCREEN PAPER CURTAIN SHEET (Day/Night or Chapter Turn) ===== */
+.pageflip-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  perspective: 720px;
+  contain: layout paint style;
+}
+.pageflip-curtain[hidden] {
+  display: none !important;
+}
+.pageflip-sheet {
+  position: absolute;
+  inset: 0;
+  background:
+    url("../../assets/ui/pageflip-watermark.svg") center / 184px 184px no-repeat,
+    linear-gradient(
+      90deg,
+      rgba(var(--pf-shadow-rgb), 0.30) 0%,
+      rgba(var(--pf-shadow-rgb), 0.08) 7%,
+      rgba(255, 248, 238, 0.32) 12%,
+      rgba(255, 248, 238, 0) 26%,
+      rgba(255, 248, 238, 0) 94%,
+      rgba(122, 92, 70, 0.16) 97%,
+      rgba(255, 248, 238, 0.85) 100%
+    ),
+    radial-gradient(circle at 50% 42%, rgba(255, 248, 238, 0.45) 0%, rgba(227, 209, 174, 0.35) 100%),
+    var(--pf-cream);
+  box-shadow:
+    inset 1.5px 0 0 var(--pf-rim),
+    inset -2.5px 0 0 rgba(122, 92, 70, 0.26),
+    -12px 0 28px rgba(var(--pf-shadow-rgb), 0.38);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.pageflip-sheet.is-sweeping {
+  animation: pfCurtainSweep 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pageflip-sheet[data-curtain-phase="cover"] {
+  transform-origin: right center;
+  animation: pfCurtainCover 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pageflip-sheet[data-curtain-phase="reveal"] {
+  transform-origin: left center;
+  animation: pfCurtainSweep 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ===== 4. GPU-ONLY CONTINUOUS KEYFRAMES (transform + opacity, zero midpoint kinks) ===== */
+@keyframes pfCreaseSweepFwd {
+  0%   { opacity: 0.9; transform: translateX(38%); }
+  100% { opacity: 0;   transform: translateX(-52%); }
+}
+
+@keyframes pfCreaseSweepBack {
+  0%   { opacity: 0.9; transform: translateX(-38%); }
+  100% { opacity: 0;   transform: translateX(52%); }
+}
+
+@keyframes pfCreaseOut {
+  0%   { opacity: 0;    transform: translateX(22%); }
+  100% { opacity: 0.82; transform: translateX(-26%); }
+}
+
+@keyframes pfCurtainCover {
+  0%   { opacity: 0; transform: rotateY(72deg) translateX(6%); }
+  100% { opacity: 1; transform: rotateY(0deg) translateX(0); }
+}
+
+@keyframes pfCurtainSweep {
+  0%   { opacity: 1; transform: rotateY(0deg) translateX(0); }
+  100% { opacity: 0; transform: rotateY(-86deg) translateX(-8%); }
+}
+
+/* ===== 5. ACCESSIBILITY: IN-GAME REDUCED MOTION ===== */
+:root[data-reduce-motion="1"] [data-flip-state]::after,
+:root[data-reduce-motion="1"] .pageflip-sheet.is-sweeping,
+:root[data-reduce-motion="1"] .pageflip-sheet[data-curtain-phase] {
+  animation: none !important;
+  opacity: 0 !important;
+}

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UX/UI Overhaul v2 Preview — Oops! Haunted Hotel</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <link rel="stylesheet" href="../src/game/ui_phase1.css">
+  <link rel="stylesheet" href="../src/game/ui_counter.css">
+  <link rel="stylesheet" href="../src/game/ui_showroom.css">
+  <link rel="stylesheet" href="../src/game/ui_v2.css">
+</head>
+<body>
+  <main id="game">
+    <!-- REAL PixiJS v8 Hotel Stage (now ~80% of vertical screen!) -->
+    <section id="stage">
+      <!-- 1. Floating Pill Top HUD -->
+      <header class="hud-v2" aria-label="สถานะโรงแรม">
+        <div class="hud-v2-row">
+          <div class="night-pill" title="คืนปัจจุบันและเวลา">
+            <span class="night-pill-top">
+              <img src="../assets/ui/moon.svg" alt="">
+              <span>คืน 7</span>
+            </span>
+            <i class="night-pill-track"><u id="clockV2"></u></i>
+          </div>
+
+          <div class="res-pill is-money" title="เงินสด">
+            <span class="res-pill-top">
+              <img src="../assets/ui/coin.svg" alt="เงิน">
+              <b id="moneyV2">48.2k</b>
+            </span>
+            <i class="res-pill-bar"><u style="transform:scaleX(0.48)"></u></i>
+          </div>
+
+          <div class="res-pill is-fear" title="ความกลัว">
+            <span class="res-pill-top">
+              <img src="../assets/ui/fear.svg" alt="ความกลัว">
+              <b id="fearV2">31.5k</b>
+            </span>
+            <i class="res-pill-bar"><u style="transform:scaleX(0.32)"></u></i>
+          </div>
+
+          <button id="muteV2" class="hud-icon-btn" type="button" aria-label="เปิด/ปิดเสียง">
+            <img src="../assets/ui/sound.svg" alt="">
+          </button>
+        </div>
+
+        <!-- Optional Holiday Event Banner -->
+        <button id="eventRibbon" class="event-ribbon" type="button">
+          <span class="event-ribbon-dot"></span>
+          <span>วันหยุดยาว: กรุ๊ปทัวร์หลอน · เหลือ 2 คืน</span>
+        </button>
+      </header>
+
+      <!-- 2. Collapsible Corner Controls (zero overlap on rooms) -->
+      <div class="corner-ctrl is-left">
+        <div id="zoomPop" class="corner-popover" hidden>
+          <button class="corner-pop-btn" data-zoom="in" type="button">ซูม +</button>
+          <button class="corner-pop-btn" data-zoom="fit" type="button">ทั้งตึก</button>
+          <button class="corner-pop-btn" data-zoom="out" type="button">ซูม -</button>
+        </div>
+        <button id="zoomFab" class="corner-fab" type="button" aria-expanded="false" aria-label="ซูมตึก">
+          <span>ซูม</span>
+        </button>
+      </div>
+
+      <button id="devilToast" class="devil-toast" type="button">
+        <img src="../assets/ui/devil.svg" alt="ปีศาจ">
+        <span>กรุ๊ปทัวร์มาลงแล้ว! รีบเปิดเคาน์เตอร์รับแขกสิ</span>
+      </button>
+
+      <div class="corner-ctrl is-right">
+        <div id="floorPop" class="corner-popover" hidden>
+          <button class="corner-pop-btn" data-floor="2" type="button">ชั้น 3</button>
+          <button class="corner-pop-btn" data-floor="1" type="button">ชั้น 2</button>
+          <button class="corner-pop-btn" data-floor="0" type="button" aria-current="true">ชั้น 1</button>
+        </div>
+        <button id="floorFab" class="corner-fab" type="button" aria-expanded="false" aria-label="เลือกชั้น">
+          <img src="../assets/ui/floors.svg" alt="">
+          <span id="floorLabel">ชั้น 1</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Unified 4-Button Bottom Dock -->
+    <nav class="dock-v2" aria-label="เมนูหลัก">
+      <button id="dockCounter" class="dock-btn" type="button" aria-pressed="false">
+        <span class="dock-badge">3</span>
+        <img src="../assets/ui/hotel.svg" alt="">
+        <span>เคาน์เตอร์</span>
+      </button>
+      <button id="dockShowroom" class="dock-btn" type="button" aria-pressed="false">
+        <img src="../assets/ui/theme.svg" alt="">
+        <span>แต่งห้อง</span>
+      </button>
+      <button id="dockGhost" class="dock-btn" type="button" aria-pressed="false">
+        <span class="dock-badge">1</span>
+        <img src="../assets/ui/ghost.svg" alt="">
+        <span>คุยผี</span>
+      </button>
+      <button id="dockLedger" class="dock-btn is-book" type="button" aria-pressed="false">
+        <img src="../assets/ui/book.svg" alt="">
+        <span>สัญญา</span>
+      </button>
+    </nav>
+
+    <!-- 4A. Diegetic Contract Ledger Modal (Pentiment-inspired, unified with Counter Card) -->
+    <div id="ledgerModal" class="counter-modal" hidden>
+      <section class="counter-card">
+        <header class="counter-top" data-mode="guest">
+          <span class="counter-queue">
+            <img src="../assets/ui/book.svg" alt="">
+            <span>สมุดสัญญาปีศาจ · งวด 2/5</span>
+          </span>
+          <button id="closeLedger" class="counter-quick-btn" type="button">ปิด</button>
+        </header>
+
+        <div class="ledger-tabs" role="tablist">
+          <button id="tabContract" class="ledger-tab" type="button" role="tab" aria-selected="true">สมุดสัญญา</button>
+          <button id="tabExpand" class="ledger-tab" type="button" role="tab" aria-selected="false">ขยายตึก &amp; ธีม</button>
+        </div>
+
+        <!-- Tab 1: Contract & Seals -->
+        <div id="panelContract" class="ledger-paper">
+          <div class="seal-strip" aria-label="ตราประทับ 5 งวด">
+            <span class="seal-pip is-done" title="งวด 1 ผ่านแล้ว">1</span>
+            <span class="seal-pip is-now" title="งวด 2 ปัจจุบัน">2</span>
+            <span class="seal-pip" title="งวด 3">3</span>
+            <span class="seal-pip" title="งวด 4">4</span>
+            <span class="seal-pip" title="งวด 5">5</span>
+          </div>
+
+          <div class="ledger-goal">
+            <div class="ledger-goal-head">
+              <span><img src="../assets/ui/coin.svg" alt="">ยอดเงินงวดนี้</span>
+              <b>48,200 / 100,000</b>
+            </div>
+            <i class="ledger-track is-money"><u style="transform:scaleX(0.48)"></u></i>
+          </div>
+
+          <div class="ledger-goal">
+            <div class="ledger-goal-head">
+              <span><img src="../assets/ui/fear.svg" alt="">ความกลัวงวดนี้</span>
+              <b>31,500 / 100,000</b>
+            </div>
+            <i class="ledger-track is-fear"><u style="transform:scaleX(0.32)"></u></i>
+          </div>
+
+          <div class="devil-quote-box">
+            <span class="devil-nameplate">เจ้าหนี้ปีศาจ</span>
+            <img src="../assets/ui/devil.svg" alt="">
+            <p>งวดสองชื่อ “เริ่มมีชื่อเสียง” เงินนำโด่งเลยนะ... เร่งจ้างผีเพิ่มความกลัวด้วยล่ะ เดี๋ยวจะหาว่าไม่เตือน!</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Building Expansion & Room Themes -->
+        <div id="panelExpand" class="ledger-paper" hidden>
+          <div class="expand-row">
+            <div>
+              <b>เปิดห้องใหม่ (ชั้น 3 ปีกขวา)</b>
+              <small>รับแขกเพิ่ม +1 ห้อง · ปลดล็อกแขกระดับกลาง</small>
+            </div>
+            <button class="expand-buy" type="button">
+              <img src="../assets/ui/coin.svg" alt=""><span>8,500</span>
+            </button>
+          </div>
+          <div class="expand-row">
+            <div>
+              <b>ธีมห้องเทียนสลัว</b>
+              <small>เสริมผีสายความมืด +35% · สลับใช้ได้ทุกห้อง</small>
+            </div>
+            <button class="expand-buy" type="button">
+              <img src="../assets/ui/coin.svg" alt=""><span>4,200</span>
+            </button>
+          </div>
+          <div class="expand-row">
+            <div>
+              <b>ธีมห้องกล่องดนตรี</b>
+              <small>เสริมผีสายเสียงหลอน +35% · แขกขี้ตกใจทิปเพิ่ม</small>
+            </div>
+            <button class="expand-buy" type="button">
+              <img src="../assets/ui/coin.svg" alt=""><span>5,000</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4B. Live Counter / Ghost Chat Modal (reusing real counter.js + counter-portraits.js!) -->
+    <div id="counterModal" class="counter-modal" hidden>
+      <section class="counter-card">
+        <header id="cTop" class="counter-top" data-mode="guest">
+          <span class="counter-queue">
+            <img id="cIcon" src="../assets/ui/hotel.svg" alt="">
+            <span id="cTitle">คิวเช็กอิน · เหลือ 3 คน</span>
+          </span>
+          <button id="closeCounter" class="counter-quick-btn" type="button">ปิด</button>
+        </header>
+        <div class="counter-stage">
+          <img id="cBg" class="counter-layer bg" alt="">
+          <div class="counter-actor"><img id="cPortrait" class="actor-portrait" alt=""></div>
+          <img id="cFg" class="counter-layer fg" alt="">
+        </div>
+        <div class="counter-body">
+          <div class="counter-speaker">
+            <span id="cName" class="counter-name">คุณนิดา (ทัวร์หลอน)</span>
+            <span id="cChip" class="trait-chip" data-trait="dark">กลัวความมืด</span>
+          </div>
+          <p id="cSpeech" class="counter-speech">“โรงแรมนี้มีห้องเงียบๆ ไหมคะ พอดีมากับกรุ๊ปทัวร์ 3 คืนเลย!”</p>
+          <div class="counter-choices">
+            <button class="choice-btn is-money" type="button">
+              <strong>จัดห้องวิวสวย (อัพราคา +30%)</strong>
+              <span>+เงิน · พัก 3 คืน</span>
+            </button>
+            <button class="choice-btn is-fear" type="button">
+              <strong>จัดห้องมุมมืดใกล้ผี (+กลัว +35%)</strong>
+              <span>+ความกลัว · ลุ้นแขกวิ่งหนี</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4C. Live Showroom Modal (reusing real showroom.js!) -->
+    <div id="showroomModal" class="counter-modal" hidden>
+      <section class="counter-card">
+        <header class="counter-top" data-mode="guest">
+          <span class="counter-queue">
+            <img src="../assets/ui/theme.svg" alt="">
+            <span>แต่งเฟอร์นิเจอร์ทั้งตึก</span>
+          </span>
+          <div class="counter-top-actions">
+            <span class="showroom-wallet"><img src="../assets/ui/coin.svg" alt=""><span>48.2k</span></span>
+            <button id="closeShowroom" class="counter-quick-btn" type="button">ปิด</button>
+          </div>
+        </header>
+        <div class="showroom-stage">
+          <img id="srBg" class="counter-layer bg" alt="">
+          <div class="showroom-room-wrap"><img id="srRoom" class="showroom-room-img" alt="ห้องตัวอย่าง"></div>
+        </div>
+        <div class="counter-body">
+          <div class="showroom-summary">
+            <span>กดอัปเกรดเพื่อเปลี่ยนเฟอร์ทุกห้องพร้อมกัน</span>
+            <span class="showroom-bonuses">
+              <span class="b-money">+45% เงิน</span>
+              <span class="b-fear">+30% กลัว</span>
+            </span>
+          </div>
+          <div class="showroom-grid">
+            <button class="furn-card is-money" type="button">
+              <span class="furn-head"><strong>เตียงนอน</strong><span class="furn-lv">Lv.3</span></span>
+              <span class="furn-next">ถัดไป: หมอนคู่+สตูล</span>
+              <span class="furn-foot"><span class="furn-tag">+ค่าห้อง</span><span class="furn-price">5,500</span></span>
+            </button>
+            <button class="furn-card is-fear" type="button">
+              <span class="furn-head"><strong>โคมไฟ</strong><span class="furn-lv">Lv.3</span></span>
+              <span class="furn-next">ถัดไป: แชนเดอเลียร์</span>
+              <span class="furn-foot"><span class="furn-tag">+ความหลอน</span><span class="furn-price">5,000</span></span>
+            </button>
+            <button class="furn-card is-money" type="button">
+              <span class="furn-head"><strong>แอร์-ผ้าม่าน</strong><span class="furn-lv">Lv.3</span></span>
+              <span class="furn-next">ถัดไป: วอลเปเปอร์หรู</span>
+              <span class="furn-foot"><span class="furn-tag">+เกรดแขก</span><span class="furn-price">6,200</span></span>
+            </button>
+            <button class="furn-card is-fear" type="button">
+              <span class="furn-head"><strong>ตู้และพรม</strong><span class="furn-lv">Lv.3</span></span>
+              <span class="furn-next">ถัดไป: พรมเปอร์เซีย</span>
+              <span class="furn-foot"><span class="furn-tag">+กลัว &amp; ทิป</span><span class="furn-price">5,800</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { createStage } from '../engine/app.js';
+    import { createScene, W, H, FONT, TITLE_FONT } from '../src/game/scene.js';
+    import { paperUrl } from '../src/art/pieces.js';
+    import { counterSceneUrls, guestPortraitUrl, ghostPortraitUrl } from '../src/art/counter.js';
+    import { showroomBackdropUrl, showroomRoomUrl } from '../src/art/showroom.js';
+
+    document.documentElement.style.setProperty('--paper', `url(${paperUrl('#f4e8d0')})`);
+    await Promise.all([`600 14px ${FONT}`, `700 15px ${TITLE_FONT}`].map((f) => document.fonts.load(f, 'กขOops'))).catch(() => {});
+
+    const $ = (id) => document.getElementById(id);
+
+    // Mount real PixiJS v8 Modular Haunted Hotel behind the new Floating HUD!
+    const { app, world } = await createStage($('stage'), { width: W, height: H, background: '#1d2142' });
+    const scene = createScene(world);
+    scene.build({
+      roomCount: 10,
+      open: new Set(['floor2', 'floor3']),
+      luxury: 3,
+      guestTiers: ['guest_normal', 'guest_timid', 'guest_youtuber', 'guest_vip'],
+      roomThemes: ['candle', 'classic', 'musicbox', 'dollhouse', 'classic', 'mirror_hall', 'classic', 'candle', 'classic', 'classic'],
+      ghostRoster: [
+        { uid: 'g1', type: 'ghost_basic', level: 2, floor: 0, stamina: 78, resting: false },
+        { uid: 'g2', type: 'ghost_mid', level: 2, floor: 1, stamina: 54, resting: false },
+        { uid: 'g3', type: 'ghost_boss', level: 1, floor: 2, stamina: 24, resting: true },
+      ],
+    });
+    scene.setTime(0.32);
+    app.ticker.add((t) => scene.update(t.deltaMS / 1000));
+
+    // Pre-wire real watercolor assets for Counter & Showroom modals
+    $('srBg').src = showroomBackdropUrl();
+    $('srRoom').src = showroomRoomUrl(0, { bed: 3, lamp: 3, comfort: 3, decor: 3 }, 'candle');
+
+    // Collapsible corner popovers (Zoom + Floor)
+    const zoomPop = $('zoomPop'), floorPop = $('floorPop');
+    const zoomFab = $('zoomFab'), floorFab = $('floorFab');
+    const togglePop = (fab, pop, otherFab, otherPop) => {
+      const open = pop.hidden;
+      pop.hidden = !open;
+      fab.setAttribute('aria-expanded', String(open));
+      otherPop.hidden = true;
+      otherFab.setAttribute('aria-expanded', 'false');
+    };
+    zoomFab.addEventListener('click', () => togglePop(zoomFab, zoomPop, floorFab, floorPop));
+    floorFab.addEventListener('click', () => togglePop(floorFab, floorPop, zoomFab, zoomPop));
+
+    zoomPop.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-zoom]');
+      if (!btn) return;
+      const z = btn.dataset.zoom;
+      if (z === 'in') scene.zoomBy(0.18);
+      else if (z === 'out') scene.zoomBy(-0.18);
+      else scene.toggleOverview();
+    });
+    floorPop.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-floor]');
+      if (!btn) return;
+      const f = Number(btn.dataset.floor);
+      scene.focusFloor(f);
+      $('floorLabel').textContent = `ชั้น ${f + 1}`;
+      floorPop.querySelectorAll('[data-floor]').forEach((b) => b.setAttribute('aria-current', String(b === btn)));
+      floorPop.hidden = true;
+      floorFab.setAttribute('aria-expanded', 'false');
+    });
+
+    // Modal switching for all 4 Dock buttons
+    const modals = { counter: $('counterModal'), showroom: $('showroomModal'), ledger: $('ledgerModal') };
+    const docks = { counter: $('dockCounter'), showroom: $('dockShowroom'), ghost: $('dockGhost'), ledger: $('dockLedger') };
+    const closeAll = () => {
+      Object.values(modals).forEach((m) => { m.hidden = true; });
+      Object.values(docks).forEach((d) => d.setAttribute('aria-pressed', 'false'));
+    };
+
+    const openCounter = (mode) => {
+      closeAll();
+      const isGhost = mode === 'ghost';
+      const urls = counterSceneUrls(isGhost ? 'ghost' : 'guest', mode === 'holiday' ? 'tour' : null);
+      $('cTop').dataset.mode = isGhost ? 'ghost' : 'guest';
+      $('cBg').src = urls.bg;
+      $('cFg').src = urls.fg;
+      if (isGhost) {
+        $('cTitle').textContent = 'โต๊ะคุยกับผี · หลังปิดรอบ';
+        $('cIcon').src = '../assets/ui/ghost.svg';
+        $('cName').textContent = 'น้องพลอย (ผีฝึกหัด)';
+        $('cChip').dataset.trait = 'dark';
+        $('cChip').textContent = 'แรงเหลือ 42%';
+        $('cSpeech').textContent = '“คืนนี้หลอกจนเสียงแหบแล้วค่ะ ขอพัก 1 คืนหรือโบนัสเพิ่มหน่อยได้ไหมคะ?”';
+        $('cPortrait').src = ghostPortraitUrl('ghost_basic', 0, 'tired');
+        docks.ghost.setAttribute('aria-pressed', 'true');
+      } else {
+        $('cTitle').textContent = 'คิวเช็กอิน · เหลือ 3 คน';
+        $('cIcon').src = '../assets/ui/hotel.svg';
+        $('cName').textContent = 'คุณนิดา (ทัวร์วันหยุด)';
+        $('cChip').dataset.trait = 'dark';
+        $('cChip').textContent = 'กลัวความมืด';
+        $('cSpeech').textContent = '“โรงแรมนี้มีห้องเงียบๆ ไหมคะ พอดีมากับกรุ๊ปทัวร์ 3 คืนเลย!”';
+        $('cPortrait').src = guestPortraitUrl('guest_timid', 0, 'nervous');
+        docks.counter.setAttribute('aria-pressed', 'true');
+      }
+      modals.counter.hidden = false;
+    };
+
+    docks.counter.addEventListener('click', () => openCounter('holiday'));
+    docks.ghost.addEventListener('click', () => openCounter('ghost'));
+    docks.showroom.addEventListener('click', () => {
+      closeAll();
+      modals.showroom.hidden = false;
+      docks.showroom.setAttribute('aria-pressed', 'true');
+    });
+    docks.ledger.addEventListener('click', () => {
+      closeAll();
+      modals.ledger.hidden = false;
+      docks.ledger.setAttribute('aria-pressed', 'true');
+    });
+    $('devilToast').addEventListener('click', () => openCounter('holiday'));
+    $('eventRibbon').addEventListener('click', () => openCounter('holiday'));
+    $('closeLedger').addEventListener('click', closeAll);
+    $('closeCounter').addEventListener('click', closeAll);
+    $('closeShowroom').addEventListener('click', closeAll);
+
+    // Ledger tabs
+    const setLedgerTab = (which) => {
+      const isContract = which === 'contract';
+      $('tabContract').setAttribute('aria-selected', String(isContract));
+      $('tabExpand').setAttribute('aria-selected', String(!isContract));
+      $('panelContract').hidden = !isContract;
+      $('panelExpand').hidden = isContract;
+    };
+    $('tabContract').addEventListener('click', () => setLedgerTab('contract'));
+    $('tabExpand').addEventListener('click', () => setLedgerTab('expand'));
+
+    // Expose hook for screenshot script
+    window.__uxuiDemo = {
+      openMain: () => { closeAll(); floorPop.hidden = true; zoomPop.hidden = true; },
+      openControls: () => { closeAll(); floorPop.hidden = false; zoomPop.hidden = false; floorFab.setAttribute('aria-expanded', 'true'); zoomFab.setAttribute('aria-expanded', 'true'); },
+      openLedger: () => { closeAll(); setLedgerTab('contract'); modals.ledger.hidden = false; docks.ledger.setAttribute('aria-pressed', 'true'); },
+      openExpand: () => { closeAll(); setLedgerTab('expand'); modals.ledger.hidden = false; docks.ledger.setAttribute('aria-pressed', 'true'); },
+      openCounter: () => openCounter('holiday'),
+    };
+  </script>
+</body>
+</html>

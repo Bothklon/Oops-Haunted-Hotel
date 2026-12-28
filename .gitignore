@@ -1,0 +1,11 @@
+# teaser video: large renders and footage, rebuilt by tools/teaser-*.mjs
+tools/teaser-output/
+tools/teaser-shots/
+tools/teaser-audio/*.wav
+# first teaser draft, replaced by tools/teaser-build.mjs (has a local path)
+tools/build-teaser-video.mjs
+tools/teaser-renderer.html
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

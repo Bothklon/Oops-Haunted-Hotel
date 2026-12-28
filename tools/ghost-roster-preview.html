@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>รวมผีทุกสายและสกิล</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#17152b;color:#1f1b38;font-family:"IBM Plex Sans Thai Looped","Leelawadee UI",Tahoma,sans-serif}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;max-width:1140px;margin:auto}
+article{background:#f4ead8;border-radius:14px;padding:12px;border:2px solid #cfa45a}
+.art{display:flex;align-items:flex-end;justify-content:space-between;background:#2c2648;border-radius:10px;padding:8px 10px}
+.art>img{width:108px;height:119px}
+.looks{display:flex;gap:8px;align-items:flex-end}
+.looks img{height:66px;width:auto}
+h2{margin:8px 0 0;font-size:20px;line-height:1.5}
+p{margin:2px 0;font-size:15px;line-height:1.6}
+.skill{background:#fff8ee;border-left:4px solid #8c2f45;padding:5px 9px;border-radius:6px;margin:6px 0}
+.skill b{color:#8c2f45}
+</style>
+</head>
+<body><div id="list"></div>
+<script type="module">
+// Reads the live game data, so this sheet always matches balance.json. ?from=0&count=3 shows a part.
+import { ghostPortraitUrl } from '../src/art/counter-portraits.js';
+import { ghostUrl } from '../src/art/pieces.js';
+const TRAIT = { dark: 'สายความมืด', sound: 'สายเสียงหลอน', doll: 'สายตุ๊กตา', mirror: 'สายกระจก' };
+const cfg = await (await fetch('../data/balance.json')).json();
+const q = new URLSearchParams(location.search);
+const from = Number(q.get('from')) || 0;
+const items = Object.entries(cfg.ghosts).slice(from, from + (Number(q.get('count')) || 99));
+document.getElementById('list').innerHTML = items.map(([id, g], i) => `<article>
+<div class="art"><img src="${ghostPortraitUrl(id, 0, 'happy')}" alt=""><div class="looks">${[0, 1, 2].map((v) => `<img src="${ghostUrl(id, v)}" alt="">`).join('')}</div></div>
+<h2>${from + i + 1}. ${g.label}</h2>
+<p>${TRAIT[g.defaultTrait] ?? 'สายไม่ตายตัว'} · พลัง ${g.power.toLocaleString()} · หลอกได้ ${g.targets} ห้อง/คืน</p>
+<p class="skill"><b>${g.passive.name}</b><br>${g.passive.desc}</p>
+<p>ปลดล็อก: ${g.unlockHint}</p></article>`).join('');
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

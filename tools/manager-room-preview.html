@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Oops! Haunted Hotel — 390px Manager's Private Room Preview</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <link rel="stylesheet" href="../src/game/ui_counter.css">
+  <link rel="stylesheet" href="../src/game/ui_v2.css">
+  <link rel="stylesheet" href="../src/game/pageflip_art.css">
+  <link rel="stylesheet" href="../src/game/manager_room_v2.css">
+  <style>
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 8px;
+      background: radial-gradient(circle at 50% 15%, #2e2752 0%, #161b33 74%);
+    }
+    .pv-bar {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      background: rgba(244, 232, 208, 0.96);
+      color: var(--ink);
+      box-shadow: inset 1.5px 1.5px 0 var(--rim), 0 6px 16px rgba(16, 20, 42, 0.45);
+      font-size: 14px;
+    }
+    .pv-btn {
+      min-height: 36px;
+      min-width: auto;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: var(--cream-deep);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: inset 1px 1px 0 var(--rim);
+    }
+    .pv-btn.is-accent {
+      background: var(--wine);
+      color: var(--rim);
+      box-shadow: inset 1px 1px 0 #d5788a;
+    }
+    .phone-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 780px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 248, 238, 0.24);
+      box-shadow: 0 22px 48px rgba(8, 10, 24, 0.65);
+    }
+    #game { width: 100%; max-width: 390px; height: 100%; }
+    #stage {
+      flex: 1;
+      background: linear-gradient(180deg, #1b1f3b 0%, #2d2752 60%, #1b1833 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="pv-bar">
+    <strong>พรีวิวประตูหลังเคาน์เตอร์ &amp; ห้องผู้จัดการ</strong>
+    <div style="display:flex;gap:6px">
+      <button id="btnViewCounter" class="pv-btn" type="button">ดูเคาน์เตอร์</button>
+      <button id="btnViewRoom" class="pv-btn is-accent" type="button">ดูห้องผู้จัดการ</button>
+      <button id="btnDeluxe" class="pv-btn" type="button">ลองชุดท็อป</button>
+    </div>
+  </div>
+
+  <div class="phone-frame">
+    <main id="game">
+      <section id="stage"></section>
+
+      <!-- Counter View with clickable Manager's Private Door -->
+      <div id="counterModal" class="counter-modal" hidden>
+        <section class="counter-card">
+          <header class="counter-top" data-mode="guest">
+            <span class="counter-queue">
+              <img src="../assets/ui/hotel.svg" alt="">
+              <span>เคาน์เตอร์เช็กอิน · แตะประตูขวาเพื่อเข้าห้อง</span>
+            </span>
+          </header>
+          <div class="counter-stage">
+            <img id="cBg" class="counter-layer bg" alt="">
+            <div class="counter-actor"><img id="cPortrait" class="actor-portrait" alt=""></div>
+            <button id="openRoomFromCounter" class="counter-door-btn" type="button" aria-label="เข้าห้องพักผู้จัดการ">
+              <span class="counter-door-tag">ห้องผู้จัดการ</span>
+            </button>
+            <img id="cFg" class="counter-layer fg" alt="">
+          </div>
+          <div class="counter-body">
+            <p class="counter-speech">“ด้านขวาหลังเคาน์เตอร์คือประตูเข้าห้องส่วนตัวของเรา ลองแตะที่บานประตูเพื่อพลิกหน้าสมุดเข้าไปแต่งห้องได้เลย!”</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Manager's Private Room Modal -->
+      <div id="managerRoomModal" class="counter-modal" hidden>
+        <section class="mroom-card counter-card">
+          <header class="counter-top" data-mode="guest">
+            <span class="counter-queue">
+              <img src="../assets/ui/hotel.svg" alt="">
+              <span>ห้องพักผู้จัดการ</span>
+            </span>
+            <div class="counter-top-actions">
+              <button id="backToCounter" class="counter-quick-btn" type="button">กลับเคาน์เตอร์</button>
+            </div>
+          </header>
+
+          <div class="mroom-stage">
+            <img id="mroomImg" class="mroom-stage-img" alt="ห้องพักผู้จัดการ">
+            <button id="mroomDressBtn" class="mroom-dress-btn" type="button">แต่งตัว</button>
+          </div>
+
+          <div class="mroom-body">
+            <div id="mroomBuffs" class="mroom-buffs"></div>
+            <p id="mroomQuip" class="mroom-quip">“หลบแขกมาพักหายใจสักแป๊บ · ห้ามผีเคาะตอนหลับ”</p>
+            <div id="mroomTabs" class="mroom-tabs" role="tablist"></div>
+            <div id="mroomGrid" class="mroom-grid"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { counterSceneUrls } from '../src/art/counter.js';
+    import { managerPortraitUrl } from '../src/art/manager.js';
+    import { managerRoomUrl, managerItemThumbUrl, DEFAULT_EQUIPPED } from '../src/art/manager-room.js';
+    import { createPageFlip } from '../engine/pageflip.js';
+
+    const SLOT_LABELS = { wall: 'ผนัง', desk: 'โต๊ะ', lamp: 'โคมไฟ', corner: 'มุมพัก', shelf: 'ชั้นโชว์' };
+    const pf = createPageFlip();
+    const data = await fetch('../data/manager_room.json').then((r) => r.json());
+
+    // Counter backdrop + foreground + manager portrait
+    const cUrls = counterSceneUrls('guest');
+    document.getElementById('cBg').src = cUrls.bg;
+    document.getElementById('cFg').src = cUrls.fg;
+    document.getElementById('cPortrait').src = managerPortraitUrl({ gender: 'f', hair: 'bob', outfit: 'vest' }, 'neutral');
+
+    let activeSlot = 'wall';
+    const equipped = { ...DEFAULT_EQUIPPED };
+    const owned = new Set(data.items.filter((i) => i.starter || !i.unlockBy).map((i) => i.id));
+    // Unlock first 2 unlocked showcase pieces for rich preview
+    owned.add('wall_wine'); owned.add('desk_vintage'); owned.add('corner_blackcat'); owned.add('shelf_ghost_plush');
+
+    function formatBuff(b = {}) {
+      const parts = [];
+      if (b.moneyPct) parts.push(`+${Math.round(b.moneyPct * 100)}% เงิน`);
+      if (b.fearPct) parts.push(`+${Math.round(b.fearPct * 100)}% กลัว`);
+      if (b.viralTipPct) parts.push(`+${Math.round(b.viralTipPct * 100)}% ทิป`);
+      if (b.staminaRegen) parts.push(`+${b.staminaRegen} แรงผี`);
+      return parts.join(' · ') || 'ของเริ่มต้น';
+    }
+
+    function renderRoom(pop = false) {
+      const img = document.getElementById('mroomImg');
+      img.src = managerRoomUrl(equipped);
+      if (pop) {
+        img.classList.remove('is-pop');
+        void img.offsetWidth;
+        img.classList.add('is-pop');
+      }
+
+      // Sum active buffs (additive with hard caps)
+      const totals = { moneyPct: 0, fearPct: 0, viralTipPct: 0, staminaRegen: 0 };
+      for (const slot of data.slots) {
+        const it = data.items.find((x) => x.id === equipped[slot]);
+        if (!it?.buff) continue;
+        for (const k of Object.keys(totals)) totals[k] += it.buff[k] || 0;
+      }
+      document.getElementById('mroomBuffs').innerHTML = `
+        <span class="mroom-buff-pill is-money">เงิน +${Math.min(12, Math.round(totals.moneyPct * 100))}%</span>
+        <span class="mroom-buff-pill is-fear">กลัว +${Math.min(12, Math.round(totals.fearPct * 100))}%</span>
+        <span class="mroom-buff-pill is-tip">ทิป +${Math.min(8, Math.round(totals.viralTipPct * 100))}%</span>
+        <span class="mroom-buff-pill is-regen">ฟื้นแรงผี +${Math.min(10, totals.staminaRegen)}</span>
+      `;
+
+      // Render 5 slot tabs
+      const tabsEl = document.getElementById('mroomTabs');
+      tabsEl.innerHTML = data.slots.map((s) => `
+        <button class="mroom-tab ${s === activeSlot ? 'is-active' : ''}" data-slot="${s}" type="button" aria-selected="${s === activeSlot}">${SLOT_LABELS[s]}</button>
+      `).join('');
+
+      // Render 4 items for active slot
+      const gridEl = document.getElementById('mroomGrid');
+      const list = data.items.filter((x) => x.slot === activeSlot);
+      gridEl.innerHTML = list.map((it) => {
+        const isEq = equipped[activeSlot] === it.id;
+        const isOwn = owned.has(it.id);
+        const locked = !isOwn && Boolean(it.unlockBy);
+        const btnCls = isEq ? 'is-active' : isOwn ? 'is-equip' : '';
+        const btnText = isEq ? 'ใช้งานอยู่' : isOwn ? 'เลือกใช้' : locked ? 'ล็อกอยู่' : `ซื้อ ${it.cost.toLocaleString()}`;
+        return `
+          <article class="mroom-item ${isEq ? 'is-equipped' : ''} ${locked ? 'is-locked' : ''}">
+            <div class="mroom-item-top">
+              <img class="mroom-thumb" src="${managerItemThumbUrl(it.id)}" alt="">
+              <div class="mroom-item-meta">
+                <span class="mroom-item-name">${it.label}</span>
+                <span class="mroom-item-buff">${formatBuff(it.buff)}</span>
+              </div>
+            </div>
+            <p class="mroom-item-desc">${locked ? (it.unlockHint || it.desc) : it.desc}</p>
+            <button class="mroom-action-btn ${btnCls}" data-buy="${it.id}" type="button" ${locked ? 'disabled' : ''}>${btnText}</button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('mroomTabs').onclick = (e) => {
+      const btn = e.target.closest('[data-slot]');
+      if (!btn) return;
+      activeSlot = btn.dataset.slot;
+      renderRoom(false);
+      pf.flipIn(document.getElementById('mroomGrid'), { tier: 'tab', dir: 'forward' });
+    };
+    document.getElementById('mroomGrid').onclick = (e) => {
+      const btn = e.target.closest('[data-buy]');
+      if (!btn || btn.disabled) return;
+      const id = btn.dataset.buy;
+      owned.add(id);
+      equipped[activeSlot] = id;
+      renderRoom(true);
+    };
+
+    function showCounter() {
+      document.getElementById('managerRoomModal').hidden = true;
+      document.getElementById('counterModal').hidden = false;
+      pf.flipIn(document.querySelector('#counterModal .counter-card'), { tier: 'card', dir: 'back' });
+    }
+    function showRoom() {
+      document.getElementById('counterModal').hidden = true;
+      document.getElementById('managerRoomModal').hidden = false;
+      renderRoom(false);
+      pf.flipIn(document.querySelector('#managerRoomModal .mroom-card'), { tier: 'full', dir: 'forward' });
+    }
+
+    document.getElementById('btnViewCounter').onclick = showCounter;
+    document.getElementById('btnViewRoom').onclick = showRoom;
+    document.getElementById('openRoomFromCounter').onclick = showRoom;
+    document.getElementById('backToCounter').onclick = showCounter;
+    document.getElementById('btnDeluxe').onclick = () => {
+      Object.assign(equipped, {
+        wall: 'wall_mulberry',
+        desk: 'desk_executive',
+        lamp: 'lamp_chandelier',
+        corner: 'corner_blackcat',
+        shelf: 'shelf_ng_trophy',
+      });
+      data.items.forEach((i) => owned.add(i.id));
+      showRoom();
+    };
+
+    const mode = new URLSearchParams(location.search).get('view');
+    if (mode === 'counter') showCounter();
+    else if (mode === 'deluxe') document.getElementById('btnDeluxe').click();
+    else showRoom();
+  </script>
+</body>
+</html>

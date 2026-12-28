@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "skipLabel": "ข้าม",
+  "continueLabel": "กลับไปดูโรงแรม",
+  "ngPlusLabel": "เปิดสมุดรอบใหม่ (NG+)",
+  "endings": {
+    "ending_partners": {
+      "id": "ending_partners",
+      "title": "หุ้นส่วนตลอดกาล",
+      "subtitle": "เงินถึง ความกลัวถึง หนี้หมด แต่ธุรกิจเพิ่งเริ่ม",
+      "slides": [
+        {
+          "id": "ep_partners_1",
+          "sceneKey": "epilogue_partners",
+          "speaker": "เจ้าหนี้ปีศาจ",
+          "mood": "smug",
+          "text": "ครบ 5 ล้านทั้งเงินทั้งความกลัว สัญญาขาดแล้ว ไปได้... เดี๋ยวนะ เจ้ากางแบบแปลนอะไรหน้าเตาผิง",
+          "nextLabel": "พลิกหน้า ▸",
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        },
+        {
+          "id": "ep_partners_2",
+          "sceneKey": "epilogue_partners",
+          "speaker": "เจ้าหนี้ปีศาจ",
+          "mood": "hyped",
+          "text": "เปิดสาขา 2 แล้วแบ่งกำไรครึ่ง ๆ? แก๊งผีข้างหลังพยักหน้ากันใหญ่เลย... เอ้า เอาปากกามา คราวนี้ข้าขออ่านก่อนเซ็น!",
+          "nextLabel": "ปิดสมุดบัญชี",
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "stamp_thud" }
+        }
+      ],
+      "ngPlusTease": "ถ้าอยากลองเปิดสาขาใหม่แบบเร็วกว่าเดิม สมุดสัญญาเล่มหน้าข้าแถมพลังพิเศษให้ด้วยนะ"
+    },
+    "ending_tycoon": {
+      "id": "ending_tycoon",
+      "title": "เจ้าสัวโรงแรมผี",
+      "subtitle": "เงินหนากว่าความหลอน ซื้อสัญญาคืนด้วยเงินสด",
+      "slides": [
+        {
+          "id": "ep_tycoon_1",
+          "sceneKey": "epilogue_tycoon",
+          "speaker": "เจ้าหนี้ปีศาจ",
+          "mood": "shock",
+          "text": "เอาเงินสดมาฟาดโต๊ะซื้อสัญญาคืนเฉยเลย? ข้าควรจะโกรธนะ... แต่ขอนับแบงก์ก่อน เยอะชะมัด",
+          "nextLabel": "พลิกหน้า ▸",
+          "juice": { "anim": "shake", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "id": "ep_tycoon_2",
+          "sceneKey": "epilogue_tycoon",
+          "speaker": "เจ้าหนี้ปีศาจ",
+          "mood": "calm",
+          "text": "ป้ายห้าดาวทองอร่าม คิวจองเต็มข้ามปี ยินดีด้วยเจ้าสัว... ว่าแต่เครือโรงแรมใหม่รับปีศาจตกงานสักตำแหน่งไหม",
+          "nextLabel": "ปิดสมุดบัญชี",
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "stamp_thud" }
+        }
+      ],
+      "ngPlusTease": "รวยแล้วอย่าเพิ่งเบื่อ รอบหน้าลองปั้นยอดหลอนแข่งกับเงินดูไหม ข้ามีรางวัลลับรออยู่"
+    },
+    "ending_hell_manager": {
+      "id": "ending_hell_manager",
+      "title": "ผู้จัดการขุมนรก",
+      "subtitle": "หลอนจนคนทั้งเมืองไม่กล้าเดินผ่าน นรกยังต้องยกนิ้ว",
+      "slides": [
+        {
+          "id": "ep_hell_1",
+          "sceneKey": "epilogue_hell_manager",
+          "speaker": "เจ้าหนี้ปีศาจ",
+          "mood": "hyped",
+          "text": "ยอดหลอนล้นตึกจนไม่มีใครกล้าเดินผ่านหน้าโรงแรม งดงามมาก... ข้าน้ำตาจะไหล",
+          "nextLabel": "พลิกหน้า ▸",
+          "juice": { "anim": "popup_open", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "id": "ep_hell_2",
+          "sceneKey": "epilogue_hell_manager",
+          "speaker": "เจ้าหนี้ปีศาจ",
+          "mood": "smug",
+          "text": "ขอแต่งตั้งเจ้าเป็นผู้จัดการขุมนรกสาขาโลกมนุษย์ เงินเดือนไม่มี วันลาไม่มี แต่กาแฟข้าชงเสิร์ฟเองทุกเช้าเลยนะ",
+          "nextLabel": "ปิดสมุดบัญชี",
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        }
+      ],
+      "ngPlusTease": "เก้าอี้ผู้จัดการนรกยังว่างอีกหลายรอบ ถ้ากดเริ่มใหม่รอบหน้า ข้าจะยอมเผยชื่อจริงให้ฟังก็แล้วกัน"
+    }
+  }
+}

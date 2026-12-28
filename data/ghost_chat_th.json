@@ -1,0 +1,1797 @@
+{
+  "version": 1,
+  "chats": [
+    {
+      "id": "ghost_basic_normal",
+      "ghostType": "ghost_basic",
+      "trigger": "normal",
+      "mood": "calm",
+      "speakerName": "บิลลี่",
+      "text": "คืนนี้ผมพร้อมแล้วครับ จะให้ไปแอบหลอกห้องไหนดี",
+      "choices": [
+        {
+          "label": "ปลุกใจให้ลุยเลย",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ได้เลยครับ คืนนี้ผมจะร้องแฮ่ให้สุดเสียง",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.25, "staminaDelta": -10 },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ย้ายชั้นประจำ",
+          "hint": "สลับชั้นที่ไปหลอก",
+          "tone": "rest",
+          "reply": "รับทราบครับ เดี๋ยวผมลอยขึ้นไปรอชั้นนั้นเลย",
+          "replyMood": "happy",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ฝึกท่าหลอกเพิ่ม",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "เย้! ผมจะได้ฝึกสะบัดผ้าคลุมท่าใหม่แล้ว",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "stamp_thud" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_basic_tired",
+      "ghostType": "ghost_basic",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "บิลลี่",
+      "text": "ผ้าคลุมผมเริ่มตกแล้วครับ หอบแฮ่กเลย ขอพักสักคืนได้ไหม",
+      "choices": [
+        {
+          "label": "ให้พักคืนนี้",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "ขอบคุณครับ เดี๋ยวผมไปพับผ้าคลุมนอนก่อนนะ",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "ฮึบอีกคืนนะ",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ฮือ ก็ได้ครับ แต่พรุ่งนี้ขอพักจริง ๆ นะ",
+          "replyMood": "tired",
+          "effect": { "action": "boost", "fearMult": 1.2, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ฝึกเพิ่มพลัง",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "อัปเวลแล้วรู้สึกมีแรงขึ้นมานิดหนึ่งครับ",
+          "replyMood": "calm",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_basic_resting",
+      "ghostType": "ghost_basic",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "บิลลี่",
+      "text": "กำลังงีบใต้ผ้าคลุมสบายเลยครับ มีงานด่วนให้ผมช่วยไหม",
+      "choices": [
+        {
+          "label": "ปลุกมาลุยเลย",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "ตื่นแล้วครับ! พร้อมไปโบกผ้าคลุมแล้ว",
+          "replyMood": "hyped",
+          "effect": { "action": "wake" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "ghost_wake" }
+        },
+        {
+          "label": "นอนต่ออีกหน่อย",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "ขอบคุณครับ ฝันดีนะเจ้านาย...",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "แอบฝึกท่าเบา ๆ",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "นอนฝึกทำเสียงผีไปด้วยก็ได้ครับ สบายมาก",
+          "replyMood": "calm",
+          "effect": { "action": "train" },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_basic_holiday",
+      "ghostType": "ghost_basic",
+      "trigger": "holiday",
+      "mood": "hyped",
+      "speakerName": "บิลลี่",
+      "text": "โอ้โห วันหยุดยาวคนเต็มตึกเลยครับ ผมตื่นเต้นจัง",
+      "choices": [
+        {
+          "label": "ลุยโอทีเต็มสูบ",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "จัดไปครับ! คืนนี้จะหลอกให้จำยันวันทำงานเลย",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.3, "staminaDelta": -10 },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ย้ายไปชั้นคนเยอะ",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "ได้เลยครับ เดี๋ยวผมไปดักหน้าห้องนั้นเอง",
+          "replyMood": "happy",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ให้พักเก็บแรงก่อน",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "อ้าว ให้พักเหรอครับ งั้นเดี๋ยวพรุ่งนี้ผมลุยแทนนะ",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_mid_normal",
+      "ghostType": "ghost_mid",
+      "trigger": "normal",
+      "mood": "sassy",
+      "speakerName": "มาดามเวลเว็ต",
+      "text": "คืนนี้แขกหน้าใหม่เยอะดีนะยะ จะให้ชั้นเดินโถงชั้นไหนดี",
+      "choices": [
+        {
+          "label": "ขอโชว์ชุดใหญ่",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "พูดถูกใจ เดี๋ยวมาดามเดินกรีดเล็บให้สะดุ้งทั้งชั้น",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.25, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "สลับชั้นเดิน",
+          "hint": "ย้ายชั้นประจำ",
+          "tone": "rest",
+          "reply": "ชั้นไหนก็ได้ ขอแขกขี้ตกใจหน่อยแล้วกัน",
+          "replyMood": "sassy",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "เพิ่มสวัสดิการฝึก",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "เออ แบบนี้สิเจ้านายในฝัน เดี๋ยวหลอกให้คุ้มเลย",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_mid_tired",
+      "ghostType": "ghost_mid",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "มาดามเวลเว็ต",
+      "text": "หลอกติดกันหลายคืนแล้วนะยะ เสียงแหบหมดแล้ว เอาไงดี",
+      "choices": [
+        {
+          "label": "ให้มาดามพักคืนนี้",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "ค่อยยังชั่ว พรุ่งนี้เดี๋ยวจัดหนักคืนให้",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "ขออีกคืนนะมาดาม",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ใช้งานหนักกว่าปีศาจอีกนะยะ อะ คืนเดียวพอ",
+          "replyMood": "sassy",
+          "effect": { "action": "boost", "fearMult": 1.25, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "อัปเวลเอาใจมาดาม",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "หึ แกล้งเอาของมาล่อนะ แต่ก็ได้ ถือว่าหายเหนื่อย",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_mid_resting",
+      "ghostType": "ghost_mid",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "มาดามเวลเว็ต",
+      "text": "กำลังมาส์กหน้าพักเสียงอยู่เลย มีเรื่องด่วนเหรอยะ",
+      "choices": [
+        {
+          "label": "ปลุกมาช่วยด่วน",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "แหม ขัดจังหวะตลอด เดี๋ยวเช็ดหน้าแล้วไปเลยก็ได้",
+          "replyMood": "sassy",
+          "effect": { "action": "wake" },
+          "juice": { "anim": "bounce", "fx": "alert_pop", "sfx": "ghost_wake" }
+        },
+        {
+          "label": "พักต่อให้เต็มที่",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "ดีมาก อย่าเพิ่งมากวนก่อนเสียงกลับมาล่ะ",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "ย้ายชั้นรอไว้ก่อน",
+          "hint": "สลับชั้นประจำ",
+          "tone": "money",
+          "reply": "จองชั้นไว้ให้แล้วนะ ตื่นเมื่อไหร่มาดามไปลงงานทันที",
+          "replyMood": "calm",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_mid_holiday",
+      "ghostType": "ghost_mid",
+      "trigger": "holiday",
+      "mood": "sassy",
+      "speakerName": "มาดามเวลเว็ต",
+      "text": "วันหยุดคนอื่นเขาเที่ยวกัน ส่วนผีอย่างชั้นต้องทำโอทีเหรอยะ",
+      "choices": [
+        {
+          "label": "จัดหนักรับหยุดยาว",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "เอาสิยะ ไหน ๆ ก็ไม่ได้หยุด งั้นแขกก็อย่านอนเหมือนกัน",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.3, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้มาดามลาพักร้อน",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "จริงเหรอ! น่ารักที่สุด เดี๋ยวกลับมาลุยให้สองเท่า",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "bounce", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "จ่ายโบนัสอัปเวล",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "มีโบนัสหยุดยาวแบบนี้ค่อยคุยกันรู้เรื่องหน่อย",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_boss_normal",
+      "ghostType": "ghost_boss",
+      "trigger": "normal",
+      "mood": "calm",
+      "speakerName": "ลอร์ดเกรฟ",
+      "text": "ค่ำคืนนี้เงียบสงบดีนัก เจ้าอยากให้ข้าขึ้นไปเยือนชั้นใด",
+      "choices": [
+        {
+          "label": "เชิญปล่อยออร่า",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ย่อมได้ คืนนี้แขกทั้งชั้นจะรู้ว่าหนาวถึงกระดูกคืออะไร",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.3, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เปลี่ยนชั้นประจำ",
+          "hint": "สลับชั้นที่ไปหลอก",
+          "tone": "rest",
+          "reply": "ตามประสงค์ ข้าจะไปยืนรอที่ปลายทางเดินชั้นนั้น",
+          "replyMood": "calm",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ถวายพลังฝึกเพิ่ม",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "พลังเก่าแก่ของข้าตื่นขึ้นอีกขั้นแล้ว ดีมาก",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_boss_tired",
+      "ghostType": "ghost_boss",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "ลอร์ดเกรฟ",
+      "text": "ไอเย็นของข้าเริ่มอ่อนลงแล้ว ควรกลับห้องใต้ดินไปจำศีลสักคืน",
+      "choices": [
+        {
+          "label": "เชิญท่านพักผ่อน",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "เจ้าช่างรู้กาลเทศะ ข้าจะพักให้เต็มอิ่มแล้วกลับมา",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "รบกวนอีกคืนนะ",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "มนุษย์หนอมนุษย์... เห็นแก่ความขยัน ข้าจะช่วยอีกคืน",
+          "replyMood": "calm",
+          "effect": { "action": "boost", "fearMult": 1.2, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เติมพลังอัปเลเวล",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "อืม พลังนี้พอประคองจิตวิญญาณข้าได้บ้าง",
+          "replyMood": "calm",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_boss_resting",
+      "ghostType": "ghost_boss",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "ลอร์ดเกรฟ",
+      "text": "ข้ากำลังจำศีลอยู่ใต้ดิน เจ้ามีกิจอันใดถึงมาเรียก",
+      "choices": [
+        {
+          "label": "เชิญท่านตื่นลุยงาน",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "ถึงเวลาแล้วสินะ ข้าจะขึ้นไปต้อนรับแขกเดี๋ยวนี้",
+          "replyMood": "hyped",
+          "effect": { "action": "wake" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "ghost_wake" }
+        },
+        {
+          "label": "เชิญจำศีลต่อ",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "ดี อย่าให้เสียงแขกข้างบนรบกวนข้าก็พอ",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "กำหนดชั้นรอไว้",
+          "hint": "สลับชั้นประจำ",
+          "tone": "money",
+          "reply": "ข้าจำชั้นนั้นไว้แล้ว ตื่นเมื่อใดจะไปทันที",
+          "replyMood": "calm",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_boss_holiday",
+      "ghostType": "ghost_boss",
+      "trigger": "holiday",
+      "mood": "hyped",
+      "speakerName": "ลอร์ดเกรฟ",
+      "text": "แขกมนุษย์แห่มาแน่นตึกเช่นนี้ นาน ๆ จะมีงานเลี้ยงเสียงกรี๊ดที",
+      "choices": [
+        {
+          "label": "เชิญท่านจัดเต็ม",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ฮ่า ๆ เตรียมตัวฟังเสียงประสานจากทุกห้องได้เลย",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.3, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "สลับชั้นรับแขก",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "เลือกได้เหมาะเจาะ ข้าจะไปต้อนรับด้วยตัวเอง",
+          "replyMood": "happy",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ให้ท่านพักหลบคน",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "คนเยอะเกินไปจริง ๆ ข้าขอลงไปจิบชาใต้ดินก่อน",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_musicbox_normal",
+      "ghostType": "ghost_musicbox",
+      "trigger": "normal",
+      "mood": "hyped",
+      "speakerName": "เมโลดี้",
+      "text": "ติ๊งหน่อง~ คืนนี้มาเล่นซ่อนแอบกับแขกชั้นไหนดีน้า",
+      "choices": [
+        {
+          "label": "ไขลานให้สุดเลย",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "เย้! เดี๋ยวเล่นเพลงตีสามให้แขกเด้งตกเตียงเลย",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.25, "staminaDelta": -10 },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ย้ายชั้นไปเล่น",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "โอเคเลย เดี๋ยวหนูลากกล่องเพลงขึ้นไปรอชั้นนั้นนะ",
+          "replyMood": "happy",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ฝึกเพลงหลอนใหม่",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "ได้เพลงใหม่แล้ว! คราวนี้เสียงหลอนกว่าเดิมสองเท่า",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "stamp_thud" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_musicbox_tired",
+      "ghostType": "ghost_musicbox",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "เมโลดี้",
+      "text": "ลานหนูจะหมดแล้ว... เสียงเพลงเริ่มยานเป็นเทปยืดแล้วน้า",
+      "choices": [
+        {
+          "label": "ปิดกล่องให้พัก",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "ขอบคุณน้า เดี๋ยวหลับปุ๋ยในกล่องก่อน พรุ่งนี้เจอกัน",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "ช่วยไขลานอีกนิด",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ฮือ เสียงยาน ๆ ก็หลอนไปอีกแบบเนอะ เดี๋ยวลุยต่อก็ได้",
+          "replyMood": "tired",
+          "effect": { "action": "boost", "fearMult": 1.2, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "หยอดน้ำมันอัปเวล",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "ลื่นปรื๊ดเลย! กลับมาหมุนติ้วได้อีกแล้ว",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_musicbox_resting",
+      "ghostType": "ghost_musicbox",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "เมโลดี้",
+      "text": "หนูนอนกล่อมตัวเองในกล่องอยู่ มีใครเรียกเหรอ",
+      "choices": [
+        {
+          "label": "เปิดกล่องปลุกลุย",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "ปิ๊ง! ตื่นแล้ว พร้อมไปเคาะประตูแล้วจ้า",
+          "replyMood": "hyped",
+          "effect": { "action": "wake" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "ghost_wake" }
+        },
+        {
+          "label": "หลับต่อให้เต็มที่",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "งั้นปิดฝาให้หนูเบา ๆ นะ... คร่อก",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "ย้ายชั้นรอไว้",
+          "hint": "สลับชั้นประจำ",
+          "tone": "money",
+          "reply": "จำไว้แล้ว ตื่นมาเดี๋ยวไปเล่นชั้นนั้นเลย",
+          "replyMood": "calm",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_musicbox_holiday",
+      "ghostType": "ghost_musicbox",
+      "trigger": "holiday",
+      "mood": "hyped",
+      "speakerName": "เมโลดี้",
+      "text": "คนมาเยอะเหมือนงานวัดเลย! ขอเปิดคอนเสิร์ตหลอนทั้งคืนนะ",
+      "choices": [
+        {
+          "label": "เปิดคอนเสิร์ตเลย",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "จัดเต็ม! คืนนี้ไม่มีแขกคนไหนได้หลับแน่",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.3, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "สลับชั้นไปแกล้ง",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "ไปชั้นนั้นก็ได้ แขกเยอะดีน่าสนุก",
+          "replyMood": "happy",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "พักก่อนลานจะขาด",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "งือ ก็ได้ เดี๋ยวพรุ่งนี้ค่อยมาเล่นใหม่นะ",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_doll_normal",
+      "ghostType": "ghost_doll",
+      "trigger": "normal",
+      "mood": "calm",
+      "speakerName": "ดอลลี่",
+      "text": "...มองตาฉันสิ คืนนี้จะให้ไปนั่งจ้องปลายเตียงห้องไหน",
+      "choices": [
+        {
+          "label": "จ้องไม่ต้องกะพริบ",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "...รับทราบ ฉันไม่เคยกะพริบตาอยู่แล้ว",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.25, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ย้ายตู้ไปชั้นอื่น",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "...ไม่ต้องอุ้ม เดี๋ยวฉันเดินไปเองตอนไฟดับ",
+          "replyMood": "calm",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ขัดตาแก้วอัปเวล",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "...ตาใสขึ้นแล้ว แขกจะเห็นชัดขึ้นตอนตื่นกลางดึก",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_doll_tired",
+      "ghostType": "ghost_doll",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "ดอลลี่",
+      "text": "...ข้อต่อคอเริ่มฝืด หันหน้าตามแขกไม่ทันแล้ว ขอพัก",
+      "choices": [
+        {
+          "label": "ให้กลับเข้าตู้พัก",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "...ดี อย่าลืมล็อกตู้ด้วย เดี๋ยวแขกเปิดมาเจอ",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "นั่งนิ่งหลอกอีกคืน",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "...แค่ไปนั่งนิ่ง ๆ ก็พอใช่ไหม ได้",
+          "replyMood": "tired",
+          "effect": { "action": "boost", "fearMult": 1.2, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ซ่อมข้อต่ออัปเวล",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "...หันคอได้รอบทิศแล้ว ขอบใจ",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_doll_resting",
+      "ghostType": "ghost_doll",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "ดอลลี่",
+      "text": "...ฉันหลับอยู่ แต่ตาเปิดไว้นะ เรียกทำไม",
+      "choices": [
+        {
+          "label": "ปลุกไปเฝ้าห้อง",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "...ตื่นแล้ว เดี๋ยวไปนั่งรอหน้าประตูเลย",
+          "replyMood": "hyped",
+          "effect": { "action": "wake" },
+          "juice": { "anim": "bounce", "fx": "alert_pop", "sfx": "ghost_wake" }
+        },
+        {
+          "label": "นอนต่อในตู้เถอะ",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "...อืม ปิดไฟให้ด้วย",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "สลับชั้นไว้ก่อน",
+          "hint": "สลับชั้นประจำ",
+          "tone": "money",
+          "reply": "...จำชั้นนั้นไว้แล้ว",
+          "replyMood": "calm",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_doll_holiday",
+      "ghostType": "ghost_doll",
+      "trigger": "holiday",
+      "mood": "hyped",
+      "speakerName": "ดอลลี่",
+      "text": "...หยุดยาวแขกเยอะดี มีคนให้จ้องเต็มตึกเลย",
+      "choices": [
+        {
+          "label": "จ้องทุกห้องเลย",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "...จะเดินวนให้ครบทุกปลายเตียงเลย",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.3, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ย้ายไปดักชั้นบน",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "...ตกลง ฉันชอบชั้นที่แขกถือกล้อง",
+          "replyMood": "calm",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "พักหลบคนวุ่นวาย",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "...ก็ดี คนเยอะเสียงดังเกินไป",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_mirror_normal",
+      "ghostType": "ghost_mirror",
+      "trigger": "normal",
+      "mood": "sassy",
+      "speakerName": "มิร่า",
+      "text": "ส่องกระจกอยู่เหรอ... คืนนี้จะให้ฉันเลียนแบบแขกชั้นไหนดีล่ะ",
+      "choices": [
+        {
+          "label": "ยิ้มช้ากว่าตัวจริง",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "มุกโปรดเลย แขกเห็นทีไรทิ้งแปรงสีฟันวิ่งหนีทุกราย",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.3, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ย้ายบานกระจก",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "ชั้นไหนมีกระจกบานใหญ่ ฉันไปโผล่ได้หมดแหละ",
+          "replyMood": "sassy",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "เช็ดกระจกอัปพลัง",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "ใสแจ๋วเลย คราวนี้หลอกได้คมชัดระดับสี่เค",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_mirror_tired",
+      "ghostType": "ghost_mirror",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "มิร่า",
+      "text": "กระจกเริ่มขึ้นฝ้าแล้วนะ หลอกจนเงาฉันเบลอหมดแล้ว ขอพักที",
+      "choices": [
+        {
+          "label": "ให้พักเช็ดฝ้าก่อน",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "ขอบใจนะ พรุ่งนี้เงาจะกลับมาคมกริบเหมือนเดิม",
+          "replyMood": "happy",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "ฝ้าขึ้นก็ยิ่งหลอน",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "แหม หาเรื่องใช้งานเก่งจริง อะ เดี๋ยวเขียนข้อความบนฝ้าให้",
+          "replyMood": "sassy",
+          "effect": { "action": "boost", "fearMult": 1.2, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขัดเงาอัปเลเวล",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "อ๊ะ สว่างวาบเลย แบบนี้พอมีแรงไปหลอกต่อแล้ว",
+          "replyMood": "happy",
+          "effect": { "action": "train" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "bell_ding" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_mirror_resting",
+      "ghostType": "ghost_mirror",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "มิร่า",
+      "text": "กำลังแอบงีบหลังบานกระจกอยู่ จะให้โผล่ไปทักใครเหรอ",
+      "choices": [
+        {
+          "label": "ปลุกมาส่องแขกเลย",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "ได้สิ เดี๋ยวไปยิ้มหวานรอในห้องน้ำแขกเลย",
+          "replyMood": "hyped",
+          "effect": { "action": "wake" },
+          "juice": { "anim": "bounce", "fx": "sparkle", "sfx": "ghost_wake" }
+        },
+        {
+          "label": "พักต่อหลังกระจก",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "ดีเลย อย่าเอาผ้ามาคลุมกระจกฉันก็พอ",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        },
+        {
+          "label": "สลับชั้นรอไว้",
+          "hint": "สลับชั้นประจำ",
+          "tone": "money",
+          "reply": "ปักหมุดกระจกชั้นนั้นไว้แล้ว ตื่นแล้วเจอกัน",
+          "replyMood": "calm",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_mirror_holiday",
+      "ghostType": "ghost_mirror",
+      "trigger": "holiday",
+      "mood": "sassy",
+      "speakerName": "มิร่า",
+      "text": "หยุดยาวแขกชอบถ่ายรูปหน้ากระจกกันจัง เสร็จฉันหมดแน่คืนนี้",
+      "choices": [
+        {
+          "label": "โผล่ติดเฟรมทุกรูป",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "จัดให้! รับรองแขกซูมดูรูปแล้วมือถือร่วงทุกคน",
+          "replyMood": "hyped",
+          "effect": { "action": "boost", "fearMult": 1.3, "staminaDelta": -10 },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ย้ายไปชั้นแขกหรู",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "แขกวีไอพีชอบส่องกระจกที่สุด เดี๋ยวจัดให้เต็มที่",
+          "replyMood": "happy",
+          "effect": { "action": "cycle_floor" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        },
+        {
+          "label": "ให้พักไม่ต้องโผล่",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "แหม เสียดายช็อตเด็ด แต่พักเอาแรงไว้ก่อนก็ได้",
+          "replyMood": "calm",
+          "effect": { "action": "rest" },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "ghost_rest" }
+        }
+      ]
+    },
+    {
+      "id": "ghost_cat_normal",
+      "ghostType": "ghost_cat",
+      "trigger": "normal",
+      "mood": "sassy",
+      "speakerName": "มิดไนต์",
+      "text": "เมี้ยว... (คืนนี้ข้าว่าง จะให้ไปนั่งจ้องแขกชั้นไหนก็ว่ามา)",
+      "choices": [
+        {
+          "label": "จ้องให้หมอนร่วง",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "แง้ว! (จะจ้องจนแขกควักทิปให้เลิกจ้องเลย)",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.25,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "cash_burst",
+            "sfx": "bell_ding"
+          }
+        },
+        {
+          "label": "ย้ายที่นอนข้ามชั้น",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "เมี้ยว (ไปก็ได้ แต่ไปเพราะข้าอยากไปเองนะ)",
+          "replyMood": "sassy",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        },
+        {
+          "label": "ฝึกย่องแลกขนม",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "ครืด ๆ (ขนมใช้ได้ ข้าย่องเงียบกว่าเดิมแล้ว)",
+          "replyMood": "happy",
+          "effect": {
+            "action": "train"
+          },
+          "juice": {
+            "anim": "popup_open",
+            "fx": "sparkle",
+            "sfx": "stamp_thud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_cat_tired",
+      "ghostType": "ghost_cat",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "มิดไนต์",
+      "text": "แง... (ใช้ไปแปดชีวิตแล้ว เหลือชีวิตนี้ไว้นอนได้ไหม)",
+      "choices": [
+        {
+          "label": "เกาคางแล้วให้พัก",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "ครืด ๆ (เกาซ้ายอีกนิด... ดี ไปนอนละ)",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        },
+        {
+          "label": "ขออีกชีวิตนะ",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "แง้ว (จำหน้าไว้แล้ว พรุ่งนี้ข้าจะปัดแก้วเจ้าตก)",
+          "replyMood": "tired",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.2,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "alert_pop",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "ให้ปลาทูอัปเวล",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "เมี้ยว! (ปลาทูเหรอ ทำไมไม่พูดตั้งแต่แรก)",
+          "replyMood": "happy",
+          "effect": {
+            "action": "train"
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "sparkle",
+            "sfx": "bell_ding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_cat_resting",
+      "ghostType": "ghost_cat",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "มิดไนต์",
+      "text": "ครืด... (ข้านอนทับสมุดบัญชีอยู่ ห้ามขยับสมุดเด็ดขาด)",
+      "choices": [
+        {
+          "label": "เขย่าถุงขนมปลุก",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "เมี้ยว! (ได้ยินเสียงถุง ตื่นตั้งแต่เขย่าแรกแล้ว)",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "wake"
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "alert_pop",
+            "sfx": "ghost_wake"
+          }
+        },
+        {
+          "label": "ยอมให้นอนทับต่อ",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "ครืด ๆ (รู้หน้าที่ดี ข้าจะเลี้ยงเจ้าไว้อีกวัน)",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        },
+        {
+          "label": "ย้ายเบาะไปรอก่อน",
+          "hint": "สลับชั้นประจำ",
+          "tone": "money",
+          "reply": "เมี้ยว (วางเบาะไว้ตรงที่แขกสะดุดง่าย ๆ ล่ะ)",
+          "replyMood": "sassy",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "popup_open",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_cat_holiday",
+      "ghostType": "ghost_cat",
+      "trigger": "holiday",
+      "mood": "sassy",
+      "speakerName": "มิดไนต์",
+      "text": "เมี้ยว (คนแน่นตึก แปลว่าคนถือขนมก็แน่นตึกสินะ)",
+      "choices": [
+        {
+          "label": "กวาดทิปทั้งตึกเลย",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "แง้ว! (หลอกก่อน อ้อนทีหลัง ทิปไหลมาเอง)",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.3,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "cash_burst",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "ไปชั้นที่มีขนม",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "ฟุดฟิด... (ได้กลิ่นปลาหมึกแห้ง ชั้นนั้นแหละ)",
+          "replyMood": "happy",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        },
+        {
+          "label": "หลบเด็กดึงหางก่อน",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "แง (มีคนเข้าใจข้าสักที ขอขึ้นไปนอนบนตู้ก่อน)",
+          "replyMood": "calm",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_bellboy_normal",
+      "ghostType": "ghost_bellboy",
+      "trigger": "normal",
+      "mood": "happy",
+      "speakerName": "มิสเตอร์เบลล์",
+      "text": "สวัสดีครับผู้จัดการ คืนนี้ให้กระผมเสิร์ฟหัวที่ชั้นไหนดีครับ",
+      "choices": [
+        {
+          "label": "เสิร์ฟหัวถึงเตียง",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "รับทราบครับ จะเปิดฝาครอบตอนแขกหิวพอดี",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.25,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "sparkle",
+            "sfx": "bell_ding"
+          }
+        },
+        {
+          "label": "ย้ายไปดูแลชั้นอื่น",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "ได้ครับ ตัวไปทางบันได หัวขอขึ้นลิฟต์นะครับ",
+          "replyMood": "happy",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        },
+        {
+          "label": "อบรมบริการเพิ่ม",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "จดครบแล้วครับ ห้ามทำหัวหล่นใส่เท้าแขก",
+          "replyMood": "happy",
+          "effect": {
+            "action": "train"
+          },
+          "juice": {
+            "anim": "popup_open",
+            "fx": "sparkle",
+            "sfx": "stamp_thud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_bellboy_tired",
+      "ghostType": "ghost_bellboy",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "มิสเตอร์เบลล์",
+      "text": "ขออภัยครับ มือกระผมสั่นจนหัวกลิ้งตกถาดไปสองรอบแล้ว",
+      "choices": [
+        {
+          "label": "วางถาดแล้วไปพัก",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "ขอบพระคุณครับ พักคืนเดียวก็กลับมายิ้มได้แล้ว",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        },
+        {
+          "label": "แปะเทปแล้วลุยต่อ",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ครับ... ถ้าหัวหันผิดด้าน รบกวนสะกิดด้วยนะครับ",
+          "replyMood": "tired",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.2,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "alert_pop",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "แจกถาดกันลื่น",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "หนึบมากครับ คราวนี้จามแรงแค่ไหนหัวก็ไม่ตก",
+          "replyMood": "happy",
+          "effect": {
+            "action": "train"
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "sparkle",
+            "sfx": "bell_ding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_bellboy_resting",
+      "ghostType": "ghost_bellboy",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "มิสเตอร์เบลล์",
+      "text": "ตัวกระผมหลับอยู่ครับ แต่หัวยังรับเรื่องได้ มีอะไรให้ช่วยไหม",
+      "choices": [
+        {
+          "label": "กดกระดิ่งเรียกงาน",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "มาแล้วครับ! ขอเวลาตัววิ่งตามหัวสักครู่",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "wake"
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "sparkle",
+            "sfx": "ghost_wake"
+          }
+        },
+        {
+          "label": "ให้หัวได้หลับด้วย",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "ซาบซึ้งครับ งั้นหัวขอหนุนหมอนก่อนนะครับ",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        },
+        {
+          "label": "จองชั้นไว้ให้ก่อน",
+          "hint": "สลับชั้นประจำ",
+          "tone": "money",
+          "reply": "ลงสมุดเรียบร้อยครับ ตื่นแล้วจะรีบไปประจำที่",
+          "replyMood": "calm",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "popup_open",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_bellboy_holiday",
+      "ghostType": "ghost_bellboy",
+      "trigger": "holiday",
+      "mood": "hyped",
+      "speakerName": "มิสเตอร์เบลล์",
+      "text": "กระเป๋ากองท่วมล็อบบี้แล้วครับ กระผมหาหัวตัวเองไม่เจอเลย",
+      "choices": [
+        {
+          "label": "ส่งหัวไปกับกระเป๋า",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ยอดเยี่ยมครับ แขกเปิดซิปปุ๊บ ได้ยินเสียงทักปั๊บ",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.3,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "alert_pop",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "ไปช่วยชั้นคนแน่น",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "ไปเดี๋ยวนี้ครับ ถ้าเจอหัวแถวนี้ฝากส่งตามด้วย",
+          "replyMood": "happy",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        },
+        {
+          "label": "พักหาหัวก่อนเถอะ",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "เจอแล้วครับ อยู่ในตู้ของหาย งั้นขอพักเลยนะครับ",
+          "replyMood": "calm",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_maid_normal",
+      "ghostType": "ghost_maid",
+      "trigger": "normal",
+      "mood": "sassy",
+      "speakerName": "มิสซิสดัสตี้",
+      "text": "พื้นชั้นไหนฝุ่นเยอะบอกมา ตีสองป้าจะลากไม้กวาดไปเอง",
+      "choices": [
+        {
+          "label": "กวาดใต้เตียงเลย",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ได้ ใครหย่อนขาลงมา ป้าจะกวาดเท้าให้ด้วย",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.25,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "dust_mote",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "เปลี่ยนชั้นให้ป้า",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "ก็ดี ชั้นนี้สะอาดจนป้าไม่มีอะไรจะบ่นแล้ว",
+          "replyMood": "calm",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        },
+        {
+          "label": "ซื้อไม้กวาดใหม่ให้",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "ด้ามนี้ลากพื้นดังแกรกดี แขกใจแข็งก็สะดุ้ง",
+          "replyMood": "happy",
+          "effect": {
+            "action": "train"
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "sparkle",
+            "sfx": "bell_ding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_maid_tired",
+      "ghostType": "ghost_maid",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "มิสซิสดัสตี้",
+      "text": "หลังป้าจะหักแล้ว ถึงจะมองไม่เห็นหลังก็ปวดเป็นนะ",
+      "choices": [
+        {
+          "label": "ให้ป้าพักหลังก่อน",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "รู้จักคิด งั้นคืนนี้ใครทำหกก็เช็ดเองนะ",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        },
+        {
+          "label": "เหลืออีกชั้นเดียว",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "พูดแบบนี้มาสามคืนแล้ว ป้านับอยู่นะ",
+          "replyMood": "sassy",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.2,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "alert_pop",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "แปะยาหม่องอัปเวล",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "ค่อยยังชั่ว ทีนี้แขกได้กลิ่นก่อนเห็นป้าอีก",
+          "replyMood": "happy",
+          "effect": {
+            "action": "train"
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "sparkle",
+            "sfx": "bell_ding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_maid_resting",
+      "ghostType": "ghost_maid",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "มิสซิสดัสตี้",
+      "text": "ป้านั่งพักอยู่เก้าอี้ตัวนี้แหละ อย่าเพิ่งนั่งทับล่ะ",
+      "choices": [
+        {
+          "label": "ฟ้องว่าขนมหกพื้น",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "ห้องไหน! ป้าเพิ่งถูไปเมื่อวาน เดี๋ยวได้เห็นดีกัน",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "wake"
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "alert_pop",
+            "sfx": "ghost_wake"
+          }
+        },
+        {
+          "label": "ชงชาให้ป้านั่งต่อ",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "ชาอร่อยดี แต่วางแก้วให้มีที่รองด้วยนะ",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        },
+        {
+          "label": "ฝากไม้กวาดไว้ก่อน",
+          "hint": "สลับชั้นประจำ",
+          "tone": "money",
+          "reply": "วางพิงประตูไว้ แขกเห็นมันขยับเองก็ช่างเขา",
+          "replyMood": "calm",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "popup_open",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_maid_holiday",
+      "ghostType": "ghost_maid",
+      "trigger": "holiday",
+      "mood": "sassy",
+      "speakerName": "มิสซิสดัสตี้",
+      "text": "หยุดยาวทีไร ผ้าเช็ดตัวหายทุกที ปีนี้ป้าจะเฝ้าถึงหัวเตียง",
+      "choices": [
+        {
+          "label": "ทวงผ้าเช็ดตัวคืน",
+          "hint": "กลัว +30% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ดี ป้าจะยืนกระซิบนับผ้าข้างหูจนกว่าจะครบ",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.3,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "alert_pop",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "ไปคุมชั้นเลอะสุด",
+          "hint": "สลับชั้นประจำ",
+          "tone": "rest",
+          "reply": "ไป ป้าได้กลิ่นบะหมี่หกลอยมาจากชั้นนั้นแล้ว",
+          "replyMood": "sassy",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        },
+        {
+          "label": "ให้ป้าหยุดบ้าง",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "หยุดก็หยุด แต่กลับมาแล้วป้าจะตรวจทุกซอกเลย",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_devil_normal",
+      "ghostType": "ghost_devil",
+      "trigger": "normal",
+      "mood": "sassy",
+      "speakerName": "เคานต์เดบิต",
+      "text": "งวดนี้ฝั่งไหนยังขาด บอกมา เดี๋ยวข้าไปทวงให้",
+      "choices": [
+        {
+          "label": "ทวงให้หนักเลย",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "คืนนี้จ่ายเป็นเสียงกรี๊ดก็ได้ ข้าไม่รับโอน",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.25,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "sparkle",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "ย้ายชั้นประจำ",
+          "hint": "สลับชั้นที่ไปหลอก",
+          "tone": "rest",
+          "reply": "ได้ ข้าจดเลขห้องชั้นนั้นลงบัญชีแล้ว",
+          "replyMood": "calm",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        },
+        {
+          "label": "ฝึกวิชาทวงเพิ่ม",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "ดอกเบี้ยขึ้น ฝีมือข้าก็ขึ้นตาม",
+          "replyMood": "happy",
+          "effect": {
+            "action": "train"
+          },
+          "juice": {
+            "anim": "popup_open",
+            "fx": "sparkle",
+            "sfx": "bell_ding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_devil_tired",
+      "ghostType": "ghost_devil",
+      "trigger": "tired",
+      "mood": "tired",
+      "speakerName": "เคานต์เดบิต",
+      "text": "วิ่งทวงแขกเหนื่อยกว่านั่งรอเจ้าจ่ายส่วยตั้งเยอะ",
+      "choices": [
+        {
+          "label": "ไปพักเถอะ",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "ขอเบิกวันลาหนึ่งคืน… ห้ามคิดดอกข้านะ",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        },
+        {
+          "label": "ขออีกคืนนะ",
+          "hint": "กลัว +20% · ความอึด -10",
+          "tone": "fear",
+          "reply": "ก็ได้ แต่คืนนี้ข้าคิดค่าล่วงเวลา",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.2,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "sparkle",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "ฝึกวิชาทวงเพิ่ม",
+          "hint": "ใช้ความกลัว · อัปเลเวล",
+          "tone": "money",
+          "reply": "อืม ค่อยมีแรงเปิดสมุดบัญชีหน่อย",
+          "replyMood": "happy",
+          "effect": {
+            "action": "train"
+          },
+          "juice": {
+            "anim": "popup_open",
+            "fx": "sparkle",
+            "sfx": "bell_ding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_devil_resting",
+      "ghostType": "ghost_devil",
+      "trigger": "resting",
+      "mood": "calm",
+      "speakerName": "เคานต์เดบิต",
+      "text": "ข้าพักอยู่ หนี้ก็พักด้วยสักคืนแล้วกัน",
+      "choices": [
+        {
+          "label": "ตื่นมาทวงต่อ",
+          "hint": "กลับไปช่วยหลอกคืนนี้",
+          "tone": "fear",
+          "reply": "เอาสมุดบัญชีมา เคานต์เดบิตพร้อมทำงาน",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "wake"
+          },
+          "juice": {
+            "anim": "bounce",
+            "fx": "sparkle",
+            "sfx": "ghost_wake"
+          }
+        },
+        {
+          "label": "พักต่อเลย",
+          "hint": "พักฟื้นความอึดต่อ",
+          "tone": "rest",
+          "reply": "เจ้านายใจดีแบบนี้ นรกไม่เคยมีเลยแฮะ",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        },
+        {
+          "label": "ย้ายชั้นประจำ",
+          "hint": "สลับชั้นที่ไปหลอก",
+          "tone": "rest",
+          "reply": "จดไว้แล้ว ตื่นเมื่อไหร่ข้าไปชั้นนั้นทันที",
+          "replyMood": "calm",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghost_devil_holiday",
+      "ghostType": "ghost_devil",
+      "trigger": "holiday",
+      "mood": "hyped",
+      "speakerName": "เคานต์เดบิต",
+      "text": "แขกแน่นตึกขนาดนี้ มองไปทางไหนก็เห็นแต่ลูกหนี้เดินได้",
+      "choices": [
+        {
+          "label": "เก็บให้ครบทุกห้อง",
+          "hint": "กลัว +25% · ความอึด -10",
+          "tone": "fear",
+          "reply": "เข้าแถวไว้ ข้าทวงเรียงห้อง ไม่มีตกหล่น",
+          "replyMood": "hyped",
+          "effect": {
+            "action": "boost",
+            "fearMult": 1.25,
+            "staminaDelta": -10
+          },
+          "juice": {
+            "anim": "shake",
+            "fx": "sparkle",
+            "sfx": "stamp_thud"
+          }
+        },
+        {
+          "label": "ย้ายชั้นประจำ",
+          "hint": "สลับชั้นที่ไปหลอก",
+          "tone": "rest",
+          "reply": "ชั้นนั้นเสียงกรี๊ดเพราะดี ข้าย้ายไปเอง",
+          "replyMood": "calm",
+          "effect": {
+            "action": "cycle_floor"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "paper_flip"
+          }
+        },
+        {
+          "label": "พักหลบคนก่อน",
+          "hint": "พักฟื้นความอึด",
+          "tone": "rest",
+          "reply": "ก็ได้ แต่ห้ามใครแตะสมุดบัญชีข้านะ",
+          "replyMood": "happy",
+          "effect": {
+            "action": "rest"
+          },
+          "juice": {
+            "anim": "sway",
+            "fx": "dust_mote",
+            "sfx": "ghost_rest"
+          }
+        }
+      ]
+    }
+  ]
+}

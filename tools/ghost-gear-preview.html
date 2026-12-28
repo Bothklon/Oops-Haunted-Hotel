@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ของแต่งผี: ตัวอย่างภาพ</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="../src/game/ui.css"><link rel="stylesheet" href="../src/game/wardrobe.css">
+<style>
+body{background:#17152b;min-height:100vh}
+main.sheet{max-width:980px;margin:auto;padding:12px;display:grid;gap:10px}
+.items{grid-template-columns:repeat(4,1fr)}.ghosts{grid-template-columns:repeat(3,1fr)}.variants{grid-template-columns:repeat(9,1fr);max-width:1200px!important}
+.card{background:#f4ead8;border-radius:12px;padding:8px;text-align:center;line-height:1.5}
+.card .bg{display:flex;justify-content:center;align-items:center;gap:8px;background:#3a3158;border-radius:9px;padding:4px}
+.items .bg img{width:104px;height:104px}.ghosts .bg .bust{width:150px;height:165px}
+.phone{width:390px;height:760px;margin:auto;overflow:hidden}
+</style></head><body><div id="root"></div>
+<script type="module">
+// Art preview only. ?view=items | ghosts | variants | wardrobe. Skill lines are the Lead Programmer's draft.
+import { GHOST_GEAR_ART, GHOST_GEAR_IDS, dressedPortraitUrl, dressedGhostUrl, gearIconUrl } from '../src/art/ghost-gear.js';
+const T = { // name, skill line
+  head_butler: ['หมวกพ่อบ้าน', 'เรียกทิป (โบนัสเล็ก)'], head_nightcap: ['หมวกนอน', 'อึดทน (โบนัสเล็ก)'], head_detective: ['หมวกนักสืบ', 'จี้จุดอ่อน (โบนัสเล็ก)'], head_guard: ['หมวกยาม', 'เฝ้าชั้น (โบนัสเล็ก)'],
+  head_candlecrown: ['มงกุฎเทียน', 'เข้าธีมห้อง (โบนัสเล็ก)'], head_horns: ['เขาปีศาจ', 'ข่มขวัญ (โบนัสเล็ก)'], head_maestro: ['หมวกวาทยกร', 'เล่นเป็นทีม (โบนัสเล็ก)'], head_veil: ['ผ้าเจ้าสาว', 'หลอนสุดขีด (โบนัสเล็ก)'],
+  charm_bell: ['กระดิ่งทอง', 'ทิป +12%'], charm_coffee: ['กาแฟดำ', 'เสียแรง -3/คืน'], charm_magnifier: ['แว่นขยาย', 'ตรงจุดอ่อน +12%'], charm_keys: ['พวงกุญแจ', 'ชั้นประจำ +12%'],
+  charm_candelabra: ['เชิงเทียน', 'ห้องธีมตรงจุดอ่อน +10%'], charm_chains: ['โซ่ตรวน', 'ลดใจแข็ง 15%'], charm_baton: ['ไม้บาตอง', 'คอมโบ +10%'], charm_lantern: ['ตะเกียง', 'เพดานความกลัว +10%'],
+};
+const cfg = await (await fetch('../data/balance.json')).json();
+const LOOKS = [['ghost_basic', 0, 'head_nightcap', 'charm_coffee'], ['ghost_cat', 0, 'head_butler', 'charm_bell'], ['ghost_musicbox', 0, 'head_maestro', 'charm_baton'], ['ghost_mid', 0, 'head_veil', 'charm_lantern'], ['ghost_doll', 0, 'head_detective', 'charm_magnifier'], ['ghost_bellboy', 0, 'head_guard', 'charm_keys'], ['ghost_mirror', 0, 'head_candlecrown', 'charm_candelabra'], ['ghost_maid', 0, 'head_horns', 'charm_chains'], ['ghost_boss', 0, 'head_butler', 'charm_coffee']];
+const q = new URLSearchParams(location.search), view = q.get('view') || 'ghosts', root = document.getElementById('root');
+if (view === 'items') {
+  const from = Number(q.get('from')) || 0;
+  root.innerHTML = `<main class="sheet items">${GHOST_GEAR_IDS.slice(from, from + 16).map((id) => `<div class="card"><div class="bg"><img src="${gearIconUrl(id)}"></div><b>${T[id][0]}</b><br>${T[id][1]}</div>`).join('')}</main>`;
+} else if (view === 'ghosts') {
+  root.innerHTML = `<main class="sheet ghosts">${LOOKS.map(([id, v, head, charm]) => `<div class="card"><div class="bg"><img class="bust" src="${dressedPortraitUrl(id, v, 'happy', { head, charm })}"><img src="${dressedGhostUrl(id, v, { head, charm })}"></div><b>${cfg.ghosts[id].label}</b><br>${T[head][0]} + ${T[charm][0]}</div>`).join('')}</main>`;
+} else if (view === 'variants') { // every headwear on every ghost (bust), to catch bad anchors
+  const ids = Object.keys(cfg.ghosts), kind = q.get('slot') || 'head', v = Number(q.get('v')) || 0, small = q.get('small');
+  root.innerHTML = `<main class="sheet variants">${GHOST_GEAR_IDS.filter((i) => GHOST_GEAR_ART[i].slot === kind).flatMap((g) => ids.map((id) => `<div style="background:#4a3f6c;text-align:center"><img style="margin:auto" src="${small ? dressedGhostUrl(id, v, { [kind]: g }) : dressedPortraitUrl(id, v, 'calm', { [kind]: g })}" width="${small ? '' : 120}"></div>`)).join('')}</main>`;
+} else { // live try-on mock
+  const type = q.get('ghost') || 'ghost_mid', worn = { head: 'head_veil', charm: 'charm_lantern' };
+  let slot = q.get('slot') || 'head';
+  root.innerHTML = `<div class="phone wd"><div class="wd-stage"><div class="wd-name"><b>${cfg.ghosts[type].label}</b><small>ลองแต่งตัว</small></div><img class="wd-bust" alt=""><div class="wd-mini"><img alt=""><small>บนตึก</small></div></div><div class="wd-slots"></div><div class="wd-grid"></div><div class="wd-detail"></div></div>`;
+  const $ = (s) => root.querySelector(s), bust = $('.wd-bust');
+  $('.wd-slots').innerHTML = ['head', 'charm'].map((s) => `<button class="wd-slot" data-slot="${s}"></button>`).join('');
+  $('.wd-grid').innerHTML = Array.from({ length: 8 }, () => '<button class="wd-item"><img alt=""><span></span></button>').join(''); // 8 cells reused by both slots
+  const paint = () => {
+    bust.src = dressedPortraitUrl(type, 0, 'happy', worn); $('.wd-mini img').src = dressedGhostUrl(type, 0, worn);
+    for (const b of root.querySelectorAll('.wd-slot')) { const s = b.dataset.slot, id = worn[s]; b.setAttribute('aria-pressed', s === slot); b.innerHTML = `${id ? `<img src="${gearIconUrl(id)}" alt="">` : '<i></i>'}<span><small>${s === 'head' ? 'เครื่องหัว' : 'ของขลัง'}</small><b>${id ? T[id][0] : 'ว่าง'}</b></span>`; }
+    const ids = GHOST_GEAR_IDS.filter((i) => GHOST_GEAR_ART[i].slot === slot);
+    root.querySelectorAll('.wd-item').forEach((b, i) => { b.dataset.id = ids[i]; b.setAttribute('aria-pressed', worn[slot] === ids[i]); b.firstChild.src = gearIconUrl(ids[i]); b.lastChild.textContent = T[ids[i]][0]; });
+    const id = worn[slot];
+    $('.wd-detail').innerHTML = id ? `<b>${T[id][0]}</b><p>${T[id][1]}</p><button class="wd-go">ใส่ชิ้นนี้</button>` : '<b>ยังไม่ได้เลือก</b><p>แตะของด้านบนเพื่อลองใส่</p><button class="wd-go">ใช้ชุดนี้</button>';
+  };
+  root.addEventListener('click', (e) => {
+    const s = e.target.closest('.wd-slot'), it = e.target.closest('.wd-item');
+    if (s) slot = s.dataset.slot;
+    else if (it) { worn[slot] = worn[slot] === it.dataset.id ? undefined : it.dataset.id; bust.classList.remove('is-pop'); requestAnimationFrame(() => bust.classList.add('is-pop')); } else return;
+    paint();
+  });
+  paint();
+}
+document.body.dataset.ready = '1';
+</script></body></html>

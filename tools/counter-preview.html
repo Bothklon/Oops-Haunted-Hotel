@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Counter Design Preview — Oops! Haunted Hotel</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <link rel="stylesheet" href="../src/game/ui_phase1.css">
+  <link rel="stylesheet" href="../src/game/ui_counter.css">
+  <style>
+    .switcher {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px 0;
+      background: #161b33;
+    }
+    .switcher button {
+      min-height: 44px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: #2a2142;
+      color: #f4e8d0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .switcher button[aria-pressed="true"] {
+      background: #8c2f45;
+      box-shadow: inset 1px 1px 0 #d5788a;
+    }
+    .preview-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: radial-gradient(circle at 50% 25%, #3b3470, #161b33 75%);
+    }
+  </style>
+</head>
+<body>
+  <main id="game">
+    <div class="switcher" role="tablist">
+      <button id="tab-guest" type="button" aria-pressed="true">เคาน์เตอร์แขก</button>
+      <button id="tab-holiday" type="button" aria-pressed="false">วันหยุดยาว</button>
+      <button id="tab-ghost" type="button" aria-pressed="false">โต๊ะคุยผี</button>
+    </div>
+
+    <div class="preview-stage">
+      <div class="counter-modal">
+        <section class="counter-card">
+          <header id="cTop" class="counter-top" data-mode="guest">
+            <span class="counter-queue">
+              <img id="cQueueIcon" src="../assets/ui/hotel.svg" alt="">
+              <span id="cQueueText">คิวหน้าเคาน์เตอร์ 1/4</span>
+              <span id="cEventPill" class="counter-event-pill" hidden>หยุดยาว</span>
+            </span>
+            <div class="counter-top-actions">
+              <button id="cMoodBtn" class="counter-quick-btn" type="button">สลับหน้า</button>
+              <button id="cNext" class="counter-quick-btn" type="button">รับไว</button>
+            </div>
+          </header>
+
+          <div class="counter-stage">
+            <img id="cBg" class="counter-layer bg" alt="">
+            <div id="cActor" class="counter-actor">
+              <img id="cPortrait" class="actor-portrait" alt="">
+            </div>
+            <img id="cFg" class="counter-layer fg" alt="">
+          </div>
+
+          <div class="counter-body">
+            <div class="counter-speaker">
+              <span id="cName" class="counter-name"></span>
+              <span id="cBadge"></span>
+            </div>
+            <p id="cSpeech" class="counter-speech"></p>
+            <div id="cChoices" class="counter-choices"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { paperUrl } from '../src/art/pieces.js';
+    import { counterSceneUrls, guestPortraitUrl, ghostPortraitUrl, GUEST_MOODS, GHOST_MOODS } from '../src/art/counter.js';
+
+    document.documentElement.style.setProperty('--paper', `url(${paperUrl('#f4e8d0')})`);
+
+    const CASES = {
+      guest: {
+        mode: 'guest',
+        event: null,
+        queue: 'คิวหน้าเคาน์เตอร์ 1/4',
+        icon: '../assets/ui/hotel.svg',
+        name: 'คุณนิด (คนขวัญอ่อน)',
+        badgeHtml: '<span class="trait-chip" data-trait="sound"><img src="../assets/ui/trait-sound.svg" alt="">กลัวเสียง</span>',
+        actor: { type: 'guest', id: 'guest_timid', variant: 0, mood: 'nervous' },
+        speech: 'ขอห้องเงียบๆ หน่อยนะคะ หนูสะดุ้งง่าย ได้ยินเสียงก๊อกแก๊กแล้วนอนไม่หลับ',
+        choices: [
+          { cls: 'is-fear', label: 'ยัดห้องกล่องดนตรี', hint: 'ตรงจุดอ่อนเสียง · ความกลัว x1.4', icon: '../assets/ui/fear.svg', mood: 'shock', shake: true, reply: 'เอ๊ะ... ห้องนี้มันเงียบจริงใช่ไหมคะ ทำไมมีเสียงไขลาน!' },
+          { cls: 'is-money', label: 'จัดห้องมาตรฐานเงียบๆ', hint: 'ค่าห้อง +20% · หลอกยากขึ้นนิด', icon: '../assets/ui/coin.svg', mood: 'happy', reply: 'ขอบคุณมากค่ะ ค่อยอุ่นใจหน่อย' },
+          { cls: 'is-money', label: 'ขายแพ็กเกจกันผี', hint: 'ได้เงินสด +300 ทันที', icon: '../assets/ui/coin.svg', mood: 'suspicious', reply: 'มีแพ็กเกจนี้ด้วยเหรอคะ... ฟังดูแปลกๆ แต่เอาเลยค่ะ!' },
+        ],
+      },
+      holiday: {
+        mode: 'guest',
+        event: 'holiday',
+        queue: 'กรุ๊ปทัวร์ 1/2',
+        icon: '../assets/ui/hotel.svg',
+        name: 'ไกด์บอย (หัวหน้าทัวร์)',
+        badgeHtml: '<span class="trait-chip" data-trait="dark"><img src="../assets/ui/trait-dark.svg" alt="">เหมา 4 ห้อง</span>',
+        actor: { type: 'guest', id: 'guest_youtuber', variant: 0, mood: 'smug' },
+        speech: 'หยุดยาวโรงแรมอื่นเต็มหมดเลยครับ เหลือว่างกี่ห้องผมเหมาหมด 4 ห้องเลยได้ไหม',
+        choices: [
+          { cls: 'is-money', label: 'เหมาเต็มตึก 4 ห้อง', hint: 'ค่าห้อง +35% · ผีเหนื่อยไวขึ้น', icon: '../assets/ui/coin.svg', mood: 'happy', reply: 'เยี่ยมเลยครับ เดี๋ยวเรียกลูกทัวร์ลงรถเลย!' },
+          { cls: 'is-fear', label: 'ขายโปรทัวร์ท้าผี', hint: 'รับ 3 ห้อง · ความกลัว +40%', icon: '../assets/ui/fear.svg', mood: 'shock', shake: true, reply: 'มีกิจกรรมล่าท้าผีแถมด้วยเหรอ ลูกทัวร์กรี๊ดแน่!' },
+          { cls: 'is-rest', label: 'รับแค่ 2 ห้องพอ', hint: 'คุมคิวสบาย · ผีไม่ล้า', icon: '../assets/ui/rest.svg', mood: 'suspicious', reply: 'ได้เท่านี้ก็ยังดีครับ แต่ขอห้องดีๆ นะ' },
+        ],
+      },
+      ghost: {
+        mode: 'ghost',
+        event: null,
+        queue: 'โต๊ะคุยกับผี · ชั้น 2',
+        icon: '../assets/ui/ghost.svg',
+        name: 'เจ๊โถงทางเดิน (Lv.4)',
+        badgeHtml: '<span class="trait-chip" data-trait="mirror"><img src="../assets/ui/trait-mirror.svg" alt="">ถนัดกระจก</span>',
+        actor: { type: 'ghost', id: 'ghost_mid', variant: 1, mood: 'tired' },
+        speech: 'หลอกมาสามคืนติดแล้วนะยะ เสียงแหบหมดแล้ว คืนนี้จะให้เจ๊พักหรือเพิ่มค่าขนมดี',
+        choices: [
+          { cls: 'is-rest', label: 'ให้พักคืนนี้', hint: 'ความอึด 28% → ฟื้น +55%', icon: '../assets/ui/rest.svg', mood: 'happy', reply: 'ค่อยยังชั่ว พรุ่งนี้เดี๋ยวจัดหนักให้!' },
+          { cls: 'is-fear', label: 'ฝึกเพิ่มพลัง (Lv.5)', hint: 'ใช้ความกลัว · หลอกแรงขึ้น +24%', icon: '../assets/ui/fear.svg', mood: 'hyped', shake: true, reply: 'เออ แบบนี้สิค่อยมีแรงกรี๊ดหน่อย!' },
+          { cls: 'is-money', label: 'ย้ายไปเฝ้าชั้น 3', hint: 'สลับชั้นประจำคืนนี้', icon: '../assets/ui/floors.svg', mood: 'sassy', reply: 'ชั้นไหนก็ได้ ขอแขกขี้ตกใจหน่อยนะยะ' },
+        ],
+      },
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let currentKey = 'guest';
+    let currentMood = 'calm';
+
+    function setPortrait(actor, mood) {
+      currentMood = mood;
+      $('cPortrait').src = actor.type === 'guest'
+        ? guestPortraitUrl(actor.id, actor.variant, mood)
+        : ghostPortraitUrl(actor.id, actor.variant, mood);
+    }
+
+    function render(key, forcedMood = null) {
+      currentKey = key;
+      const data = CASES[key];
+      const urls = counterSceneUrls(data.mode, data.event);
+
+      $('cTop').dataset.mode = data.mode;
+      $('cQueueIcon').src = data.icon;
+      $('cQueueText').textContent = data.queue;
+      $('cEventPill').hidden = data.event !== 'holiday';
+      $('cBg').src = urls.bg;
+      $('cFg').src = urls.fg;
+      $('cName').textContent = data.name;
+      $('cBadge').innerHTML = data.badgeHtml;
+      $('cSpeech').textContent = data.speech;
+
+      const actorEl = $('cActor');
+      actorEl.classList.remove('is-bounce', 'is-shake', 'is-leaving');
+      setPortrait(data.actor, forcedMood ?? data.actor.mood);
+
+      const choicesEl = $('cChoices');
+      choicesEl.innerHTML = '';
+      data.choices.forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `counter-choice ${ch.cls}`;
+        btn.innerHTML = `<span><strong>${ch.label}</strong><small>${ch.hint}</small></span><img src="${ch.icon}" alt="">`;
+        btn.addEventListener('click', () => {
+          $('cSpeech').textContent = ch.reply;
+          setPortrait(data.actor, ch.mood);
+          const anim = ch.shake ? 'is-shake' : 'is-bounce';
+          actorEl.classList.add(anim);
+          setTimeout(() => actorEl.classList.remove(anim), 260);
+        });
+        choicesEl.appendChild(btn);
+      });
+
+      ['guest', 'holiday', 'ghost'].forEach((k) => {
+        $(`tab-${k}`).setAttribute('aria-pressed', String(k === key));
+      });
+    }
+
+    ['guest', 'holiday', 'ghost'].forEach((k) => $(`tab-${k}`).addEventListener('click', () => render(k)));
+    $('cMoodBtn').addEventListener('click', () => {
+      const data = CASES[currentKey];
+      const list = data.actor.type === 'guest' ? GUEST_MOODS : GHOST_MOODS;
+      const next = list[(list.indexOf(currentMood) + 1) % list.length];
+      setPortrait(data.actor, next);
+      $('cActor').classList.add('is-bounce');
+      setTimeout(() => $('cActor').classList.remove('is-bounce'), 220);
+    });
+    $('cNext').addEventListener('click', () => {
+      const order = ['guest', 'holiday', 'ghost'];
+      render(order[(order.indexOf(currentKey) + 1) % order.length]);
+    });
+
+    const params = new URLSearchParams(location.search);
+    const initial = params.get('mode');
+    const mood = params.get('mood');
+    render(CASES[initial] ? initial : 'guest', mood);
+  </script>
+</body>
+</html>

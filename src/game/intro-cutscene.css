@@ -1,0 +1,685 @@
+/* Opening Cutscene — Physical Leather-Bound Pop-Up Storybook (390px vertical mobile)
+ * Companion to src/art/intro-cutscene.js and engine/pageflip.js.
+ * Perf rules: transform + opacity ONLY, zero CSS filter/blur, contain: layout paint style,
+ * will-change only during active flips, full :root[data-reduce-motion="1"] & OS fallback.
+ */
+
+.intro-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)) 10px;
+  background: radial-gradient(circle at 50% 42%, #282042 0%, #161b33 68%, #0e1124 100%);
+  perspective: 1100px;
+  contain: layout paint style;
+}
+
+.intro-modal[hidden] {
+  display: none !important;
+}
+
+/* ===== 1. PHYSICAL LEATHER BOOK SHELL (Hardcover + Spine + Stacked Page Edges) ===== */
+.intro-book-shell {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 100%;
+  max-height: 760px;
+  padding: 7px 11px 12px 15px;
+  border-radius: 7px 15px 15px 7px;
+  background: linear-gradient(155deg, #742138 0%, #521428 52%, #340b19 100%);
+  box-shadow:
+    inset 12px 0 12px -4px rgba(18, 6, 14, 0.65),
+    inset 2px 2px 0 rgba(255, 224, 166, 0.28),
+    inset -2px -2px 0 rgba(20, 6, 14, 0.55),
+    0 18px 34px rgba(6, 8, 20, 0.62);
+  transform-style: preserve-3d;
+  perspective: 1100px;
+}
+
+/* Raised leather spine stitching bands along left edge of book */
+.intro-book-shell::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 3px;
+  width: 9px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(217, 169, 74, 0.34) 0px,
+      rgba(217, 169, 74, 0.34) 4px,
+      rgba(24, 6, 14, 0.25) 4px,
+      rgba(24, 6, 14, 0.25) 6px,
+      transparent 6px,
+      transparent 92px
+    );
+}
+
+/* Hanging crimson silk bookmark ribbon peeking below the book */
+.intro-ribbon {
+  position: absolute;
+  left: 34px;
+  bottom: -14px;
+  width: 22px;
+  height: 30px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #9b2643 0%, #c63858 55%, #7d1933 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  box-shadow: inset 1px 0 0 rgba(255, 232, 188, 0.35);
+}
+
+/* ===== 2. CLOSED LEATHER BOOK COVER (Tap to Open Book!) ===== */
+.intro-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 18px 18px 26px 28px;
+  border-radius: 7px 15px 15px 7px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #6c1e34 0%, #4d1427 52%, #340b19 100%);
+  cursor: pointer;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 232, 188, 0.35),
+    0 12px 24px rgba(10, 8, 22, 0.55);
+  transition: transform 520ms cubic-bezier(0.32, 0.08, 0.24, 1), opacity 420ms ease;
+}
+
+.intro-cover[hidden] {
+  display: none !important;
+}
+
+.intro-cover.is-opening {
+  will-change: transform, opacity;
+  transform: rotateY(-112deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.intro-cover-skip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1.5px solid rgba(255, 234, 184, 0.45);
+  border-radius: 999px;
+  background: rgba(34, 12, 24, 0.72);
+  color: #fff4db;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.intro-cover-cta {
+  position: relative;
+  z-index: 3;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 2px solid #ffe7a8;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3c664 0%, #d49635 100%);
+  color: #2a2142;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 248, 238, 0.75),
+    0 6px 14px rgba(14, 6, 18, 0.48);
+  animation: introCoverPulse 2.2s ease-in-out infinite;
+}
+
+/* ===== 3. OPEN CREAM STORYBOOK PAGE (Stacked Pages + Spine Gutter) ===== */
+.intro-book-page {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 3px 10px 10px 3px;
+  background: linear-gradient(
+    90deg,
+    #decba7 0%,
+    #f3e6cc 6%,
+    #f7edd8 48%,
+    #f4e7cd 94%,
+    #e4d2b0 100%
+  );
+  color: #2a2142;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  /* Crisp multi-sheet stacked paper thickness on right & bottom */
+  box-shadow:
+    inset 14px 0 18px -10px rgba(42, 24, 48, 0.34),
+    2px 1px 0 #e6d6b5,
+    3px 2px 0 #b89d76,
+    5px 4px 0 #efe1c4,
+    6px 5px 0 #a88d67,
+    8px 7px 0 #e4d2b0;
+}
+
+.intro-book-page::-webkit-scrollbar {
+  display: none;
+}
+
+/* Stitched spine fold highlight inside left margin */
+.intro-book-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16px;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 27, 51, 0.32) 0%,
+    rgba(22, 27, 51, 0.10) 42%,
+    rgba(255, 248, 238, 0.30) 72%,
+    rgba(255, 248, 238, 0) 100%
+  );
+}
+
+/* 3D Page-Turn states wired to engine/pageflip.js */
+.intro-book-page[data-flip-state="in"] {
+  will-change: transform, opacity;
+  animation: introPageFlipIn 380ms cubic-bezier(0.22, 0.88, 0.32, 1) both;
+}
+
+.intro-book-page[data-flip-state="in"][data-flip-dir="back"] {
+  animation-name: introPageFlipInBack;
+}
+
+.intro-book-page[data-flip-state="out"] {
+  will-change: transform, opacity;
+  animation: introPageFlipOut 240ms ease-in both;
+}
+
+/* Optional turning paper leaf overlay during mid-flip */
+.intro-flip-leaf {
+  position: absolute;
+  inset: 7px 11px 12px 15px;
+  z-index: 10;
+  border-radius: 3px 10px 10px 3px;
+  pointer-events: none;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  background: linear-gradient(90deg, #e0cda9 0%, #f6ebd4 18%, #efe0c1 90%, #d4be96 100%);
+  box-shadow: inset 12px 0 18px -8px rgba(22, 27, 51, 0.34);
+  opacity: 0;
+}
+
+.intro-flip-leaf.is-turning-forward {
+  will-change: transform, opacity;
+  animation: introLeafTurnForward 380ms cubic-bezier(0.36, 0.08, 0.24, 1) both;
+}
+
+.intro-flip-leaf.is-turning-back {
+  will-change: transform, opacity;
+  animation: introLeafTurnBack 380ms cubic-bezier(0.36, 0.08, 0.24, 1) both;
+}
+
+/* ===== 4. TOP BOOK HEADER (Chapter/Page Dots + Skip >= 44x44px) ===== */
+.intro-top {
+  position: relative;
+  z-index: 7;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 6px 20px;
+}
+
+.intro-page-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-page-num {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #6b4e3d;
+  white-space: nowrap;
+}
+
+.intro-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.intro-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(74, 52, 46, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 238, 0.7);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.intro-dot.is-done {
+  background: #c9963a;
+}
+
+.intro-dot.is-active {
+  background: #9b2c46;
+  transform: scale(1.28);
+  box-shadow: 0 0 0 2px rgba(155, 44, 70, 0.22);
+}
+
+.intro-skip-btn {
+  min-width: 54px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid rgba(122, 92, 70, 0.34);
+  border-radius: 10px;
+  background: rgba(255, 248, 238, 0.58);
+  color: #523b3b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 110ms ease, opacity 110ms ease;
+}
+
+.intro-skip-btn:active {
+  transform: scale(0.96);
+}
+
+/* ===== 5. INSET ILLUSTRATED STORYBOOK PLATE (Double Brass Frame) ===== */
+.intro-stage-wrap {
+  flex-shrink: 0;
+  padding: 2px 14px 6px 20px;
+}
+
+.intro-plate-frame {
+  padding: 5px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #e7d4b0 0%, #d3ba8d 100%);
+  border: 1.5px solid #b48a47;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 238, 0.65),
+    0 3px 10px rgba(42, 24, 48, 0.16);
+}
+
+.intro-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 260;
+  max-height: 45dvh;
+  margin: 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #161b33;
+  border: 1.5px solid #fff8ee;
+  box-shadow: inset 0 0 0 1px rgba(42, 33, 66, 0.35);
+  cursor: pointer;
+  contain: layout paint style;
+  transform: translateZ(0);
+}
+
+.intro-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.intro-layer.is-back  { z-index: 1; }
+.intro-layer.is-mid   { z-index: 2; }
+.intro-layer.is-front { z-index: 3; }
+
+/* Gentle shadow-box parallax inside the plate (transform only) */
+.intro-stage[data-scene="hotel_exterior"] .intro-layer.is-mid {
+  animation: introFloatSlow 5.2s ease-in-out infinite;
+}
+
+.intro-stage[data-scene="lobby_ghosts"] .intro-layer.is-mid {
+  animation: introPeekBob 3.4s ease-in-out infinite;
+}
+
+.intro-stage[data-scene="devil_contract"] .intro-layer.is-mid {
+  animation: introDevilHover 4.0s ease-in-out infinite;
+}
+
+.intro-stage[data-scene="contract_stamp"] .intro-layer.is-front {
+  animation: introStampSettle 3.6s ease-in-out infinite;
+}
+
+/* Juice entry animations matching data/intro_cutscene_th.json -> juice.anim */
+.intro-stage.is-entering {
+  will-change: transform, opacity;
+}
+
+.intro-stage.is-entering[data-anim="popup_open"] {
+  animation: introPopupOpen 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-stage.is-entering[data-anim="bounce"] {
+  animation: introBounceIn 360ms cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+.intro-stage.is-entering[data-anim="sway"] {
+  animation: introSwayIn 380ms ease-out both;
+}
+
+.intro-stage.is-entering[data-anim="shake"] {
+  animation: introStampShake 320ms ease-out both;
+}
+
+/* ===== 6. DIEGETIC STORYBOOK TEXT ON RULED PAGE (No Floating App Card!) ===== */
+.intro-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 16px 6px 22px;
+}
+
+.intro-rule {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(164, 122, 62, 0.58) 20%, rgba(164, 122, 62, 0.58) 80%, transparent 100%);
+}
+
+.intro-rule::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: #c9963a;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.intro-caption-card {
+  position: relative;
+  padding: 10px 6px 12px;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 27px,
+    rgba(138, 108, 78, 0.14) 27px,
+    rgba(138, 108, 78, 0.14) 28px
+  );
+  contain: layout paint style;
+}
+
+.intro-speaker {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 8px;
+  padding: 3px 12px;
+  border-radius: 4px 12px 12px 4px;
+  background: #9b2c46;
+  color: #fff8ee;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: inset 1px 1px 0 rgba(255, 248, 238, 0.32);
+}
+
+.intro-speaker:empty,
+.intro-speaker[hidden] {
+  display: none;
+}
+
+.intro-text {
+  margin: 0;
+  padding: 2px 0 4px;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.68;
+  color: #2a2142;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ===== 7. BOOK FOOTER: Swipe Hint + Diegetic Dog-Ear Page-Turn Button ===== */
+.intro-footer {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px 14px 22px;
+}
+
+.intro-tap-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(74, 52, 46, 0.68);
+}
+
+.intro-next-btn {
+  position: relative;
+  min-width: 132px;
+  min-height: 48px;
+  padding: 10px 22px 10px 18px;
+  border: 1.5px solid #b88a44;
+  border-radius: 10px 10px 2px 10px;
+  background: linear-gradient(180deg, #faf0da 0%, #ebd7b2 100%);
+  color: #2a2142;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 #fff8ee,
+    0 3px 8px rgba(42, 24, 48, 0.18);
+  transition: transform 110ms ease, opacity 110ms ease;
+}
+
+/* Dog-ear curled paper corner on bottom-right of page-turn button */
+.intro-next-btn::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, #d8be90 0%, #fff8ee 48%, #a6824d 52%, #b88a44 100%);
+  pointer-events: none;
+}
+
+.intro-next-btn.is-final {
+  flex: 1 1 auto;
+  border-radius: 12px;
+  border-color: #ffe3a3;
+  background: linear-gradient(180deg, #b53250 0%, #861d37 100%);
+  color: #fff8ee;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 244, 214, 0.45),
+    0 5px 12px rgba(42, 16, 30, 0.34);
+}
+
+.intro-next-btn.is-final::after {
+  display: none;
+}
+
+.intro-next-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ===== 8. KEYFRAMES (GPU transform + opacity ONLY) ===== */
+@keyframes introCoverPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+
+@keyframes introPageFlipIn {
+  0%   { opacity: 0.4; transform: rotateY(-18deg) scale(0.985); }
+  100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+
+@keyframes introPageFlipInBack {
+  0%   { opacity: 0.4; transform: rotateY(14deg) scale(0.985); }
+  100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+
+@keyframes introPageFlipOut {
+  0%   { opacity: 1; transform: rotateY(0deg); }
+  100% { opacity: 0; transform: rotateY(-24deg); }
+}
+
+@keyframes introLeafTurnForward {
+  0%   { opacity: 0.96; transform: rotateY(0deg); }
+  55%  { opacity: 0.92; transform: rotateY(-88deg); }
+  100% { opacity: 0; transform: rotateY(-165deg); }
+}
+
+@keyframes introLeafTurnBack {
+  0%   { opacity: 0.92; transform: rotateY(-150deg); }
+  55%  { opacity: 0.94; transform: rotateY(-72deg); }
+  100% { opacity: 0; transform: rotateY(0deg); }
+}
+
+@keyframes introPopupOpen {
+  0%   { opacity: 0; transform: scale(0.95) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes introBounceIn {
+  0%   { opacity: 0; transform: scale(0.94) translateY(8px); }
+  65%  { opacity: 1; transform: scale(1.015) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes introSwayIn {
+  0%   { opacity: 0; transform: translateX(8px) rotate(0.6deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes introStampShake {
+  0%   { opacity: 0.75; transform: scale(1.03); }
+  30%  { opacity: 1; transform: translate(-3px, 2px) scale(0.99); }
+  60%  { transform: translate(2px, -1.5px); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes introFloatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(0, -2.5px, 0) scale(1.012); }
+}
+
+@keyframes introPeekBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -3.5px, 0); }
+}
+
+@keyframes introDevilHover {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(0, -3px, 0) scale(1.014); }
+}
+
+@keyframes introStampSettle {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.012); }
+}
+
+/* ===== 9. REDUCED MOTION (In-game toggle + OS preference) ===== */
+:root[data-reduce-motion="1"] .intro-cover,
+:root[data-reduce-motion="1"] .intro-cover-cta,
+:root[data-reduce-motion="1"] .intro-book-page,
+:root[data-reduce-motion="1"] .intro-flip-leaf,
+:root[data-reduce-motion="1"] .intro-stage,
+:root[data-reduce-motion="1"] .intro-layer,
+:root[data-reduce-motion="1"] .intro-dot,
+:root[data-reduce-motion="1"] .intro-skip-btn,
+:root[data-reduce-motion="1"] .intro-next-btn {
+  animation: none !important;
+  transition: opacity 120ms ease !important;
+  will-change: auto !important;
+}
+
+:root[data-reduce-motion="1"] .intro-cover.is-opening {
+  transform: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-cover,
+  .intro-cover-cta,
+  .intro-book-page,
+  .intro-flip-leaf,
+  .intro-stage,
+  .intro-layer,
+  .intro-dot,
+  .intro-skip-btn,
+  .intro-next-btn {
+    animation: none !important;
+    transition: opacity 120ms ease !important;
+    will-change: auto !important;
+  }
+  .intro-cover.is-opening {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* Compact short mobile screens (<= 660px height) */
+@media (max-height: 660px) {
+  .intro-modal {
+    padding: calc(8px + env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom)) 8px;
+  }
+  .intro-stage {
+    max-height: 39dvh;
+  }
+  .intro-text {
+    font-size: 15.5px;
+    line-height: 1.58;
+  }
+}

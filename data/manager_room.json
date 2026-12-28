@@ -1,0 +1,222 @@
+{
+  "slots": ["wall", "desk", "lamp", "corner", "shelf"],
+  "caps": {
+    "moneyPct": 0.12,
+    "fearPct": 0.12,
+    "viralTipPct": 0.08,
+    "staminaRegen": 10
+  },
+  "items": [
+    {
+      "id": "wall_wood",
+      "slot": "wall",
+      "starter": true,
+      "cost": 0,
+      "currency": "money",
+      "label": "ผนังไม้เก่าอบอุ่น",
+      "desc": "ห้องพักเริ่มต้นหลังเคาน์เตอร์ เรียบง่ายแต่กันฝนได้",
+      "buff": {}
+    },
+    {
+      "id": "wall_wine",
+      "slot": "wall",
+      "cost": 1800,
+      "currency": "money",
+      "label": "วอลเปเปอร์ไวน์แดง",
+      "desc": "เปลี่ยนห้องเก็บของให้ดูมีราศีเจ้าของโรงแรม",
+      "buff": { "moneyPct": 0.02 }
+    },
+    {
+      "id": "wall_library",
+      "slot": "wall",
+      "cost": 9500,
+      "currency": "money",
+      "label": "ผนังห้องสมุดมืด",
+      "desc": "ชั้นหนังสือเก่าเก็บตำราผีและบัญชีโรงแรม",
+      "unlockBy": { "seal": 1 },
+      "unlockHint": "ผ่านงวดส่วยที่ 1",
+      "buff": { "moneyPct": 0.01, "fearPct": 0.02 }
+    },
+    {
+      "id": "wall_mulberry",
+      "slot": "wall",
+      "cost": 45000,
+      "currency": "money",
+      "label": "ผนังกระดาษสาหรู",
+      "desc": "ลายกระดาษสาทำมือ รับแสงเทียนนวลตาทั้งคืน",
+      "unlockBy": { "seal": 2, "theme": "candle" },
+      "unlockHint": "ผ่านงวด 2 และมีห้องธีมเทียน",
+      "buff": { "moneyPct": 0.03, "fearPct": 0.02 }
+    },
+
+    {
+      "id": "desk_crate",
+      "slot": "desk",
+      "starter": true,
+      "cost": 0,
+      "currency": "money",
+      "label": "โต๊ะลังไม้",
+      "desc": "วางสมุดบัญชีพอได้ ระวังเสี้ยนตำมือ",
+      "buff": {}
+    },
+    {
+      "id": "desk_vintage",
+      "slot": "desk",
+      "cost": 2400,
+      "currency": "money",
+      "label": "โต๊ะทำงานวินเทจ",
+      "desc": "วางบิลแล้วดูภูมิฐานขึ้นเป็นกอง",
+      "buff": { "moneyPct": 0.02 }
+    },
+    {
+      "id": "desk_accountant",
+      "slot": "desk",
+      "cost": 14000,
+      "currency": "money",
+      "label": "โต๊ะบัญชีทองเหลือง",
+      "desc": "จัดระเบียบยอดเงินคล่อง แขกประทับใจทิปเพิ่ม",
+      "unlockBy": { "rooms": 6 },
+      "unlockHint": "เปิดห้องพักครบ 6 ห้อง",
+      "buff": { "moneyPct": 0.03, "viralTipPct": 0.03 }
+    },
+    {
+      "id": "desk_executive",
+      "slot": "desk",
+      "cost": 68000,
+      "currency": "money",
+      "label": "โต๊ะผู้จัดการหรู",
+      "desc": "ไม้สักแกะสลักพร้อมเก้าอี้นวม นั่งคุมตึกสบาย",
+      "unlockBy": { "seal": 3 },
+      "unlockHint": "ผ่านงวดส่วยที่ 3",
+      "buff": { "moneyPct": 0.04, "viralTipPct": 0.05 }
+    },
+
+    {
+      "id": "lamp_candle",
+      "slot": "lamp",
+      "starter": true,
+      "cost": 0,
+      "currency": "fear",
+      "label": "เชิงเทียนทองเหลือง",
+      "desc": "แสงวูบวาบพอส่องบัญชีตอนดึก",
+      "buff": {}
+    },
+    {
+      "id": "lamp_linen",
+      "slot": "lamp",
+      "cost": 1200,
+      "currency": "fear",
+      "label": "โคมผ้าสีครีม",
+      "desc": "แสงอุ่นนวลตา ช่วยกล่อมบรรยากาศหลอนทั้งตึก",
+      "buff": { "fearPct": 0.02 }
+    },
+    {
+      "id": "lamp_spirit",
+      "slot": "lamp",
+      "cost": 8500,
+      "currency": "fear",
+      "label": "ตะเกียงวิญญาณ",
+      "desc": "เปลวไฟสีฟ้าอ่อน ผีประจำตึกชอบแวะมาผิง",
+      "unlockBy": { "furniture": { "lamp": 2 } },
+      "unlockHint": "อัปเกรดโคมไฟตึกถึง Lv.2",
+      "buff": { "fearPct": 0.03 }
+    },
+    {
+      "id": "lamp_chandelier",
+      "slot": "lamp",
+      "cost": 42000,
+      "currency": "fear",
+      "label": "โคมระย้าจิ๋ว",
+      "desc": "คริสตัลสะท้อนเงาหลอนหรูหราทั้งชั้นล็อบบี้",
+      "unlockBy": { "seal": 2, "furniture": { "lamp": 4 } },
+      "unlockHint": "ผ่านงวด 2 และโคมไฟตึก Lv.4",
+      "buff": { "fearPct": 0.04, "moneyPct": 0.01 }
+    },
+
+    {
+      "id": "corner_cushion",
+      "slot": "corner",
+      "starter": true,
+      "cost": 0,
+      "currency": "money",
+      "label": "เบาะรองนั่งเก่า",
+      "desc": "ไว้งีบพักสายตาระหว่างรอแขกรอบดึก",
+      "buff": {}
+    },
+    {
+      "id": "corner_teapot",
+      "slot": "corner",
+      "cost": 3200,
+      "currency": "money",
+      "label": "กาน้ำชาอุ่นทั้งคืน",
+      "desc": "ชงชาแจกแก๊งผีหลังเลิกกะ ฟื้นแรงไวขึ้น",
+      "buff": { "staminaRegen": 4 }
+    },
+    {
+      "id": "corner_velvet",
+      "slot": "corner",
+      "cost": 18000,
+      "currency": "money",
+      "label": "โซฟากำมะหยี่",
+      "desc": "นุ่มจนผีแอบมานอนพักแล้วกลับไปหลอกต่อได้ไว",
+      "unlockBy": { "seal": 1, "collectionGhosts": 4 },
+      "unlockHint": "ผ่านงวด 1 และปลดผีครบ 4 แบบ",
+      "buff": { "staminaRegen": 6, "moneyPct": 0.01 }
+    },
+    {
+      "id": "corner_blackcat",
+      "slot": "corner",
+      "cost": 52000,
+      "currency": "money",
+      "label": "แมวดำขดหลับ",
+      "desc": "นอนทั้งวัน แต่ผีรัก แขกเห็นแล้วเอ็นดูทิปเพิ่ม",
+      "unlockBy": { "collectionGhosts": 5 },
+      "unlockHint": "ปลดผีในสมุดครบ 5 แบบ",
+      "buff": { "staminaRegen": 8, "viralTipPct": 0.03 }
+    },
+
+    {
+      "id": "shelf_empty",
+      "slot": "shelf",
+      "starter": true,
+      "cost": 0,
+      "currency": "money",
+      "label": "ชั้นไม้ว่างเปล่า",
+      "desc": "รอวางของที่ระลึกจากความอึดของโรงแรมนี้",
+      "buff": {}
+    },
+    {
+      "id": "shelf_seal_frame",
+      "slot": "shelf",
+      "cost": 0,
+      "currency": "money",
+      "label": "กรอบตราประทับทอง",
+      "desc": "ผ่านงวดส่วยแล้วเก็บใบเสร็จมาใส่กรอบโชว์",
+      "unlockBy": { "seal": 1 },
+      "unlockHint": "ผ่านงวดส่วยที่ 1 (รับฟรี)",
+      "buff": { "moneyPct": 0.01, "fearPct": 0.01 }
+    },
+    {
+      "id": "shelf_ghost_plush",
+      "slot": "shelf",
+      "cost": 0,
+      "currency": "money",
+      "label": "ตุ๊กตาผ้าคลุมจิ๋ว",
+      "desc": "ของฝากจากแก๊งผีในตึก วางแล้วทีมฮึกเหิมขึ้น",
+      "unlockBy": { "collectionGhosts": 4 },
+      "unlockHint": "ปลดผีครบ 4 แบบ (รับฟรี)",
+      "buff": { "fearPct": 0.02, "staminaRegen": 2 }
+    },
+    {
+      "id": "shelf_ng_trophy",
+      "slot": "shelf",
+      "cost": 0,
+      "currency": "money",
+      "label": "กุญแจทองตำนาน",
+      "desc": "รางวัลผู้จัดการที่ปิดสัญญามาแล้วอย่างน้อยหนึ่งรอบ",
+      "unlockBy": { "endings": 1 },
+      "unlockHint": "จบเกมอย่างน้อย 1 ฉากจบ (รับฟรี)",
+      "buff": { "moneyPct": 0.03, "fearPct": 0.03 }
+    }
+  ]
+}

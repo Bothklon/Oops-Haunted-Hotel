@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character Variety Preview — Oops! Haunted Hotel</title>
+<style>
+  body { margin: 0; padding: 14px; background: #262142; color: #f4e8d0; font-family: "IBM Plex Sans Thai Looped", "Leelawadee UI", sans-serif; width: 390px; box-sizing: border-box; }
+  h2 { margin: 4px 0 8px; font-size: 15px; color: #f6dfa4; letter-spacing: 0.2px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .ggrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card { background: #3b3460; border: 1px solid rgba(244,232,208,0.22); border-radius: 10px; padding: 6px 4px; text-align: center; }
+  .card canvas { display: block; margin: 0 auto; image-rendering: auto; }
+  .lbl { font-size: 11px; opacity: 0.9; margin-top: 3px; }
+  .tier { font-size: 12px; color: #c9ffe4; margin: 6px 0 4px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h2>แขก 5 ระดับ × 4 ลุค (20 แบบ) — สไตล์สีน้ำกระดาษตัด</h2>
+<div id="guests"></div>
+<h2>ผี 3 ระดับ × 3 ลุค (9 แบบ)</h2>
+<div id="ghosts" class="ggrid"></div>
+<script type="module">
+import { guestBody, guestHead, ghost, GUEST_VARIANTS, GHOST_VARIANTS } from '../src/art/pieces.js';
+
+const TIERS = [
+  ['guest_normal', 'แขกทั่วไป (Normal)'],
+  ['guest_timid', 'แขกขี้กลัว (Timid)'],
+  ['guest_youtuber', 'ยูทูบเบอร์ (YouTuber)'],
+  ['guest_vip', 'แขก VIP'],
+  ['guest_tycoon', 'เสี่ย (Tycoon)'],
+];
+
+const gRoot = document.getElementById('guests');
+for (const [id, title] of TIERS) {
+  const h = document.createElement('div');
+  h.className = 'tier';
+  h.textContent = title;
+  gRoot.appendChild(h);
+  const row = document.createElement('div');
+  row.className = 'grid';
+  for (let v = 0; v < GUEST_VARIANTS; v++) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const c = document.createElement('canvas');
+    c.width = 76; c.height = 88;
+    const ctx = c.getContext('2d');
+    const body = guestBody(id, v).canvas;
+    const head = guestHead(id, false, v).canvas;
+    ctx.drawImage(body, 6, 20, 64, 64);
+    ctx.drawImage(head, 6, -4, 64, 64);
+    card.appendChild(c);
+    const lbl = document.createElement('div');
+    lbl.className = 'lbl';
+    lbl.textContent = `แบบ ${v + 1}`;
+    card.appendChild(lbl);
+    row.appendChild(card);
+  }
+  gRoot.appendChild(row);
+}
+
+const GHOSTS = [
+  ['ghost_basic', 'ผีฝึกหัด'],
+  ['ghost_mid', 'ผีป้าโถง'],
+  ['ghost_boss', 'ผีเจ้าถิ่น'],
+];
+const ghRoot = document.getElementById('ghosts');
+for (const [id, title] of GHOSTS) {
+  for (let v = 0; v < GHOST_VARIANTS; v++) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const src = ghost(id, v).canvas;
+    const c = document.createElement('canvas');
+    c.width = 88; c.height = 88;
+    const ctx = c.getContext('2d');
+    const scale = Math.min(82 / src.width, 82 / src.height);
+    const w = src.width * scale, h = src.height * scale;
+    ctx.drawImage(src, (88 - w) / 2, (88 - h) / 2, w, h);
+    card.appendChild(c);
+    const lbl = document.createElement('div');
+    lbl.className = 'lbl';
+    lbl.textContent = `${title} #${v + 1}`;
+    card.appendChild(lbl);
+    ghRoot.appendChild(card);
+  }
+}
+window.__PREVIEW_READY = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floor G Grand Lobby Preview — Oops! Haunted Hotel</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../src/game/ui.css">
+  <style>
+    body {
+      background: #161b33;
+      color: #f4e8d0;
+      padding: 14px 12px 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 {
+      font: 700 20px/1.4 var(--title);
+      color: #fff8ee;
+      margin: 0;
+    }
+    .sub {
+      font-size: 14px;
+      color: #c7bedb;
+      margin-top: 2px;
+    }
+    .tier-card {
+      background: #231e3b;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: inset 1px 1px 0 rgba(255,248,238,0.18), 0 6px 18px rgba(8,10,24,0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .tier-tag {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #8c2f45;
+      color: #fff8ee;
+      font-size: 14px;
+    }
+    .lobby-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: 192fr 78fr 192fr;
+      width: 100%;
+      aspect-ratio: 462 / 94;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1d1934;
+      box-shadow: 0 4px 12px rgba(10,12,28,0.5);
+    }
+    .lobby-strip img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: fill;
+    }
+    .lobby-strip img.bunting-left, .lobby-strip img.bunting-right {
+      position: absolute;
+      top: 4px;
+      width: 41.55%;
+      height: 24%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .bunting-left { left: 0; }
+    .bunting-right { right: 0; }
+    .zones {
+      display: grid;
+      grid-template-columns: 192fr 78fr 192fr;
+      gap: 4px;
+      text-align: center;
+      font-size: 14px;
+      color: #dfd5ec;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>ชั้น G — โถงต้อนรับโรงแรมผีสิง (Grand Lobby)</h1>
+      <p class="sub">ขนาดพอดีโครงตึกเดิม 462×94px (แยกอบ 3 ชิ้น ≤192px กิน VRAM รวม ~0.35 MB)</p>
+    </header>
+    <div id="list" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </main>
+
+  <script type="module">
+    import { lobbyPieceUrls } from '../src/art/lobby.js';
+
+    const TIERS = [
+      { tier: 0, title: 'ระดับ 0: ล็อบบี้โทรมเริ่มต้น', badge: 'หลอดเปลือย · ใยแมงมุม · เคาน์เตอร์ไม้เก่า', holiday: false },
+      { tier: 1, title: 'ระดับ 1: ล็อบบี้คลาสสิกอบอุ่น', badge: 'โคมกลม · พรมแดง · รถเข็นกระเป๋า+ต้นไม้', holiday: false },
+      { tier: 2, title: 'ระดับ 2: ล็อบบี้หรูวิกตอเรียน + อีเวนต์วันหยุด', badge: 'แชนเดอเลียร์ · เสากั้นคิวทอง · ธงราววันหยุด', holiday: true },
+    ];
+
+    const list = document.getElementById('list');
+    for (const item of TIERS) {
+      const urls = lobbyPieceUrls(item.tier);
+      const card = document.createElement('section');
+      card.className = 'tier-card';
+      card.innerHTML = `
+        <div class="tier-head">
+          <span>${item.title}</span>
+          <span class="tier-tag">${item.badge}</span>
+        </div>
+        <div class="lobby-strip">
+          <img src="${urls.left}" alt="เคาน์เตอร์รับแขก">
+          <img src="${urls.center}" alt="ซุ้มประตูใหญ่และลิฟต์">
+          <img src="${urls.right}" alt="โซฟารอและมุมคุยผี">
+          ${item.holiday ? `<img class="bunting-left" src="${urls.bunting}" alt=""><img class="bunting-right" src="${urls.bunting}" alt="">` : ''}
+        </div>
+        <div class="zones">
+          <span>ซ้าย: เคาน์เตอร์รับแขก (แตะเปิดเช็กอิน)</span>
+          <span>กลาง: ประตู+ลิฟต์</span>
+          <span>ขวา: โซฟารอ &amp; มุมโต๊ะผี</span>
+        </div>
+      `;
+      list.appendChild(card);
+    }
+  </script>
+</body>
+</html>

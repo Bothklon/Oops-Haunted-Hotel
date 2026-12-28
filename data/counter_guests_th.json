@@ -1,0 +1,1679 @@
+{
+  "version": 1,
+  "regular": [
+    {
+      "id": "reg_normal_dark_1",
+      "guestTier": "guest_normal",
+      "phobia": "dark",
+      "mood": "calm",
+      "speakerName": "แขกขาจร",
+      "text": "ขอห้องไฟสว่างหน่อยครับ ผมไม่ค่อยชินกับห้องมืด ๆ",
+      "choices": [
+        {
+          "label": "จัดห้องไฟสว่าง",
+          "hint": "ค่าห้อง +20% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "เยี่ยมเลยครับ นอนสบายใจขึ้นเยอะ",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.2, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งเข้าห้องเทียน",
+          "hint": "ตรงทางมืด · กลัว +30%",
+          "tone": "fear",
+          "reply": "เอ๊ะ ไฟมันสลัวแปลก ๆ นะครับเนี่ย",
+          "replyMood": "nervous",
+          "effect": { "rateMult": 0.9, "fearMult": 1.3, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขายไฟฉายเพิ่ม",
+          "hint": "เงินสดทันที · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "มีขายด้วยเหรอครับ เอาอันหนึ่งเลย",
+          "replyMood": "calm",
+          "effect": { "rateMult": 0.95, "fearMult": 0.95, "instantMoneyMult": 0.45, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_normal_dark_2",
+      "guestTier": "guest_normal",
+      "phobia": "dark",
+      "mood": "nervous",
+      "speakerName": "แขกขาจร",
+      "text": "โถงข้างหน้ามืดจังครับ ห้องพักไฟติดครบใช่ไหม",
+      "choices": [
+        {
+          "label": "อัปห้องวิวสว่าง",
+          "hint": "ค่าห้อง +25% · หลอกเบาลง",
+          "tone": "money",
+          "reply": "จ่ายเพิ่มนิดหน่อยแต่สบายใจ เอาครับ",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "บอกไฟกำลังซ่อม",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "อ้าว งั้นคืนนี้ผมเปิดมือถือส่องเอาก็ได้",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.85, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องมาตรฐาน",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "โอเคครับ แค่มีเตียงนอนก็พอแล้ว",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_normal_sound_1",
+      "guestTier": "guest_normal",
+      "phobia": "sound",
+      "mood": "calm",
+      "speakerName": "แขกขาจร",
+      "text": "พรุ่งนี้มีประชุมเช้า ขอห้องเงียบ ๆ ไม่มีเสียงรบกวนนะ",
+      "choices": [
+        {
+          "label": "จัดห้องเงียบสุด",
+          "hint": "ค่าห้อง +20% · กลัวลดลง",
+          "tone": "money",
+          "reply": "ดีเลยครับ จะได้รีบนอนเอาแรง",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.2, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ยัดห้องกล่องดนตรี",
+          "hint": "ตรงทางเสียง · กลัว +30%",
+          "tone": "fear",
+          "reply": "ห้องนี้มีเพลงกล่อมนอนด้วยเหรอ ฟังแปลก ๆ",
+          "replyMood": "nervous",
+          "effect": { "rateMult": 0.9, "fearMult": 1.3, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขายที่อุดหูเพิ่ม",
+          "hint": "เงินสดทันที · พัก 3 คืน",
+          "tone": "rest",
+          "reply": "เออ กันไว้ก่อนก็ดีครับ ซื้อเลย",
+          "replyMood": "calm",
+          "effect": { "rateMult": 0.95, "fearMult": 1.0, "instantMoneyMult": 0.4, "stayNights": 3 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_timid_sound_1",
+      "guestTier": "guest_timid",
+      "phobia": "sound",
+      "mood": "nervous",
+      "speakerName": "คนขวัญอ่อน",
+      "text": "ผมสะดุ้งง่ายมากครับ ขอห้องที่ไม่ได้ยินเสียงก๊อกแก๊กนะ",
+      "choices": [
+        {
+          "label": "ปลอบใจจัดห้องดี",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "ขอบคุณครับ ค่อยอุ่นใจขึ้นมาหน่อย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.8, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งห้องกล่องดนตรี",
+          "hint": "ตรงทางเสียง · กลัว +35%",
+          "tone": "fear",
+          "reply": "เสียงติ๊งหน่องนั่นมาจากห้องผมใช่ไหมครับ",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.85, "fearMult": 1.35, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "แถมหมอนกอดให้",
+          "hint": "เงินสดนิดหน่อย · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "หมอนนุ่มมากครับ งั้นขออยู่หลายคืนเลย",
+          "replyMood": "calm",
+          "effect": { "rateMult": 0.95, "fearMult": 0.95, "instantMoneyMult": 0.35, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_timid_sound_2",
+      "guestTier": "guest_timid",
+      "phobia": "sound",
+      "mood": "nervous",
+      "speakerName": "คนขวัญอ่อน",
+      "text": "เมื่อกี้เหมือนได้ยินเสียงเคาะข้างหลัง... โรงแรมนี้เงียบไหมครับ",
+      "choices": [
+        {
+          "label": "ขายแพ็กเกจกันผี",
+          "hint": "เงินสด +60% · หลอกเบาลง",
+          "tone": "money",
+          "reply": "มีแพ็กเกจนี้ด้วยเหรอ! เอาครับ จ่ายเลย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.0, "fearMult": 0.85, "instantMoneyMult": 0.6, "stayNights": 2 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "บอกแค่ลมตีท่อ",
+          "hint": "ตรงทางเสียง · กลัว +30%",
+          "tone": "fear",
+          "reply": "ลมอะไรจะเคาะเป็นจังหวะแบบนั้นครับเนี่ย",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.3, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้ห้องใกล้ลิฟต์",
+          "hint": "ค่าห้องปกติ · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "ใกล้คนหน่อยก็ดีครับ จะได้ไม่เหงา",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 0.95, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_timid_dark_1",
+      "guestTier": "guest_timid",
+      "phobia": "dark",
+      "mood": "nervous",
+      "speakerName": "คนขวัญอ่อน",
+      "text": "ขอเปิดไฟนอนทั้งคืนได้ไหมครับ ปิดไฟแล้วใจมันหวิว ๆ",
+      "choices": [
+        {
+          "label": "คิดค่าไฟเพิ่มนิด",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "ยินดีจ่ายครับ ขอแค่ห้องสว่างทั้งคืนพอ",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.8, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องเทียนสลัว",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "เทียนมันจะดับกลางดึกไหมครับพี่...",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.85, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้ยืมตะเกียงจิ๋ว",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "น่ารักจังครับ เดี๋ยวผมกอดตะเกียงนอนเลย",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_youtuber_doll_1",
+      "guestTier": "guest_youtuber",
+      "phobia": "doll",
+      "mood": "smug",
+      "speakerName": "นักไลฟ์ล่าผี",
+      "text": "คืนนี้ขอไลฟ์ล่าผีหน่อยครับ ขอห้องเด็ด ๆ แต่ห้ามมีตุ๊กตานะ",
+      "choices": [
+        {
+          "label": "คิดค่าถ่ายทำเพิ่ม",
+          "hint": "เงินสด +65% · กลัวลดลง",
+          "tone": "money",
+          "reply": "โห คิดค่าโลเคชันด้วย แต่เอาเหอะ ช่องพร้อมจ่าย",
+          "replyMood": "smug",
+          "effect": { "rateMult": 1.15, "fearMult": 0.85, "instantMoneyMult": 0.65, "stayNights": 2 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องตุ๊กตาให้",
+          "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+          "tone": "fear",
+          "reply": "เฮ้ย! ไหนบอกไม่มีตุ๊กตา แล้วตัวนั้นขยับตาได้ไง",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้ถ่ายฟรีแลกคลิป",
+          "hint": "ค่าห้องลด · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "ดีลเลยพี่ เดี๋ยวผมปักหมุดโรงแรมให้ทั้งคลิป",
+          "replyMood": "happy",
+          "effect": { "rateMult": 0.9, "fearMult": 1.1, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_youtuber_doll_2",
+      "guestTier": "guest_youtuber",
+      "phobia": "doll",
+      "mood": "happy",
+      "speakerName": "นักไลฟ์ล่าผี",
+      "text": "คนดูขอให้มาลองของที่นี่ครับ มีห้องไหนถ่ายแล้วไวรัลชัวร์บ้าง",
+      "choices": [
+        {
+          "label": "ขายโปรห้องดัง",
+          "hint": "ค่าห้อง +30% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "จัดมาเลยครับ เพื่อยอดวิวเท่าไหร่ก็ทุ่ม",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.3, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งห้องตุ๊กตาโบราณ",
+          "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+          "tone": "fear",
+          "reply": "เดี๋ยวนะครับ ตุ๊กตาพวกนี้มันหันมามองกล้องหมดเลย",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขอให้เบาเสียง",
+          "hint": "สมดุล · พัก 3 คืน",
+          "tone": "rest",
+          "reply": "ได้ครับพี่ เดี๋ยวผมกระซิบไลฟ์เอาก็ได้",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.05, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_vip_mirror_1",
+      "guestTier": "guest_vip",
+      "phobia": "mirror",
+      "mood": "smug",
+      "speakerName": "แขกวีไอพี",
+      "text": "ขอห้องชั้นสูงที่หรูที่สุด แต่ช่วยเอาผ้าคลุมกระจกให้ทีนะ",
+      "choices": [
+        {
+          "label": "คลุมกระจกให้หมด",
+          "hint": "ค่าห้อง +30% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "รู้ใจดีมาก แบบนี้ค่อยสมราคาหน่อย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.3, "fearMult": 0.8, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องกระจกเงา",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "กระจกรอบห้องเลยเหรอ... เมื่อกี้เงาฉันกระพริบตาไหม",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เสิร์ฟชาต้อนรับ",
+          "hint": "เงินสด +50% · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "บริการน่ารักดีนะ งั้นอยู่ต่ออีกหน่อยแล้วกัน",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 0.95, "instantMoneyMult": 0.5, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_vip_mirror_2",
+      "guestTier": "guest_vip",
+      "phobia": "mirror",
+      "mood": "calm",
+      "speakerName": "แขกวีไอพี",
+      "text": "รีวิวบอกว่ากระจกที่นี่แปลก ๆ แต่ห้องสวยจริงใช่ไหมคะ",
+      "choices": [
+        {
+          "label": "ขายห้องสวีตพิเศษ",
+          "hint": "ค่าห้อง +35% · หลอกเบาลง",
+          "tone": "money",
+          "reply": "แพงหน่อยไม่ว่า ขอแค่ถ่ายรูปออกมาดูดีก็พอค่ะ",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.35, "fearMult": 0.8, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เชียร์ห้องกระจกเงา",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "เอ๊ะ ทำไมเงาในกระจกมันหันช้ากว่าฉันล่ะคะ",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ยิ้มรับแบบลึกลับ",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "ลึกลับดีนะคะ งั้นขอเช็กอินเลยค่ะ",
+          "replyMood": "smug",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_tycoon_dark_1",
+      "guestTier": "guest_tycoon",
+      "phobia": "dark",
+      "mood": "smug",
+      "speakerName": "เสี่ยกระเป๋าหนัก",
+      "text": "ป๋าไม่เชื่อเรื่องผีหรอก แต่อย่าให้ไฟดับตอนป๋านอนก็พอ",
+      "choices": [
+        {
+          "label": "เปิดไฟสำรองให้",
+          "hint": "ค่าห้อง +35% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "เออ แบบนี้สิถึงเรียกว่ามืออาชีพ เอาทิปไป",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.35, "fearMult": 0.8, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ท้าลองห้องเทียน",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "หึ ระดับป๋าไม่กลัว... เฮ้ย อะไรวูบผ่านหน้าเมื่อกี้",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เสนอแพ็กเกจเหมาพัก",
+          "hint": "เงินสด +70% · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "จ่ายทีเดียวจบ ป๋าชอบ จัดมาเลย",
+          "replyMood": "smug",
+          "effect": { "rateMult": 0.95, "fearMult": 0.95, "instantMoneyMult": 0.7, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "cash_burst", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_tycoon_mirror_1",
+      "guestTier": "guest_tycoon",
+      "phobia": "mirror",
+      "mood": "smug",
+      "speakerName": "เสี่ยกระเป๋าหนัก",
+      "text": "เขาว่าโรงแรมนี้ของแรง ป๋าอยากเห็นกับตา แต่ห้องต้องหรูนะ",
+      "choices": [
+        {
+          "label": "จัดห้องหรูให้ป๋า",
+          "hint": "ค่าห้อง +35% · กลัวลดลง",
+          "tone": "money",
+          "reply": "เงินไม่เกี่ยว ขอให้นอนสบายก็พอ",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.35, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องกระจกเงา",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "เดี๋ยว... ทำไมป๋าในกระจกมันทำหน้าดุกว่าตัวจริง",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "บริการรับฝากของ",
+          "hint": "เงินสด +55% · พัก 3 คืน",
+          "tone": "rest",
+          "reply": "บริการถึงใจแบบนี้ คืนหน้าป๋าพาลูกน้องมาอีก",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "instantMoneyMult": 0.55, "stayNights": 3 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_reviewer_sound_1",
+      "guestTier": "guest_reviewer",
+      "phobia": "sound",
+      "mood": "smug",
+      "speakerName": "นักรีวิวปากแจ๋ว",
+      "text": "มาตรวจให้คะแนนจริงนะ เตียงต้องนุ่ม ห้องต้องเงียบกริบ",
+      "choices": [
+        {
+          "label": "จัดห้องเงียบให้",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "พอใช้ได้ เดี๋ยวลงรีวิวให้สี่ดาวครึ่งแล้วกัน",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งห้องกล่องดนตรี",
+          "hint": "ตรงทางเสียง · กลัว +35%",
+          "tone": "fear",
+          "reply": "เดี๋ยวนะ เสียงลานหมุนเองมาจากใต้เตียงเหรอ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "แถมชาบ่ายขอรีวิว",
+          "hint": "เงินสด +45% · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "ติดสินบนด้วยชาเหรอ... แต่หอมดี อะ ให้อยู่ต่อ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 0.95, "fearMult": 0.95, "instantMoneyMult": 0.45, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_reviewer_sound_2",
+      "guestTier": "guest_reviewer",
+      "phobia": "sound",
+      "mood": "calm",
+      "speakerName": "นักรีวิวปากแจ๋ว",
+      "text": "ได้ยินคนลือว่าโรงแรมนี้เสียงแปลกตอนดึก หวังว่าจะไม่จริงนะ",
+      "choices": [
+        {
+          "label": "ขายห้องเก็บเสียง",
+          "hint": "ค่าห้อง +30% · กลัวลดลง",
+          "tone": "money",
+          "reply": "เก็บเสียงได้จริงค่อยสมกับที่ดั้นด้นมาหน่อย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.3, "fearMult": 0.8, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ท้าลองกล่องดนตรี",
+          "hint": "ตรงทางเสียง · กลัว +35%",
+          "tone": "fear",
+          "reply": "โอ๊ย ใครมากระซิบข้างหู! รีวิวนี้ต้องมีพาดหัวแล้ว",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เชิญชมล็อบบี้ก่อน",
+          "hint": "สมดุล · พัก 3 คืน",
+          "tone": "rest",
+          "reply": "บรรยากาศวินเทจดีนี่ ขอถ่ายรูปลงเพจหน่อยนะ",
+          "replyMood": "smug",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_occult_dark_1",
+      "guestTier": "guest_occult",
+      "phobia": "dark",
+      "mood": "happy",
+      "speakerName": "คู่รักสายมู",
+      "text": "หมอดูทักให้มานอนโรงแรมมีพลังงานค่ะ ขอห้องแสงเทียนสวย ๆ นะ",
+      "choices": [
+        {
+          "label": "ขายชุดของมงคล",
+          "hint": "เงินสด +60% · หลอกเบาลง",
+          "tone": "money",
+          "reply": "ครบเซตเลยค่ะ เธอ ๆ รีบโอนเงินเลย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.15, "fearMult": 0.85, "instantMoneyMult": 0.6, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องเทียนมืดสุด",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "ว้าย! เงาบนผนังมันโบกมือให้เราสองคนจริงด้วย!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "แถมธูปหอมให้คู่รัก",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "โรแมนติกปนขนลุกดีจัง อยู่ยาวเลยนะคะ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.05, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_occult_dark_2",
+      "guestTier": "guest_occult",
+      "phobia": "dark",
+      "mood": "nervous",
+      "speakerName": "คู่รักสายมู",
+      "text": "แฟนอยากมาพิสูจน์รักแท้ในที่มืดครับ แต่ผมแอบหวั่น ๆ นะ",
+      "choices": [
+        {
+          "label": "อัปห้องไฟอุ่น",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "ค่อยโล่งอกหน่อย ยอมจ่ายเพิ่มเพื่อความอุ่นใจครับ",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งห้องเทียนสลัว",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "ที่รัก! เมื่อกี้ไฟดับแล้วใครมาจับไหล่ผมอ่ะ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "แนะนำมุมถ่ายรูปคู่",
+          "hint": "เงินสด +40% · พัก 3 คืน",
+          "tone": "rest",
+          "reply": "แฟนชอบมากเลยครับ เดี๋ยวเช็กอินเลย",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "instantMoneyMult": 0.4, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_exorcist_doll_1",
+      "guestTier": "guest_exorcist",
+      "phobia": "doll",
+      "mood": "smug",
+      "speakerName": "หมอผีตกอับ",
+      "text": "อาจารย์มาขอพักดูฮวงจุ้ยตึกนี้ ผีกระจอกทำอะไรข้าไม่ได้หรอก",
+      "choices": [
+        {
+          "label": "จ่ายค่าปรึกษาเพิ่ม",
+          "hint": "ค่าห้อง +30% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "อืม เจ้าของตึกนี่มีสัมมาคารวะ เดี๋ยวอาจารย์ช่วยดูให้",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.3, "fearMult": 0.8, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องตุ๊กตาโบราณ",
+          "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+          "tone": "fear",
+          "reply": "เหวอ! ตุ๊กตาพวกนี้ไม่กลัวยันต์ แถมจ้องไม่กะพริบ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ชวนคุยเรื่องผีเก่า",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "คุยถูกคอดีนี่ งั้นอาจารย์ขออยู่เก็บข้อมูลหลายคืนเลย",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.05, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_exorcist_doll_2",
+      "guestTier": "guest_exorcist",
+      "phobia": "doll",
+      "mood": "nervous",
+      "speakerName": "หมอผีตกอับ",
+      "text": "ช่วงนี้งานปราบผีไม่ค่อยเข้า ขอห้องราคาดี ๆ แต่ไม่มีตุ๊กตานะ",
+      "choices": [
+        {
+          "label": "ขายห้องโปรอาจารย์",
+          "hint": "เงินสด +65% · กลัวลดลง",
+          "tone": "money",
+          "reply": "ลดให้ขนาดนี้ อาจารย์จ่ายสดเลย ใจถึงจริง",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.15, "fearMult": 0.85, "instantMoneyMult": 0.65, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "แกล้งส่งห้องตุ๊กตา",
+          "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+          "tone": "fear",
+          "reply": "เฮ้ย! ไหนบอกไม่มีตุ๊กตา แล้วตัวบนตู้หัวเราะทำไม!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.85, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องมาตรฐานให้",
+          "hint": "สมดุล · พัก 3 คืน",
+          "tone": "rest",
+          "reply": "ดีเลย ขอนอนพักสายตาเอาแรงก่อน",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_heir_mirror_1",
+      "guestTier": "guest_heir",
+      "phobia": "mirror",
+      "mood": "calm",
+      "speakerName": "ทายาทเจ้าของตึกเก่า",
+      "text": "ตึกนี้เคยเป็นของตระกูลฉัน... ขอดูหน่อยว่าดูแลดีแค่ไหน",
+      "choices": [
+        {
+          "label": "เปิดห้องหรูโชว์เลย",
+          "hint": "ค่าห้อง +35% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "แต่งตึกได้สวยกว่าสมัยปู่ฉันอีก รับค่าห้องเต็มไปเลย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.35, "fearMult": 0.8, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "พาเข้าห้องกระจก",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "กระจกบานนี้... ทำไมเห็นเงาคุณปู่ยืนยิ้มอยู่ข้างหลัง!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เล่าเรื่องอดีตตึก",
+          "hint": "เงินสด +55% · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "ขอบใจนะที่ยังไม่ทุบตึกนี้ทิ้ง ฉันจะมาพักบ่อย ๆ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "instantMoneyMult": 0.55, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_heir_mirror_2",
+      "guestTier": "guest_heir",
+      "phobia": "mirror",
+      "mood": "nervous",
+      "speakerName": "ทายาทเจ้าของตึกเก่า",
+      "text": "ตอนเด็กฉันเคยวิ่งหนีจากห้องกระจกชั้นบน คืนนี้ขอกลับมาดูอีกที",
+      "choices": [
+        {
+          "label": "จัดห้องรับรองหรู",
+          "hint": "ค่าห้อง +35% · กลัวลดลง",
+          "tone": "money",
+          "reply": "ขอบคุณที่เตรียมห้องให้อย่างดี รู้สึกเหมือนกลับบ้านเลย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.35, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เปิดห้องกระจกเงา",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "อึก... เงาในกระจกยังจำฉันได้จริง ๆ ด้วย!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้เดินชมตามสบาย",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "ดีเลย ฉันขอค่อย ๆ รื้อความทรงจำคืนนี้หน่อยนะ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_normal_dark_3",
+      "guestTier": "guest_normal",
+      "phobia": "dark",
+      "mood": "calm",
+      "speakerName": "แขกขาจร",
+      "text": "แวะมาทำงานต่างจังหวัดครับ ขอห้องปลั๊กเยอะๆ กับไฟไม่กะพริบนะ",
+      "choices": [
+        {
+          "label": "จัดห้องทำงานไฟจ้า",
+          "hint": "ค่าห้อง +20% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "ดีเลยครับ คืนนี้จะได้ปั่นงานสบายๆ",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.2, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องเทียนสุดโรแมนติก",
+          "hint": "ตรงทางมืด · กลัว +30%",
+          "tone": "fear",
+          "reply": "เอ๊ะ ทำงานใต้แสงเทียนเนี่ยนะ เงาข้างหลังมันขยับปะครับ",
+          "replyMood": "nervous",
+          "effect": { "rateMult": 0.9, "fearMult": 1.3, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขายโคมไฟพกพาเพิ่ม",
+          "hint": "เงินสดทันที · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "มีขายหน้าเคาน์เตอร์ด้วยเหรอครับ เอามาเผื่อเลย",
+          "replyMood": "calm",
+          "effect": { "rateMult": 0.95, "fearMult": 0.95, "instantMoneyMult": 0.45, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_normal_dark_4",
+      "guestTier": "guest_normal",
+      "phobia": "dark",
+      "mood": "nervous",
+      "speakerName": "แขกขาจร",
+      "text": "ในแผนที่ดูสว่างกว่านี้นะครับ ตึกนี้ไฟทางเดินเสียเหรอ",
+      "choices": [
+        {
+          "label": "เปิดไฟสปอตไลต์ต้อนรับ",
+          "hint": "ค่าห้อง +22% · หลอกเบาลง",
+          "tone": "money",
+          "reply": "ค่อยยังชั่วครับ นึกว่าหลงเข้าบ้านผีสิง",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.22, "fearMult": 0.88, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "บอกนี่ธีมประหยัดไฟ",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "ประหยัดไฟจนมองไม่เห็นบันไดเลยเหรอครับเนี่ย",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.88, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้ห้องใกล้ล็อบบี้",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "อยู่ใกล้คนหน่อยก็อุ่นใจดีครับ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_timid_sound_3",
+      "guestTier": "guest_timid",
+      "phobia": "sound",
+      "mood": "nervous",
+      "speakerName": "คนขวัญอ่อน",
+      "text": "แอร์ในห้องเสียงดังไหมคะ หนูสะดุ้งตื่นง่ายมากเลย",
+      "choices": [
+        {
+          "label": "จัดห้องเก็บเสียงเงียบกริบ",
+          "hint": "ค่าห้อง +22% · หลอกเบาลง",
+          "tone": "money",
+          "reply": "ขอบคุณมากค่ะ ค่อยกล้านอนหน่อย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.22, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งเข้าห้องกล่องดนตรี",
+          "hint": "ตรงทางเสียง · กลัว +35%",
+          "tone": "fear",
+          "reply": "เอ๊ะ ใครไขลานเพลงกล่อมเด็กตอนดึกคะเนี่ย!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ขายหูฟังตัดเสียงเพิ่ม",
+          "hint": "เงินสดทันที · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "มีให้เช่าด้วยเหรอคะ เอาเลยค่ะอุ่นใจดี",
+          "replyMood": "calm",
+          "effect": { "rateMult": 0.95, "fearMult": 0.95, "instantMoneyMult": 0.45, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_timid_sound_4",
+      "guestTier": "guest_timid",
+      "phobia": "sound",
+      "mood": "nervous",
+      "speakerName": "คนขวัญอ่อน",
+      "text": "เมื่อกี้เสียงไม้ลั่นข้างบนคือเสียงลมใช่ไหมคะ บอกหนูทีว่าใช่",
+      "choices": [
+        {
+          "label": "ปลอบว่าแค่ลมพัดผ่าน",
+          "hint": "ค่าห้อง +20% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "โล่งอกไปทีค่ะ นึกว่ามีคนเดินอยู่บนเพดาน",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.2, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ยิ้มเงียบๆ แล้วยื่นกุญแจ",
+          "hint": "ตรงทางเสียง · กลัว +32%",
+          "tone": "fear",
+          "reply": "อ้าว ทำไมไม่ตอบล่ะคะ หนูเริ่มใจคอไม่ดีแล้วนะ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.32, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องชั้นล่างใกล้คน",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "อยู่ใกล้เคาน์เตอร์แบบนี้ค่อยหลับลงหน่อยค่ะ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_reviewer_sound_3",
+      "guestTier": "guest_reviewer",
+      "phobia": "sound",
+      "mood": "smug",
+      "speakerName": "นักรีวิวปากแจ๋ว",
+      "text": "เพจผมเน้นจับผิดเรื่องเสียงรบกวน ถ้าคืนนี้มีเสียงแปลกๆ โดนหักดาวแน่",
+      "choices": [
+        {
+          "label": "อัปเกรดห้องเก็บเสียงพรีเมียม",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "หึ บริการไวแบบนี้ค่อยสมกับเรตโรงแรมหน่อย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งไปฟังซาวด์สดทั้งคืน",
+          "hint": "ตรงทางเสียง · กลัว +35%",
+          "tone": "fear",
+          "reply": "เดี๋ยวนะ เสียงกระซิบข้างหูนี่มันมาจากลำโพงตรงไหน!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เชิญตรวจห้องตามสบาย",
+          "hint": "สมดุล · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "ดี เดี๋ยวผมจดละเอียดทุกซอกเลยคอยดู",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_reviewer_sound_4",
+      "guestTier": "guest_reviewer",
+      "phobia": "sound",
+      "mood": "smug",
+      "speakerName": "นักรีวิวปากแจ๋ว",
+      "text": "ลูกเพจบอกว่าโรงแรมนี้มีเสียงเปียโนดังเองตอนตีสาม ผมขอพิสูจน์หน่อย",
+      "choices": [
+        {
+          "label": "ขายแพ็กเกจห้องนักสืบ",
+          "hint": "เงินสดทันที · ค่าห้อง +15%",
+          "tone": "money",
+          "reply": "หัวการค้านะเนี่ย เอาก็เอา เดี๋ยวเบิกค่าคอนเทนต์ได้",
+          "replyMood": "smug",
+          "effect": { "rateMult": 1.15, "fearMult": 0.9, "instantMoneyMult": 0.5, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องติดโถงเสียงสะท้อน",
+          "hint": "ตรงทางเสียง · กลัว +35%",
+          "tone": "fear",
+          "reply": "เฮ้ย ยังไม่ตีสามเลย ทำไมมีเสียงเคาะประตูแล้วล่ะ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้พักห้องเงียบเช็กบรรยากาศ",
+          "hint": "สมดุล · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "โอเค คืนนี้ขอเงียบๆ ก่อน พรุ่งนี้ค่อยเดินเก็บภาพ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_youtuber_doll_3",
+      "guestTier": "guest_youtuber",
+      "phobia": "doll",
+      "mood": "smug",
+      "speakerName": "นักไลฟ์ล่าผี",
+      "text": "คืนนี้ยอดคนดูทะลุหมื่นแน่ครับ ขอห้องที่ของแต่งดูหลอนๆ ขึ้นกล้องหน่อย",
+      "choices": [
+        {
+          "label": "คิดค่าโลเคชันถ่ายทำ",
+          "hint": "เงินสดทันที · ค่าห้อง +20%",
+          "tone": "money",
+          "reply": "จัดไปครับพี่ สปอนเซอร์จ่ายให้ไม่อั้นอยู่แล้ว",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.2, "fearMult": 0.9, "instantMoneyMult": 0.55, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องตุ๊กตาหน้าตาย",
+          "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+          "tone": "fear",
+          "reply": "เห้ย! ตุ๊กตาบนชั้นเมื่อกี้มันหันมามองกล้องผมใช่ไหม!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.92, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องมาตรฐานมุมกว้าง",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "มุมนี้ตั้งขาตั้งกล้องสบายเลยครับ ขอบคุณมาก",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.05, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_youtuber_doll_4",
+      "guestTier": "guest_youtuber",
+      "phobia": "doll",
+      "mood": "happy",
+      "speakerName": "นักไลฟ์ล่าผี",
+      "text": "แชทไลฟ์ท้าให้ผมนอนห้องที่มีของเล่นโบราณครับ มีห้องว่างไหมพี่",
+      "choices": [
+        {
+          "label": "ขายบัตรท้าผีวีไอพี",
+          "hint": "ค่าห้อง +25% · หลอกเบาลง",
+          "tone": "money",
+          "reply": "โอนไวเลยครับ คนดูรอดูคอนเทนต์เดือดๆ อยู่",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.88, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งเข้าห้องตุ๊กตาทั้งตู้",
+          "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+          "tone": "fear",
+          "reply": "แชทครับ! อย่าเพิ่งปั่น มันกะพริบตาจริงๆ เหรอวะ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้เดินถ่ายได้หลายคืน",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "แจ๋วเลยพี่ เดี๋ยวผมทำซีรีส์ 4 ตอนรวด",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_occult_dark_3",
+      "guestTier": "guest_occult",
+      "phobia": "dark",
+      "mood": "happy",
+      "speakerName": "คู่รักสายมู",
+      "text": "หมอดูทักว่าคืนนี้ต้องมาพักตึกเก่าถึงจะดวงความรักพุ่งค่ะ ขอห้องเด็ดๆ นะ",
+      "choices": [
+        {
+          "label": "ขายเซ็ตเทียนเสริมดวงคู่",
+          "hint": "เงินสดทันที · ค่าห้อง +20%",
+          "tone": "money",
+          "reply": "ดีจังเลยค่ะ มีครบจบหน้าเคาน์เตอร์ เอาสองชุดเลย!",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.2, "fearMult": 0.88, "instantMoneyMult": 0.5, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องมืดรับพลังเต็มๆ",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "ที่รัก! ทำไมในห้องมืดจัง มีมือใครมาจับไหล่เค้าอะ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องวิวสวยพักยาว",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "บรรยากาศดีจัง ไว้จะมาสวดมนต์เสริมดวงทุกคืนเลยค่ะ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_occult_dark_4",
+      "guestTier": "guest_occult",
+      "phobia": "dark",
+      "mood": "calm",
+      "speakerName": "คู่รักสายมู",
+      "text": "เราพกเครื่องรางมาเต็มกระเป๋าเลยค่ะ แต่แอบหวั่นๆ ตอนปิดไฟนอนเหมือนกัน",
+      "choices": [
+        {
+          "label": "เปิดไฟสีส้มอุ่นๆ ให้",
+          "hint": "ค่าห้อง +22% · หลอกเบาลง",
+          "tone": "money",
+          "reply": "น่ารักมากเลยค่ะ แสงแบบนี้ถ่ายรูปคู่สวยสุดๆ",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.22, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "แนะนำห้องเทียนดับง่าย",
+          "hint": "ตรงทางมืด · กลัว +32%",
+          "tone": "fear",
+          "reply": "ว้าย ลมมาจากไหนดับเทียนพรึ่บเลยอะที่รัก!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.32, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องคู่มาตรฐาน",
+          "hint": "สมดุล · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "โอเคค่ะ แค่นอนจับมือกันไว้ก็อุ่นใจแล้ว",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_exorcist_doll_3",
+      "guestTier": "guest_exorcist",
+      "phobia": "doll",
+      "mood": "smug",
+      "speakerName": "หมอผีตกอับ",
+      "text": "ข้าได้กลิ่นไอวิญญาณแรงมากจากตึกนี้ ขอพักเช็กพิกัดหน่อย ค่าห้องลดได้ไหม",
+      "choices": [
+        {
+          "label": "คิดราคาเต็มไม่มีลด",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "โหดกว่าผีก็ค่าห้องนี่แหละ เออ จ่ายก็ได้วะ",
+          "replyMood": "nervous",
+          "effect": { "rateMult": 1.25, "fearMult": 0.88, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งไปห้องตุ๊กตาต้องสาป",
+          "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+          "tone": "fear",
+          "reply": "เดี๋ยว! ยันต์ข้าใช้กับตุ๊กตาไม่ได้ผลเรอะ ถอยก่อน!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้พักยาวแลกช่วยดูตึก",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "เข้าท่า คืนนี้ข้าขอนอนเอาแรงก่อนแล้วกัน",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.0, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_exorcist_doll_4",
+      "guestTier": "guest_exorcist",
+      "phobia": "doll",
+      "mood": "calm",
+      "speakerName": "หมอผีตกอับ",
+      "text": "ดาบไม้ข้าเพิ่งเหลาใหม่เอี่ยม ตึกนี้มีผีตัวไหนกล้าโผล่มาทักไหมล่ะ",
+      "choices": [
+        {
+          "label": "ขายน้ำมนต์ขวดพิเศษให้",
+          "hint": "เงินสดทันที · พัก 3 คืน",
+          "tone": "money",
+          "reply": "เออ ของดีจริงแฮะ ข้าเหมาไว้สำรองสองขวดเลย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.15, "fearMult": 0.9, "instantMoneyMult": 0.5, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องดอลลี่ให้ลองวิชา",
+          "hint": "ตรงทางตุ๊กตา · กลัว +35%",
+          "tone": "fear",
+          "reply": "เฮ้ย ตุ๊กตานั่นมันไม่กลัวดาบไม้แถมเดินเข้าหาข้า!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องสงบให้นั่งสมาธิ",
+          "hint": "สมดุล · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "ดี ข้าจะได้พักตั้งหลักสักสองสามคืน",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_vip_mirror_3",
+      "guestTier": "guest_vip",
+      "phobia": "mirror",
+      "mood": "smug",
+      "speakerName": "แขกวีไอพี",
+      "text": "ผมต้องการความเป็นส่วนตัวสูงสุด และช่วยคลุมกระจกบานใหญ่ในห้องด้วยนะ",
+      "choices": [
+        {
+          "label": "จัดห้องสวีตไร้กระจก",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "รู้ใจลูกค้าแบบนี้ เดี๋ยวทิปหนักให้เลย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องกระจกรอบด้าน",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "เดี๋ยวนะ ทำไมเงาผมในกระจกมันโบกมือทั้งที่ผมยืนนิ่ง!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.92, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องหรูพักยาว",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "โอเคเลยครับ ขออย่าให้ใครมารบกวนก็พอ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.08, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_vip_mirror_4",
+      "guestTier": "guest_vip",
+      "phobia": "mirror",
+      "mood": "calm",
+      "speakerName": "แขกวีไอพี",
+      "text": "ผมหนีนักข่าวมาพักเงียบๆ ขอห้องที่หรูที่สุดและเช็กอินแบบไม่ลงชื่อได้ไหม",
+      "choices": [
+        {
+          "label": "เก็บค่าปิดความลับพิเศษ",
+          "hint": "เงินสดทันที · ค่าห้อง +20%",
+          "tone": "money",
+          "reply": "มืออาชีพมากครับ เรื่องเงินไม่ใช่ปัญหา",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.2, "fearMult": 0.88, "instantMoneyMult": 0.55, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เปิดห้องกระจกเงาให้เลย",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "นี่ไม่มีนักข่าวก็จริง แต่ทำไมในกระจกมีคนจ้องผมอยู่!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องส่วนตัวชั้นบน",
+          "hint": "สมดุล · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "เงียบสงบดีมาก ขอบคุณที่ดูแลครับ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_heir_mirror_3",
+      "guestTier": "guest_heir",
+      "phobia": "mirror",
+      "mood": "calm",
+      "speakerName": "ทายาทเจ้าของตึกเก่า",
+      "text": "กระจกโบราณชั้นบนยังอยู่ครบไหม ฉันจำได้ว่าตอนเด็กๆ เคยเห็นเงาแปลกๆ ในนั้น",
+      "choices": [
+        {
+          "label": "จัดห้องรับรองทายาท",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "ขอบใจนะ ยังดูแลตึกของคุณปู่ได้ดีเหมือนเดิมเลย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "พาไปดูห้องกระจกโบราณ",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "อึก! เงาในกระจกนั่นยังจำหน้าฉันได้อยู่เลยเหรอ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.92, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้พักห้องเดิมของคุณปู่",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "คิดถึงกลิ่นไม้เก่าแบบนี้จัง ขออยู่หลายคืนหน่อยนะ",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_heir_mirror_4",
+      "guestTier": "guest_heir",
+      "phobia": "mirror",
+      "mood": "nervous",
+      "speakerName": "ทายาทเจ้าของตึกเก่า",
+      "text": "ฉันมาเซ็นเอกสารที่ดินแถวนี้ แวะค้างตึกเก่าหน่อย… หวังว่าของในห้องจะไม่ขยับเองนะ",
+      "choices": [
+        {
+          "label": "จัดห้องใหม่เอี่ยมให้พัก",
+          "hint": "เงินสดทันที · ค่าห้อง +18%",
+          "tone": "money",
+          "reply": "โล่งใจหน่อย ฉันแถมค่าบำรุงตึกให้ด้วยเลย",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.18, "fearMult": 0.88, "instantMoneyMult": 0.5, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องกระจกเงาบานใหญ่",
+          "hint": "ตรงทางกระจก · กลัว +35%",
+          "tone": "fear",
+          "reply": "ว้าย! เงาในกระจกมันยิ้มให้ฉันก่อนที่ฉันจะยิ้มอีก!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.9, "fearMult": 1.35, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องสงบให้เคลียร์งาน",
+          "hint": "สมดุล · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "ดีเลย จะได้รีบอ่านเอกสารให้จบๆ ไป",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.05, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_tycoon_dark_3",
+      "guestTier": "guest_tycoon",
+      "phobia": "dark",
+      "mood": "smug",
+      "speakerName": "เสี่ยกระเป๋าหนัก",
+      "text": "ป๋าได้ยินว่าโรงแรมนี้กำลังมาแรง เอาห้องแพงสุดมาเลย เงินไม่เกี่ยง!",
+      "choices": [
+        {
+          "label": "เปิดห้องท็อปสุดพร้อมแชมเปญ",
+          "hint": "เงินสดทันที · ค่าห้อง +25%",
+          "tone": "money",
+          "reply": "แบบนี้สิถึงคุยกันรู้เรื่อง รูดบัตรไปเลยไอ้น้อง!",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.85, "instantMoneyMult": 0.6, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องเทียนสุดลึกลับ",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "เฮ้ย ทำไมไฟมันหรี่เองวะ ป๋าไม่ขำนะเว้ย!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.95, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัดห้องหรูให้พักยาวๆ",
+          "hint": "สมดุล · พักยาว 4 คืน",
+          "tone": "rest",
+          "reply": "ดีมาก ป๋าจะนอนดูทำเลเผื่อมาลงทุนด้วย",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.1, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "reg_tycoon_dark_4",
+      "guestTier": "guest_tycoon",
+      "phobia": "dark",
+      "mood": "calm",
+      "speakerName": "เสี่ยกระเป๋าหนัก",
+      "text": "ป๋าไม่เชื่อเรื่องผีหรอกนะ แต่อย่าให้ไฟดับตอนกลางคืนล่ะ ป๋าไม่ชอบที่มืด",
+      "choices": [
+        {
+          "label": "รับรองไฟสว่างยันเช้า",
+          "hint": "ค่าห้อง +25% · หลอกยากขึ้น",
+          "tone": "money",
+          "reply": "เยี่ยม! บริการดีแบบนี้เดี๋ยวป๋าแนะนำเพื่อนมาพักอีก",
+          "replyMood": "happy",
+          "effect": { "rateMult": 1.25, "fearMult": 0.85, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งเข้าห้องมืดทดสอบใจ",
+          "hint": "ตรงทางมืด · กลัว +35%",
+          "tone": "fear",
+          "reply": "ว๊าก! ใครมาเป่าลมใส่ต้นคอป๋าในความมืดวะ!",
+          "replyMood": "shock",
+          "effect": { "rateMult": 0.92, "fearMult": 1.35, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "แถมโคมไฟหรูให้ข้างเตียง",
+          "hint": "สมดุล · พัก 4 คืน",
+          "tone": "rest",
+          "reply": "เข้าท่าดีนี่ ป๋าขอพักยาวๆ สี่คืนเลยแล้วกัน",
+          "replyMood": "calm",
+          "effect": { "rateMult": 1.08, "fearMult": 1.0, "stayNights": 4 },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    }
+  ],
+  "holiday": [
+    {
+      "id": "hol_tour_group",
+      "guestTier": "guest_normal",
+      "phobia": "dark",
+      "eventId": "long_weekend",
+      "mood": "happy",
+      "speakerName": "ไกด์กรุ๊ปทัวร์",
+      "text": "หยุดยาวโรงแรมเต็มหมดเลยครับ ขอเหมา 4 ห้องรวดได้ไหม",
+      "choices": [
+        {
+          "label": "เหมาเต็ม 4 ห้อง",
+          "hint": "4 ห้อง · เงิน +35% · ผีล้าไว",
+          "tone": "money",
+          "reply": "เยี่ยมเลยครับ เดี๋ยวเรียกลูกทัวร์ลงรถเลย",
+          "replyMood": "happy",
+          "effect": { "fillRooms": 4, "rateMult": 1.35, "fearMult": 0.9, "staminaCostMult": 1.35, "stayNights": 2 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ขายโปรทัวร์หลอน",
+          "hint": "3 ห้อง · กลัว +35% · ผีล้าไว",
+          "tone": "fear",
+          "reply": "มีทัวร์ท้าผีแถมด้วยเหรอ ลูกทัวร์กรี๊ดแน่",
+          "replyMood": "nervous",
+          "effect": { "fillRooms": 3, "rateMult": 1.0, "fearMult": 1.35, "staminaCostMult": 1.25, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "รับแค่ 2 ห้องพอ",
+          "hint": "2 ห้อง · ผีไม่ล้า · 3 คืน",
+          "tone": "rest",
+          "reply": "ได้เท่านี้ก็ยังดีครับ ขอบคุณมาก",
+          "replyMood": "calm",
+          "effect": { "fillRooms": 2, "rateMult": 1.1, "fearMult": 1.0, "staminaCostMult": 1.0, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "hol_rainstorm_family",
+      "guestTier": "guest_timid",
+      "phobia": "sound",
+      "eventId": "long_weekend",
+      "mood": "nervous",
+      "speakerName": "หัวหน้าครอบครัวหนีฝน",
+      "text": "ฝนถล่มรถติดหนักมากครับ ขอนอนค้างทั้งบ้าน 3 ห้องด่วนเลย",
+      "choices": [
+        {
+          "label": "คิดราคาคืนฝนตก",
+          "hint": "3 ห้อง · เงินสด +60% · ล้าไว",
+          "tone": "money",
+          "reply": "แพงหน่อยก็ยอมครับ เปียกกันทั้งบ้านแล้ว",
+          "replyMood": "nervous",
+          "effect": { "fillRooms": 3, "rateMult": 1.25, "fearMult": 0.9, "instantMoneyMult": 0.6, "staminaCostMult": 1.2, "stayNights": 2 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ส่งเข้าโซนเสียงฝน",
+          "hint": "3 ห้อง · กลัว +35% · ทางเสียง",
+          "tone": "fear",
+          "reply": "เสียงฟ้าร้องกับเสียงเคาะมันดังพร้อมกันเลยนะ",
+          "replyMood": "shock",
+          "effect": { "fillRooms": 3, "rateMult": 0.95, "fearMult": 1.35, "staminaCostMult": 1.25, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "รับ 2 ห้องแถมผ้า",
+          "hint": "2 ห้อง · ผีไม่ล้า · 3 คืน",
+          "tone": "rest",
+          "reply": "ใจดีจังเลยครับ รอดตายแล้วคืนนี้",
+          "replyMood": "happy",
+          "effect": { "fillRooms": 2, "rateMult": 1.1, "fearMult": 0.95, "staminaCostMult": 1.0, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "hol_streamer_crew",
+      "guestTier": "guest_youtuber",
+      "phobia": "doll",
+      "eventId": "long_weekend",
+      "mood": "smug",
+      "speakerName": "หัวหน้าแก๊งนักไลฟ์",
+      "text": "คืนหยุดยาวแก๊งเรามาถ่ายตอนพิเศษ ขอเหมา 4 ห้องจัดเต็มเลย",
+      "choices": [
+        {
+          "label": "เก็บค่าเหมาโลเคชัน",
+          "hint": "4 ห้อง · เงินสด +75% · ล้าไว",
+          "tone": "money",
+          "reply": "โอเคเลยพี่ เดี๋ยวทีมงานขนกล้องขึ้นตึกเลย",
+          "replyMood": "smug",
+          "effect": { "fillRooms": 4, "rateMult": 1.25, "fearMult": 0.9, "instantMoneyMult": 0.75, "staminaCostMult": 1.4, "stayNights": 2 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "ปล่อยผีลุยกลางไลฟ์",
+          "hint": "3 ห้อง · กลัว +35% · ผีล้าไว",
+          "tone": "fear",
+          "reply": "เอาจริงดิพี่ ตุ๊กตานั่นมันเดินเข้าเฟรมเองได้ไง",
+          "replyMood": "shock",
+          "effect": { "fillRooms": 3, "rateMult": 1.05, "fearMult": 1.35, "staminaCostMult": 1.35, "stayNights": 2, "themeHint": "dollhouse" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "ให้เหมาแค่ 2 ห้อง",
+          "hint": "รับ 2 ห้อง · ผีไม่ล้า · สมดุล",
+          "tone": "rest",
+          "reply": "ได้ครับ เดี๋ยวแบ่งคิวกันถ่ายไม่เสียงดัง",
+          "replyMood": "calm",
+          "effect": { "fillRooms": 2, "rateMult": 1.1, "fearMult": 1.1, "staminaCostMult": 1.05, "stayNights": 3 },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "hol_vip_retreat",
+      "guestTier": "guest_vip",
+      "phobia": "mirror",
+      "eventId": "long_weekend",
+      "mood": "calm",
+      "speakerName": "เลขาเสี่ยวีไอพี",
+      "text": "ท่านกับแขกคนสำคัญมาพักหยุดยาว ขอเปิดห้องหรู 3 ห้องค่ะ",
+      "choices": [
+        {
+          "label": "เปิดชั้นหรูรับเหมา",
+          "hint": "3 ห้อง · เงิน +35% · หลอกยาก",
+          "tone": "money",
+          "reply": "เรียบร้อยค่ะ ยอดโอนเข้าบัญชีโรงแรมแล้วนะคะ",
+          "replyMood": "happy",
+          "effect": { "fillRooms": 3, "rateMult": 1.35, "fearMult": 0.85, "staminaCostMult": 1.2, "stayNights": 3 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดห้องกระจกยกแถบ",
+          "hint": "3 ห้อง · กลัว +35% · ผีล้าไว",
+          "tone": "fear",
+          "reply": "เอ๊ะ กระจกตรงโถงทำไมมีเงาคนเกินมาหนึ่งคนคะ",
+          "replyMood": "shock",
+          "effect": { "fillRooms": 3, "rateMult": 1.0, "fearMult": 1.35, "staminaCostMult": 1.3, "stayNights": 2, "themeHint": "mirror_hall" },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "จัด 2 ห้องส่วนตัว",
+          "hint": "2 ห้อง · ผีไม่ล้า · 3 คืน",
+          "tone": "rest",
+          "reply": "เป็นส่วนตัวดีค่ะ ท่านน่าจะชอบเลย",
+          "replyMood": "calm",
+          "effect": { "fillRooms": 2, "rateMult": 1.15, "fearMult": 1.0, "staminaCostMult": 1.0, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "hol_occult_club",
+      "guestTier": "guest_occult",
+      "phobia": "dark",
+      "eventId": "long_weekend",
+      "mood": "happy",
+      "speakerName": "ชมรมคู่รักสายมู",
+      "text": "หยุดยาวนี้ชมรมสายมูนัดมาทริปเสริมดวงกันค่ะ ขอเหมา 3 ห้องติดกันเลย!",
+      "choices": [
+        {
+          "label": "ขายแพ็กเกจเสริมดวงยกแก๊ง",
+          "hint": "3 ห้อง · เงินสด +65% · ล้าไว",
+          "tone": "money",
+          "reply": "คุ้มมากค่ะ เดี๋ยวชวนเพื่อนในกลุ่มโอนพร้อมกันเลย",
+          "replyMood": "happy",
+          "effect": { "fillRooms": 3, "rateMult": 1.25, "fearMult": 0.9, "instantMoneyMult": 0.65, "staminaCostMult": 1.25, "stayNights": 2 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "เปิดโซนเทียนรับพลังเต็มๆ",
+          "hint": "3 ห้อง · กลัว +35% · ทางมืด",
+          "tone": "fear",
+          "reply": "กรี๊ด! ลมพัดเทียนดับพร้อมกันสามห้องเลยค่ะที่รัก!",
+          "replyMood": "shock",
+          "effect": { "fillRooms": 3, "rateMult": 0.98, "fearMult": 1.35, "staminaCostMult": 1.3, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "รับ 2 ห้องให้พักสบายๆ",
+          "hint": "2 ห้อง · ผีไม่ล้า · 3 คืน",
+          "tone": "rest",
+          "reply": "น่ารักมากค่ะ ขออยู่ยาวๆ สักสามคืนเลยนะ",
+          "replyMood": "calm",
+          "effect": { "fillRooms": 2, "rateMult": 1.12, "fearMult": 1.0, "staminaCostMult": 1.0, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "sparkle", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "hol_critic_summit",
+      "guestTier": "guest_reviewer",
+      "phobia": "sound",
+      "eventId": "long_weekend",
+      "mood": "smug",
+      "speakerName": "แก๊งนักรีวิวสายโหด",
+      "text": "หยุดยาวนี้รวมตัวเพจรีวิวมาให้คะแนนพร้อมกัน ขอเปิด 3 ห้องเทียบกันชัดๆ เลย",
+      "choices": [
+        {
+          "label": "จัดห้องหรูโชว์มาตรฐาน",
+          "hint": "3 ห้อง · เงิน +35% · หลอกยาก",
+          "tone": "money",
+          "reply": "โอโห ทุ่มทุนขนาดนี้ เดี๋ยวเขียนชมให้ยาวๆ เลย",
+          "replyMood": "happy",
+          "effect": { "fillRooms": 3, "rateMult": 1.35, "fearMult": 0.85, "staminaCostMult": 1.2, "stayNights": 2 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดโซนเสียงหลอนรอบทิศ",
+          "hint": "3 ห้อง · กลัว +35% · ทางเสียง",
+          "tone": "fear",
+          "reply": "เฮ้ย! เสียงเคาะผนังมันดังตอบกันสามห้องเลยเว้ย!",
+          "replyMood": "shock",
+          "effect": { "fillRooms": 3, "rateMult": 1.0, "fearMult": 1.35, "staminaCostMult": 1.3, "stayNights": 2, "themeHint": "musicbox" },
+          "juice": { "anim": "shake", "fx": "alert_pop", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เปิดให้แค่ 2 ห้องพอ",
+          "hint": "2 ห้อง · ผีไม่ล้า · 3 คืน",
+          "tone": "rest",
+          "reply": "ได้ เดี๋ยวผลัดกันเดินสำรวจให้ครบทุกชั้นเอง",
+          "replyMood": "calm",
+          "effect": { "fillRooms": 2, "rateMult": 1.1, "fearMult": 1.05, "staminaCostMult": 1.0, "stayNights": 3 },
+          "juice": { "anim": "popup_open", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    },
+    {
+      "id": "hol_tycoon_party",
+      "guestTier": "guest_tycoon",
+      "phobia": "dark",
+      "eventId": "long_weekend",
+      "mood": "smug",
+      "speakerName": "ก๊วนเสี่ยกระเป๋าหนัก",
+      "text": "หยุดยาวนี้ป๋าพาลูกน้องมาเลี้ยงปิดงบ ขอเหมา 4 ห้องรวด เงินสดพร้อมโอน!",
+      "choices": [
+        {
+          "label": "เหมาชั้นพรีเมียม 4 ห้อง",
+          "hint": "4 ห้อง · เงินสด +80% · ล้าไว",
+          "tone": "money",
+          "reply": "ใจถึงแบบนี้ป๋าชอบ! โอนเต็มจำนวนบวกทิปเลย!",
+          "replyMood": "happy",
+          "effect": { "fillRooms": 4, "rateMult": 1.3, "fearMult": 0.88, "instantMoneyMult": 0.8, "staminaCostMult": 1.35, "stayNights": 2 },
+          "juice": { "anim": "bounce", "fx": "cash_burst", "sfx": "bell_ding" }
+        },
+        {
+          "label": "จัดปาร์ตี้ท้าผีในความมืด",
+          "hint": "3 ห้อง · กลัว +35% · ทางมืด",
+          "tone": "fear",
+          "reply": "เฮ้ย! ใครปิดไฟกลางงานเลี้ยง ป๋าเหยียบหางใครวะเนี่ย!",
+          "replyMood": "shock",
+          "effect": { "fillRooms": 3, "rateMult": 1.05, "fearMult": 1.35, "staminaCostMult": 1.3, "stayNights": 2, "themeHint": "candle" },
+          "juice": { "anim": "shake", "fx": "sparkle", "sfx": "stamp_thud" }
+        },
+        {
+          "label": "เปิด 2 ห้องรับรองก๊วนป๋า",
+          "hint": "2 ห้อง · ผีไม่ล้า · 3 คืน",
+          "tone": "rest",
+          "reply": "เออ สบายๆ ไม่ต้องวุ่นวาย ป๋าพักยาวสามคืนเลย",
+          "replyMood": "calm",
+          "effect": { "fillRooms": 2, "rateMult": 1.15, "fearMult": 1.0, "staminaCostMult": 1.0, "stayNights": 3 },
+          "juice": { "anim": "sway", "fx": "dust_mote", "sfx": "paper_flip" }
+        }
+      ]
+    }
+  ]
+}
