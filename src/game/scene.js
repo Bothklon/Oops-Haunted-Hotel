@@ -1,6 +1,6 @@
 // Pixi rendering of the 2D-expandable Modular Haunted Hotel. Reads state, never changes it.
 // Features: Central Elevator + Stairs, Animated Walking Paper-Doll Guests, 2D Pan + Zoom Camera, 2D Viewport Culling.
-import { Container, Sprite, TilingSprite, Text, Graphics } from '../../vendor/pixi.min.mjs';
+import { Container, Sprite, Texture, TilingSprite, Text, Graphics } from '../../vendor/pixi.min.mjs';
 import { glowTexture } from '../../engine/textures.js';
 import { createSpring } from '../../engine/spring.js';
 import { createPool } from '../../engine/pool.js';
@@ -181,7 +181,11 @@ export function createScene(world, { onLobbyTap, onRoomTap, onEmptyRoomTap, onGh
   const frame = front.addChild(sprite(art.frame(), art.FRAME.x, art.FRAME.y));
 
   // Elevator cable + brass cabin (persistent in shaftActors)
-  const cable = shaftActors.addChild(new Graphics());
+  const cable = shaftActors.addChild(new Sprite(Texture.WHITE)); // stretched, never redrawn
+  cable.anchor.set(0.5, 0);
+  cable.tint = 0xd9a94a;
+  cable.alpha = 0.75;
+  cable.position.set(ELEV_X, FLOOR_Y[3] - 4);
   const cabinContainer = shaftActors.addChild(new Container());
   cabinContainer.addChild(sprite(elevatorCabin(), 0, 0, 0.5, 0.5));
   const cabinBounce = createSpring(0, 180, 12);
@@ -909,6 +913,9 @@ export function createScene(world, { onLobbyTap, onRoomTap, onEmptyRoomTap, onGh
     skies[0].alpha = 1;
     skies[1].alpha = smooth(0.02, 0.24);
     skies[2].alpha = smooth(0.74, 1);
+    // A fully clear sky, or one behind a solid sky, still costs a whole screen of drawing.
+    const solid = skies[2].alpha === 1 ? 2 : skies[1].alpha === 1 ? 1 : 0;
+    skies.forEach((s, i) => { s.visible = i >= solid && s.alpha > 0; });
     moon.y = 62 - Math.sin(p * Math.PI) * 22;
   }
 
@@ -938,8 +945,7 @@ export function createScene(world, { onLobbyTap, onRoomTap, onEmptyRoomTap, onGh
     cabinContainer.position.set(ELEV_X, elevator.y + bounce * 0.15);
 
     // Draw elevator suspension cable from top of shaft to cabin roof
-    cable.clear();
-    cable.moveTo(ELEV_X, FLOOR_Y[3] - 4).lineTo(ELEV_X, cabinContainer.y - 24).stroke({ color: 0xd9a94a, width: 1.5, alpha: 0.75 });
+    cable.setSize(1.5, Math.max(1, cabinContainer.y - 24 - cable.y));
 
     // 2. Update Walking Guests
     const walkSpeed = 68, reduced = reducedMotion();
@@ -1251,6 +1257,8 @@ export function createScene(world, { onLobbyTap, onRoomTap, onEmptyRoomTap, onGh
       eventWash.alpha = 0;
     }
 
+    eventWash.visible = eventWash.alpha > 0;
+
     for (const l of lamps) {
       if (rooms[l.roomIdx]?.container.visible) {
         l.glow.alpha = (l.base + Math.sin(time * 3 + l.phase) * 0.02) * outageFlicker;
@@ -1340,7 +1348,7 @@ export function createScene(world, { onLobbyTap, onRoomTap, onEmptyRoomTap, onGh
   setPlayerAvatar(mgr.avatar);
   setTime(0);
   return {
-    build, scare, payday, setTime, setNightEvent, update, parallax, kickBookBounce,
+    build, scare, payday, setTime, setNightEvent, setGrain: (on) => { overlay.visible = on; }, update, parallax, kickBookBounce,
     panBy, setZoom, zoomBy, toggleOverview, focusFloor, startNightWalk, dispatchGuestCheckIn,
     setPlayerAvatar, setManagerWarp, setManagerSkillVisual, triggerManagerSkillFx, commandManager, stats,
   };

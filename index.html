@@ -480,6 +480,17 @@
 
           <section class="set-group">
             <h3 class="set-group-title">การแสดงผลและความลื่นไหล</h3>
+            <div class="set-row is-col">
+              <div class="set-row-info">
+                <b id="setGfxLabel">โหมดภาพ</b>
+                <small>เกมกระตุกให้เลือก "ลื่น" ภาพตึกจะนุ่มลงเล็กน้อย ส่วน "อัตโนมัติ" เกมปรับให้ตามเครื่อง</small>
+              </div>
+              <div id="setGfx" class="set-choice" role="radiogroup" aria-labelledby="setGfxLabel">
+                <button class="set-toggle" type="button" role="radio" data-gfx="auto" aria-checked="true">อัตโนมัติ</button>
+                <button class="set-toggle" type="button" role="radio" data-gfx="sharp" aria-checked="false">คมชัด</button>
+                <button class="set-toggle" type="button" role="radio" data-gfx="smooth" aria-checked="false">ลื่น</button>
+              </div>
+            </div>
             <div class="set-row">
               <div class="set-row-info">
                 <b>ลดแอนิเมชัน</b>

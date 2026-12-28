@@ -1234,6 +1234,17 @@
   box-shadow: inset 1.5px 1.5px 0 #5aa488, 0 2px 6px rgba(22, 27, 51, 0.25);
 }
 
+/* Picture mode: three equal buttons on one line */
+.set-choice {
+  display: flex;
+  gap: 8px;
+}
+.set-choice .set-toggle {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 6px;
+}
+
 .set-action-btn {
   background: #2a2142;
   color: var(--rim);

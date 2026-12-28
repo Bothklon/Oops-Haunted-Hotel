@@ -215,7 +215,23 @@ function persist() {
 await Promise.all([`600 14px ${FONT}`, `700 15px ${TITLE_FONT}`].map((f) => document.fonts.load(f, 'กขOops'))).catch(() => {});
 document.documentElement.style.setProperty('--paper', `url(${paperUrl('#f4e8d0')})`);
 
-const { app, world } = await createStage($('stage'), { width: W, height: H, background: 0x1d2142, onLost: () => location.reload() });
+// The picture mode the player picked stays. What 'auto' found for this phone is kept for 3 days, then measured again.
+const GFX_KEY = 'oopsHotel.pref.gfx', GFX_KEEP_MS = 3 * 864e5;
+function savedGfx() {
+  try {
+    const g = JSON.parse(localStorage.getItem(GFX_KEY));
+    return g && (g.mode !== 'auto' || Date.now() - g.at < GFX_KEEP_MS) ? g : null;
+  } catch { return null; }
+}
+const { app, world, quality } = await createStage($('stage'), {
+  width: W, height: H, background: 0x1d2142, onLost: () => location.reload(),
+  isCovered: () => activeOverlay !== null || !$('modal').hidden || !$('introModal').hidden,
+  savedQuality: savedGfx(),
+  onQuality: (level, save) => {
+    scene.setGrain(level.grain);
+    try { localStorage.setItem(GFX_KEY, JSON.stringify({ ...save, at: Date.now() })); } catch { /* private mode */ }
+  },
+});
 warmPhase1Textures(app.renderer);
 warmCounterTextures(app.renderer);
 warmLobbyTextures(app.renderer, lobbyTierForState(cfg, state));
@@ -796,6 +812,8 @@ function renderSettings() {
   const rmBtn = $('setReduceMotionToggle');
   rmBtn.setAttribute('aria-checked', String(reduceMotionEnabled));
   rmBtn.textContent = reduceMotionEnabled ? 'เปิด' : 'ปิด';
+
+  for (const b of $('setGfx').children) b.setAttribute('aria-checked', String(b.dataset.gfx === quality.mode));
 
   const cycle = state.meta?.cycle ?? 0;
   const ngLabel = cycle > 0 ? ` · รอบ NG+${cycle}` : '';
@@ -2213,6 +2231,14 @@ if ($('setBgmToggle')) {
 $('setReduceMotionToggle').onclick = () => {
   sfx.unlock();
   applyReduceMotion(saveReduceMotionPref(window.localStorage, !reduceMotionEnabled));
+  sfx.play('ui_tap');
+  renderSettings();
+};
+$('setGfx').onclick = (e) => {
+  const mode = e.target.closest('[data-gfx]')?.dataset.gfx;
+  if (!mode) return;
+  sfx.unlock();
+  quality.setMode(mode, performance.now());
   sfx.play('ui_tap');
   renderSettings();
 };
@@ -3703,3 +3729,20 @@ app.ticker.add((t) => {
     }
   }
 });
+
+scene.setGrain(quality.level.grain);
+
+// Pages draw their pictures on first open, which froze slow phones for a moment. Draw the big ones
+// now, before the building moves, and the small ones one at a time while the player is not touching it.
+{
+  showroomBackdropUrl();
+  counterSceneUrls('guest', activeEventDef(eventsCfg, state) ? 'holiday' : null);
+  counterSceneUrls('ghost');
+  const steps = (cfg.roomFurniture?.items ?? []).filter((it) => it.slot === 'wall').map((it) => () => roomFurnArt?.roomFurnitureThumbUrl?.(it.id));
+  const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 60));
+  const next = () => idle(() => {
+    if (!pointers.size && activeOverlay === null) { try { steps.shift()?.(); } catch { steps.length = 0; } }
+    if (steps.length) setTimeout(next, 150);
+  });
+  setTimeout(next, 2500);
+}
