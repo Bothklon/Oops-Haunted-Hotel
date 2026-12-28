@@ -7,6 +7,9 @@ import {
   GUIDE_HINTS_KEY,
   loadReduceMotionPref,
   saveReduceMotionPref,
+  loadTimeSpeedPref,
+  saveTimeSpeedPref,
+  nextTimeSpeed,
   normalizeGuideSteps,
   shouldAutoStartGuide,
   markGuideDone,
@@ -146,4 +149,22 @@ test('one-time contextual hints fire once per id and support JSON overrides', ()
     getContextHint({ contextHints: { first_office_open: 'ข้อความใหม่จาก JSON' } }, 'first_office_open'),
     'ข้อความใหม่จาก JSON',
   );
+});
+
+test('time speed cycles x1 -> x2 -> x4 -> x1, persists, and ignores values that are not on the list', () => {
+  const speeds = JSON.parse(readFileSync(new URL('../data/balance.json', import.meta.url), 'utf8')).timeSpeeds;
+  assert.deepEqual(speeds, [1, 2, 4]);
+  assert.equal(nextTimeSpeed(speeds, 1), 2);
+  assert.equal(nextTimeSpeed(speeds, 2), 4);
+  assert.equal(nextTimeSpeed(speeds, 4), 1);
+
+  const mem = makeMemStorage();
+  assert.equal(loadTimeSpeedPref(mem, speeds), 1);
+  saveTimeSpeedPref(mem, 4);
+  assert.equal(loadTimeSpeedPref(mem, speeds), 4);
+  for (const bad of ['99', 'abc', '-2', '']) {
+    mem.setItem('oopsHotel.pref.timeSpeed', bad);
+    assert.equal(loadTimeSpeedPref(mem, speeds), 1);
+  }
+  assert.equal(loadTimeSpeedPref(null, undefined), 1);
 });

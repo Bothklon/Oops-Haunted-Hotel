@@ -12,6 +12,9 @@ import { ghostLook } from '../logic/ghost-gear.js';
 import { ghostScarePose } from '../art/ghost-scares.js';
 
 const DESK_HIDDEN = 20; // px of a lobby ghost that stay behind the desk or sofa
+// How far a finger may drift and still count as a tap: a thumb on a phone easily rolls 10 px.
+export const TAP_SLOP = 18;
+
 export const reducedMotion = () => globalThis.document?.documentElement?.dataset?.reduceMotion === '1'
   || Boolean(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
@@ -88,7 +91,7 @@ export function createGhostPeek(layer, { lobbyY, onGhostTap, options } = {}) {
         let down = null;
         c.on('pointerdown', (e) => { down = { x: e.global.x, y: e.global.y }; director.hold(member.uid); });
         c.on('pointertap', (e) => {
-          if (down && Math.hypot(e.global.x - down.x, e.global.y - down.y) > 8) return;
+          if (down && Math.hypot(e.global.x - down.x, e.global.y - down.y) > TAP_SLOP) return;
           onGhostTap(member.uid);
         });
       }

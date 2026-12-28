@@ -210,6 +210,14 @@
   padding: 6px 12px;
 }
 /* Showroom: single-screen layout with horizontal snap tray matching Manager's Room */
+/* Short phones: rows keep their height and the page scrolls, so the buy buttons are never cut off. */
+#showroomModal.is-book-fullscreen .counter-body > *,
+.is-book-fullscreen .mroom-body > * {
+  flex-shrink: 0;
+}
+#showroomModal.is-book-fullscreen .showroom-stage {
+  max-height: clamp(104px, calc(100dvh - 540px), 29dvh);
+}
 #showroomModal.is-book-fullscreen .counter-body {
   gap: 6px;
   padding: 8px 14px calc(12px + env(safe-area-inset-bottom)) 18px;

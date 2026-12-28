@@ -7,7 +7,7 @@ import { createPool } from '../../engine/pool.js';
 import { bake, sprite, noiseTile, canvas as makeCanvas } from '../art/paint.js';
 import * as art from '../art/pieces.js';
 import { ROOF_HIDEOUTS } from '../art/roof-hideouts.js';
-import { createGhostPeek, roofHideoutSprites, reducedMotion } from './ghost-peek.js';
+import { createGhostPeek, roofHideoutSprites, reducedMotion, TAP_SLOP } from './ghost-peek.js';
 import { createRoomGuest } from './room-guest.js';
 import { SEAT_X } from '../logic/guest-routine.js';
 import { themeOverlay, matchSpark } from '../art/themes.js';
@@ -43,7 +43,7 @@ const THEME_GLOW = {
   mirror_hall: 0x7ff5d4,
 };
 
-export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOptions, guestOptions } = {}) {
+export function createScene(world, { onLobbyTap, onRoomTap, onEmptyRoomTap, onGhostTap, peekOptions, guestOptions } = {}) {
   const glowTex = glowTexture();
   const MAX_ROOM_TEX_CACHE = 24;
   const roomTexCache = new Map();
@@ -113,7 +113,7 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
       let downPos = null;
       hit.on('pointerdown', (e) => { downPos = { x: e.global.x, y: e.global.y }; });
       hit.on('pointertap', (e) => {
-        if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > 8) return;
+        if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > TAP_SLOP) return;
         onLobbyTap(zone);
       });
     }
@@ -130,7 +130,7 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
       let downPos = null;
       hit.on('pointerdown', (e) => { downPos = { x: e.global.x, y: e.global.y }; });
       hit.on('pointertap', (e) => {
-        if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > 8) return;
+        if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > TAP_SLOP) return;
         const uid = ghostPeek.at(`roof${i}`);
         if (uid) onGhostTap(uid); else onLobbyTap('ghost');
       });
@@ -195,6 +195,7 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
 
   let rooms = [], popping = [], particles = [], floaters = [], lamps = [];
   let lockPadlocks = [], lockHint = null;
+  const MAX_LIFE_STEP = 0.05; // seconds, the same limit as one normal frame
   let time = 0, shownRooms = null, moteClock = 0, stepAccum = 0;
   let activeNightEvent = null, eventFxClock = 0, lightningTimer = 4.2, lightningFlash = 0, tourFlashTimer = 2.4, outageFlicker = 1;
 
@@ -609,6 +610,18 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
         const owned = floors[floor] && slot < roomCount;
         if (!owned) {
           if (!floors[floor]) closedRooms.push({ id: slot, x, y, floor });
+          else if (typeof onEmptyRoomTap === 'function') {
+            const hit = roomsLayer.addChild(new Graphics());
+            hit.rect(x, y, ROOM_W, ROOM_H).fill({ color: 0xffffff, alpha: 0.001 });
+            hit.eventMode = 'static';
+            hit.cursor = 'pointer';
+            let downPos = null;
+            hit.on('pointerdown', (e) => { downPos = { x: e.global.x, y: e.global.y }; });
+            hit.on('pointertap', (e) => {
+              if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > TAP_SLOP) return;
+              onEmptyRoomTap();
+            });
+          }
           continue;
         }
 
@@ -633,7 +646,7 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
           let downPos = null;
           hit.on('pointerdown', (e) => { downPos = { x: e.global.x, y: e.global.y }; });
           hit.on('pointertap', (e) => {
-            if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > 8) return;
+            if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > TAP_SLOP) return;
             onRoomTap(roomIdx);
           });
           roomGroup.addChild(hit);
@@ -706,7 +719,7 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
         let downPos = null;
         hit.on('pointerdown', (e) => { downPos = { x: e.global.x, y: e.global.y }; });
         hit.on('pointertap', (e) => {
-          if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > 8) return;
+          if (downPos && Math.hypot(e.global.x - downPos.x, e.global.y - downPos.y) > TAP_SLOP) return;
           padEntry.wiggle = 0.36;
           showLockHint(label, y + ROOM_H / 2);
         });
@@ -1108,7 +1121,9 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
     }
   }
 
-  function update(dt) {
+  // speed: how fast guests, ghosts, the manager and the elevator live. Camera, weather, particles and
+  // floating numbers stay in real time, so dragging feels the same and the numbers stay readable.
+  function update(dt, speed = 1) {
     time += dt;
     // Smooth 2D camera pan + inertia + zoom
     if (Math.abs(panVelX) > 0.15 || Math.abs(panVelY) > 0.15) {
@@ -1130,11 +1145,14 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
     if (moved) applyCameraAndCulling();
 
     // Stepped 14 FPS clock for paper-doll walk feel
-    stepAccum += dt;
+    const lifeDt = dt * speed;
+    const lifeSteps = Math.max(1, Math.ceil(lifeDt / MAX_LIFE_STEP - 0.01));
+    stepAccum += lifeDt;
     const steppedTick = stepAccum >= 1 / 14;
     if (steppedTick) stepAccum %= 1 / 14;
 
-    updateElevatorAndGuests(dt, steppedTick);
+    // Small steps keep walkers and springs exact at high speed. Poses are drawn once, on the last step.
+    for (let i = 1; i <= lifeSteps; i++) updateElevatorAndGuests(lifeDt / lifeSteps, steppedTick && i === lifeSteps);
 
     const reduced = reducedMotion();
     if (activeNightEvent === 'power_outage') {
@@ -1242,7 +1260,7 @@ export function createScene(world, { onLobbyTap, onRoomTap, onGhostTap, peekOpti
       room.scale.y = pop.step(dt);
       return Math.abs(1 - pop.value) > 0.01 || Math.abs(pop.velocity) > 0.05 ? true : ((room.scale.y = 1), false);
     });
-    ghostPeek.update(dt, (spot) => spotInView(spot));
+    ghostPeek.update(lifeDt, (spot) => spotInView(spot));
     twinkles.forEach((t) => { const k = 0.75 + Math.sin(time * 2 + t.phase) * 0.25; t.scale.set(k); t.alpha = k; });
     clouds.forEach((c, i) => { c.x = c.baseX + Math.sin(time * 0.11 + i * 2) * 14; });
 

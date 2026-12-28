@@ -208,6 +208,12 @@
   box-shadow: inset 1.5px 1.5px 0 #66588c, 0 4px 10px rgba(16, 20, 42, 0.5);
 }
 
+.corner-fab.is-fast {
+  background: #8c2f45;
+  color: var(--rim);
+  box-shadow: inset 1.5px 1.5px 0 #d5788a, 0 4px 10px rgba(16, 20, 42, 0.5);
+}
+
 .corner-popover {
   display: flex;
   flex-direction: column;

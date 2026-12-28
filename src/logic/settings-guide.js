@@ -2,6 +2,7 @@
 // Zero DOM or Pixi dependencies so it runs directly under node --test.
 
 export const PREF_REDUCE_MOTION_KEY = 'oopsHotel.pref.reduceMotion';
+export const PREF_TIME_SPEED_KEY = 'oopsHotel.pref.timeSpeed';
 export const GUIDE_DONE_KEY = 'oopsHotel.guide.done';
 export const GUIDE_HINTS_KEY = 'oopsHotel.guide.hints';
 
@@ -91,6 +92,29 @@ export function saveReduceMotionPref(backend, enabled) {
   const value = Boolean(enabled);
   safeSet(backend, PREF_REDUCE_MOTION_KEY, value ? '1' : '0');
   return value;
+}
+
+const speedList = (speeds) => {
+  const ok = Array.isArray(speeds) ? speeds.filter((s) => Number.isFinite(s) && s > 0) : [];
+  return ok.length ? ok : [1];
+};
+
+/** Loads the chosen night speed. Anything that is not on the list falls back to the first (normal) speed. */
+export function loadTimeSpeedPref(backend, speeds) {
+  const list = speedList(speeds);
+  const value = Number(safeGet(backend, PREF_TIME_SPEED_KEY));
+  return list.includes(value) ? value : list[0];
+}
+
+export function saveTimeSpeedPref(backend, speed) {
+  safeSet(backend, PREF_TIME_SPEED_KEY, String(speed));
+  return speed;
+}
+
+/** The speed after `current`, back to the first one at the end. */
+export function nextTimeSpeed(speeds, current) {
+  const list = speedList(speeds);
+  return list[(list.indexOf(current) + 1) % list.length];
 }
 
 /** Normalizes hands-on tutorial steps from data/guide_th.json with safe fallback. */

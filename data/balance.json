@@ -1,6 +1,7 @@
 {
   "schemaVersion": 2,
   "nightSeconds": 60,
+  "timeSpeeds": [1, 2, 4],
   "traits": ["dark", "sound", "doll", "mirror"],
   "seals": [
     {

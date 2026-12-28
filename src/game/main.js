@@ -40,7 +40,7 @@ import {
   pickDayChaosEvent, pickNightChaosEvent, canAffordChaosChoice, applyChaosChoice,
 } from '../logic/chaos-events.js';
 import {
-  loadReduceMotionPref, saveReduceMotionPref, normalizeGuideSteps,
+  loadReduceMotionPref, saveReduceMotionPref, loadTimeSpeedPref, saveTimeSpeedPref, nextTimeSpeed, normalizeGuideSteps,
   shouldAutoStartGuide, markGuideDone, createGuideState, currentGuideStep,
   advanceGuide, skipGuide, restartGuide, onGuideEvent, performFullSaveReset,
   hasSeenHint, markHintSeen, getContextHint,
@@ -317,6 +317,12 @@ const scene = createScene(world, {
     if (activeOverlay || !$('modal').hidden || !$('introModal').hidden) return;
     openRoomInspect(Math.max(0, Math.min(state.rooms - 1, roomIdx)));
   },
+  // A dusty room on an open floor is the next one to buy: go straight to the page that sells it.
+  onEmptyRoomTap() {
+    if (activeOverlay || !$('modal').hidden || !$('introModal').hidden) return;
+    ledgerTab = 'expand';
+    openOverlay('ledger');
+  },
   onGhostTap(uid) {
     sfx.unlock();
     if (activeOverlay || !$('modal').hidden) return;
@@ -331,6 +337,11 @@ const pointers = new Map();
 let lastPinchDist = 0;
 let lastTapAt = 0;
 const stageEl = $('stage');
+// A tap on the building opens a page while the finger is still lifting. Without this, the browser then sends a
+// late click to the same spot, which lands on the new page: it switched a tab or closed the room card at once.
+stageEl.addEventListener('touchend', (e) => {
+  if (e.target.tagName === 'CANVAS' && e.cancelable) e.preventDefault();
+}, { passive: false });
 stageEl.addEventListener('pointerdown', (e) => {
   if (e.target.closest('button') || e.target.closest('.corner-popover') || e.target.closest('.room-inspect-pop') || e.target.closest('.hud-v2') || e.target.closest('.guide-card')) return;
   closeCornerPopovers();
@@ -387,6 +398,7 @@ stageEl.addEventListener('wheel', (e) => {
 let clock = 0, events = [], paused = !saved, devilAge = 0;
 let scareCombo = 0, lastScareAt = -Infinity;
 let chaosModalOpen = false;
+let timeSpeed = loadTimeSpeedPref(window.localStorage, cfg.timeSpeeds);
 const modalQueue = [];
 
 function isPaused() {
@@ -1509,7 +1521,8 @@ function renderShowroom(pop = false, resetScroll = false) {
       btnCls += ' is-locked';
       disabled = true;
     } else {
-      btnLabel = `ซื้อ ${short(it.cost)} ${curLabel}`;
+      const lack = cur === 'fear' ? 'ความกลัวไม่พอ' : 'เงินไม่พอ';
+      btnLabel = canAfford ? `ซื้อ ${short(it.cost)} ${curLabel}` : `${short(it.cost)} ${curLabel} (${lack})`;
       btnCls += canAfford ? '' : ' is-unaffordable';
       disabled = !canAfford;
     }
@@ -2660,6 +2673,20 @@ $('zoomPop').onclick = (e) => {
   else scene.toggleOverview();
 };
 
+function renderTimeSpeed() {
+  $('speedFab').textContent = `×${timeSpeed}`;
+  $('speedFab').classList.toggle('is-fast', timeSpeed > 1);
+  $('speedFab').setAttribute('aria-label', `ความเร็วเวลา ×${timeSpeed} แตะเพื่อเปลี่ยน`);
+}
+$('speedFab').onclick = () => {
+  sfx.unlock();
+  sfx.play('ui_tap');
+  closeCornerPopovers();
+  timeSpeed = saveTimeSpeedPref(window.localStorage, nextTimeSpeed(cfg.timeSpeeds, timeSpeed));
+  renderTimeSpeed();
+};
+renderTimeSpeed();
+
 $('floorFab').onclick = () => {
   const open = $('floorPop').hidden;
   closeCornerPopovers();
@@ -3541,12 +3568,12 @@ cloud.start();
 app.ticker.add((t) => {
   const dt = Math.min(0.05, t.deltaMS / 1000);
   askAboutCloud();
-  scene.update(dt);
+  scene.update(dt, isPaused() ? 1 : timeSpeed);
   if (devilAge > 0 && (devilAge -= dt) <= 0) $('devilToast').hidden = true;
   announceGearNews();
   if (isPaused()) return;
 
-  clock += dt;
+  clock += dt * timeSpeed;
   const progress = Math.min(1, clock / cfg.nightSeconds);
   $('clock').style.transform = `scaleX(${progress})`;
   scene.setTime(progress);

@@ -234,7 +234,7 @@
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 12px;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
 }
 .mroom-grid::-webkit-scrollbar {
