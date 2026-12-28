@@ -2,6 +2,7 @@
 tools/teaser-output/
 tools/teaser-shots/
 tools/teaser-audio/*.wav
+tools/teaser-audio/source/
 # first teaser draft, replaced by tools/teaser-build.mjs (has a local path)
 tools/build-teaser-video.mjs
 tools/teaser-renderer.html

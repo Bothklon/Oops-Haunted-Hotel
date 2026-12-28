@@ -194,6 +194,11 @@
       "beatId": "close_book_logo"
     },
     {
+      "timeSec": 35.13,
+      "cue": "devil_evil_laugh_chuckle",
+      "beatId": "close_book_logo"
+    },
+    {
       "timeSec": 37.25,
       "cue": "devil_evil_laugh",
       "beatId": "stinger_devil_laugh"
